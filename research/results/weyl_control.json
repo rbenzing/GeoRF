@@ -1,0 +1,22 @@
+{
+  "experiment": "weyl_control",
+  "description": "A known unitary Weyl transform changes no ML decision under white noise.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "dimension": 39,
+    "group_law_trials": 128,
+    "max_group_law_error": 6.1704833383259285e-15,
+    "energy_max_error": 1.4210854715202004e-14,
+    "awgn_coupled_frames": 2048,
+    "decision_agreement": 2048,
+    "original_block_errors": 286,
+    "transformed_block_errors": 286,
+    "scope": "unitary coordinate change with coupled noise and a known transform; no gain is possible"
+  }
+}

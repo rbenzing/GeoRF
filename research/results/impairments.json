@@ -1,0 +1,121 @@
+{
+  "experiment": "impairments",
+  "description": "Receiver tolerance to carrier offset, clock offset, timing, echoes and fading (audit A6, A7).",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "payload_bytes": 1024,
+    "es_n0_db": 23,
+    "seeds": 5,
+    "profiles": {
+      "v4": {
+        "frame_samples": 62573,
+        "carrier_offset_cycles_per_sample": {
+          "1e-05": 5,
+          "0.0001": 5,
+          "0.001": 5,
+          "0.002": 5,
+          "0.003": 5,
+          "0.005": 5
+        },
+        "clock_offset_ppm": {
+          "20": 5,
+          "100": 5,
+          "300": 5,
+          "1000": 0
+        },
+        "fractional_delay_samples": {
+          "0.25": 5,
+          "0.5": 5,
+          "0.75": 5
+        },
+        "two_ray_echo": {
+          "-10 dB at 4 samples": 5,
+          "-6 dB at 4 samples": 5,
+          "-3 dB at 4 samples": 5,
+          "-6 dB at 2 samples": 5
+        }
+      },
+      "v5": {
+        "frame_samples": 74217,
+        "carrier_offset_cycles_per_sample": {
+          "1e-05": 5,
+          "0.0001": 5,
+          "0.001": 5,
+          "0.002": 5,
+          "0.003": 5,
+          "0.005": 0
+        },
+        "clock_offset_ppm": {
+          "20": 5,
+          "100": 5,
+          "300": 5,
+          "1000": 0
+        },
+        "fractional_delay_samples": {
+          "0.25": 5,
+          "0.5": 5,
+          "0.75": 5
+        },
+        "two_ray_echo": {
+          "-10 dB at 4 samples": 5,
+          "-6 dB at 4 samples": 5,
+          "-3 dB at 4 samples": 5,
+          "-6 dB at 2 samples": 5
+        }
+      }
+    },
+    "v5_exponential_multipath_at_20_db": {
+      "0.25 symbol rms-scale": {
+        "realizations": 40,
+        "decoded": 40
+      },
+      "0.5 symbol rms-scale": {
+        "realizations": 40,
+        "decoded": 40
+      },
+      "1.0 symbol rms-scale": {
+        "realizations": 40,
+        "decoded": 34
+      }
+    },
+    "v5_block_rayleigh_fading": [
+      {
+        "mean_es_n0_db": 5,
+        "frames": 200,
+        "decoded": 161,
+        "fer": 0.19499999999999995
+      },
+      {
+        "mean_es_n0_db": 10,
+        "frames": 200,
+        "decoded": 184,
+        "fer": 0.07999999999999996
+      },
+      {
+        "mean_es_n0_db": 15,
+        "frames": 200,
+        "decoded": 196,
+        "fer": 0.020000000000000018
+      },
+      {
+        "mean_es_n0_db": 20,
+        "frames": 200,
+        "decoded": 199,
+        "fer": 0.0050000000000000044
+      },
+      {
+        "mean_es_n0_db": 25,
+        "frames": 200,
+        "decoded": 200,
+        "fer": 0.0
+      }
+    ],
+    "scope": "simulation only; the receiver has no equalizer, so delay spread beyond a fraction of a symbol is expected to fail; block fading is outage-limited whatever the code"
+  }
+}

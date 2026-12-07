@@ -1,0 +1,287 @@
+{
+  "experiment": "glued_controls",
+  "description": "The full [15, 5, 6] code against a random code and the weak direct-sum control.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "distances": {
+      "glued": 6,
+      "random": 7,
+      "direct_sum_rs_d4": 4
+    },
+    "griesmer_bound": 10,
+    "locality_bound_r2": 9,
+    "points": [
+      {
+        "es_n0_db": 0,
+        "channel": "awgn",
+        "blocks": 1000,
+        "codes": {
+          "glued": {
+            "errors": 119,
+            "bler": 0.119,
+            "ci95": [
+              0.09957649182504014,
+              0.1406975180226584
+            ],
+            "conclusive": true
+          },
+          "random": {
+            "errors": 109,
+            "bler": 0.109,
+            "ci95": [
+              0.09035814767691948,
+              0.1299783653429351
+            ],
+            "conclusive": true
+          },
+          "direct_sum_rs_d4": {
+            "errors": 301,
+            "bler": 0.301,
+            "ci95": [
+              0.2726912438793318,
+              0.33048560805544913
+            ],
+            "conclusive": true
+          },
+          "glued_unitary": {
+            "errors": 106,
+            "bler": 0.106,
+            "ci95": [
+              0.08760236506921208,
+              0.12675300878156248
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 1.11272488273682
+      },
+      {
+        "es_n0_db": 3,
+        "channel": "awgn",
+        "blocks": 37500,
+        "codes": {
+          "glued": {
+            "errors": 117,
+            "bler": 0.00312,
+            "ci95": [
+              0.0025809875142646446,
+              0.003738079733506467
+            ],
+            "conclusive": true
+          },
+          "random": {
+            "errors": 122,
+            "bler": 0.0032533333333333333,
+            "ci95": [
+              0.0027024065744849285,
+              0.003883257968590387
+            ],
+            "conclusive": true
+          },
+          "direct_sum_rs_d4": {
+            "errors": 1678,
+            "bler": 0.044746666666666664,
+            "ci95": [
+              0.04267612631229316,
+              0.046888070766481355
+            ],
+            "conclusive": true
+          },
+          "glued_unitary": {
+            "errors": 102,
+            "bler": 0.00272,
+            "ci95": [
+              0.0022183626794934864,
+              0.0033009332916797618
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 4.11272488273682
+      },
+      {
+        "es_n0_db": 6,
+        "channel": "awgn",
+        "blocks": 40000,
+        "codes": {
+          "glued": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              9.221773403618497e-05
+            ],
+            "conclusive": false
+          },
+          "random": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              9.221773403618497e-05
+            ],
+            "conclusive": false
+          },
+          "direct_sum_rs_d4": {
+            "errors": 46,
+            "bler": 0.00115,
+            "ci95": [
+              0.0008420637404822803,
+              0.0015336443300838188
+            ],
+            "conclusive": false
+          },
+          "glued_unitary": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              9.221773403618497e-05
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 7.11272488273682
+      },
+      {
+        "es_n0_db": 0,
+        "channel": "cyclic_two_path",
+        "blocks": 1000,
+        "codes": {
+          "glued": {
+            "errors": 168,
+            "bler": 0.168,
+            "ci95": [
+              0.1453322492747272,
+              0.1926410554145053
+            ],
+            "conclusive": true
+          },
+          "random": {
+            "errors": 161,
+            "bler": 0.161,
+            "ci95": [
+              0.13874499242735946,
+              0.18527085868256285
+            ],
+            "conclusive": true
+          },
+          "direct_sum_rs_d4": {
+            "errors": 441,
+            "bler": 0.441,
+            "ci95": [
+              0.4099392979047346,
+              0.4724090244299994
+            ],
+            "conclusive": true
+          },
+          "glued_unitary": {
+            "errors": 190,
+            "bler": 0.19,
+            "ci95": [
+              0.16612650753878747,
+              0.21571368885163367
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 1.11272488273682
+      },
+      {
+        "es_n0_db": 3,
+        "channel": "cyclic_two_path",
+        "blocks": 15500,
+        "codes": {
+          "glued": {
+            "errors": 101,
+            "bler": 0.006516129032258064,
+            "ci95": [
+              0.005310536577419904,
+              0.007912132723408523
+            ],
+            "conclusive": true
+          },
+          "random": {
+            "errors": 120,
+            "bler": 0.007741935483870968,
+            "ci95": [
+              0.006422882987606401,
+              0.009250432494642483
+            ],
+            "conclusive": true
+          },
+          "direct_sum_rs_d4": {
+            "errors": 1929,
+            "bler": 0.1244516129032258,
+            "ci95": [
+              0.11929354077453015,
+              0.12975107533121982
+            ],
+            "conclusive": true
+          },
+          "glued_unitary": {
+            "errors": 125,
+            "bler": 0.008064516129032258,
+            "ci95": [
+              0.0067171632961842715,
+              0.009601078410384836
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 4.11272488273682
+      },
+      {
+        "es_n0_db": 6,
+        "channel": "cyclic_two_path",
+        "blocks": 40000,
+        "codes": {
+          "glued": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              9.221773403618497e-05
+            ],
+            "conclusive": false
+          },
+          "random": {
+            "errors": 1,
+            "bler": 2.5e-05,
+            "ci95": [
+              6.329449992974769e-07,
+              0.00013928312516958702
+            ],
+            "conclusive": false
+          },
+          "direct_sum_rs_d4": {
+            "errors": 490,
+            "bler": 0.01225,
+            "ci95": [
+              0.011195043035122455,
+              0.013376618389805773
+            ],
+            "conclusive": true
+          },
+          "glued_unitary": {
+            "errors": 1,
+            "bler": 2.5e-05,
+            "ci95": [
+              6.329449992974769e-07,
+              0.00013928312516958702
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 7.11272488273682
+      }
+    ],
+    "scope": "receiver knows the full channel; finite cyclic model, not physical multipath; the direct-sum control is deliberately weak (d = 4) and is not a tuned baseline"
+  }
+}

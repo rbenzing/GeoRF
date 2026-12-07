@@ -1,0 +1,29 @@
+{
+  "experiment": "certificate",
+  "description": "Exhaustive injectivity, fiber parity and single-erasure checks of the ternary codes.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "3d": {
+      "codewords": 729,
+      "coordinates": 39,
+      "minimum_distance": 18,
+      "single_erasure_cases": 28431,
+      "injective": true,
+      "fiber_parity": true
+    },
+    "4d": {
+      "codewords": 6561,
+      "coordinates": 120,
+      "minimum_distance": 48,
+      "single_erasure_cases": 787320,
+      "injective": true,
+      "fiber_parity": true
+    }
+  }
+}

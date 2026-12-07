@@ -1,0 +1,611 @@
+{
+  "experiment": "frame_error_rate",
+  "description": "Frame error rate against Es/N0 for every profile, with the Shannon limit for scale.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "payload_bytes": [
+      256,
+      1024
+    ],
+    "profiles": {
+      "v1": {
+        "bits_per_symbol": 0.20512820512820512,
+        "net_bits_per_hz_with_rrc": 0.15194681861348527,
+        "shannon_es_n0_db": -8.159085230956254,
+        "shannon_eb_n0_db": -1.2793390306106973,
+        "sync_floor_es_n0_db": -4.364039472694312,
+        "sweeps": {
+          "256": {
+            "points": [
+              {
+                "es_n0_db": -5,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "not_acquired": 59
+              },
+              {
+                "es_n0_db": -4,
+                "frames": 103,
+                "frame_errors": 100,
+                "fer": 0.970873786407767,
+                "ci95": [
+                  0.9172350573891619,
+                  0.9939527214690581
+                ],
+                "conclusive": true,
+                "not_acquired": 16
+              },
+              {
+                "es_n0_db": -3,
+                "frames": 180,
+                "frame_errors": 100,
+                "fer": 0.5555555555555556,
+                "ci95": [
+                  0.4797835160525011,
+                  0.6294674806428255
+                ],
+                "conclusive": true,
+                "not_acquired": 8
+              },
+              {
+                "es_n0_db": -2,
+                "frames": 400,
+                "frame_errors": 52,
+                "fer": 0.13,
+                "ci95": [
+                  0.09863575712886832,
+                  0.16696142880796078
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": -1,
+                "frames": 400,
+                "frame_errors": 9,
+                "fer": 0.0225,
+                "ci95": [
+                  0.010338850958683777,
+                  0.042281030036672794
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 0,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": -1,
+            "gap_to_shannon_db": 7.159085230956254
+          }
+        }
+      },
+      "v2": {
+        "bits_per_symbol": 0.5333333333333333,
+        "net_bits_per_hz_with_rrc": 0.3950617283950617,
+        "shannon_es_n0_db": -3.494309709740543,
+        "shannon_eb_n0_db": -0.7642969891031668,
+        "sync_floor_es_n0_db": -4.364039472694312,
+        "sweeps": {
+          "256": {
+            "points": [
+              {
+                "es_n0_db": 2,
+                "frames": 105,
+                "frame_errors": 100,
+                "fer": 0.9523809523809523,
+                "ci95": [
+                  0.8923654342139387,
+                  0.9843597078608258
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 3,
+                "frames": 238,
+                "frame_errors": 100,
+                "fer": 0.42016806722689076,
+                "ci95": [
+                  0.35670510825071394,
+                  0.48564494792576934
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 4,
+                "frames": 400,
+                "frame_errors": 38,
+                "fer": 0.095,
+                "ci95": [
+                  0.06810671552310077,
+                  0.12806064599502023
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 5,
+                "frames": 400,
+                "frame_errors": 6,
+                "fer": 0.015,
+                "ci95": [
+                  0.00552410950458066,
+                  0.03236129448077503
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 6,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 7,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": 4,
+            "gap_to_shannon_db": 7.494309709740543
+          }
+        }
+      },
+      "v3": {
+        "bits_per_symbol": 0.5333333333333333,
+        "net_bits_per_hz_with_rrc": 0.3950617283950617,
+        "shannon_es_n0_db": -3.494309709740543,
+        "shannon_eb_n0_db": -0.7642969891031668,
+        "sync_floor_es_n0_db": -4.364039472694312,
+        "sweeps": {
+          "256": {
+            "points": [
+              {
+                "es_n0_db": 1,
+                "frames": 126,
+                "frame_errors": 100,
+                "fer": 0.7936507936507936,
+                "ci95": [
+                  0.7124526795318143,
+                  0.8605572497942392
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 2,
+                "frames": 400,
+                "frame_errors": 97,
+                "fer": 0.2425,
+                "ci95": [
+                  0.2012883468869908,
+                  0.2875686118821852
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 3,
+                "frames": 400,
+                "frame_errors": 12,
+                "fer": 0.03,
+                "ci95": [
+                  0.015595552999894336,
+                  0.05181721543058357
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 4,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 5,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 6,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": 3,
+            "gap_to_shannon_db": 6.494309709740543
+          }
+        }
+      },
+      "v4": {
+        "bits_per_symbol": 0.5333333333333333,
+        "net_bits_per_hz_with_rrc": 0.3950617283950617,
+        "shannon_es_n0_db": -3.494309709740543,
+        "shannon_eb_n0_db": -0.7642969891031668,
+        "sync_floor_es_n0_db": -4.364039472694312,
+        "sweeps": {
+          "256": {
+            "points": [
+              {
+                "es_n0_db": 1,
+                "frames": 125,
+                "frame_errors": 100,
+                "fer": 0.8,
+                "ci95": [
+                  0.7190784069047587,
+                  0.8661907853461241
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 2,
+                "frames": 400,
+                "frame_errors": 81,
+                "fer": 0.2025,
+                "ci95": [
+                  0.16419477256045292,
+                  0.2452721286199188
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 3,
+                "frames": 400,
+                "frame_errors": 9,
+                "fer": 0.0225,
+                "ci95": [
+                  0.010338850958683777,
+                  0.042281030036672794
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 4,
+                "frames": 400,
+                "frame_errors": 1,
+                "fer": 0.0025,
+                "ci95": [
+                  6.329251690485726e-05,
+                  0.013849769962013312
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 5,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 6,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": 3,
+            "gap_to_shannon_db": 6.494309709740543
+          },
+          "1024": {
+            "points": [
+              {
+                "es_n0_db": 1,
+                "frames": 101,
+                "frame_errors": 100,
+                "fer": 0.9900990099009901,
+                "ci95": [
+                  0.9460676525732041,
+                  0.9997493600492607
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 2,
+                "frames": 163,
+                "frame_errors": 100,
+                "fer": 0.6134969325153374,
+                "ci95": [
+                  0.5341620785507748,
+                  0.688625021402398
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 3,
+                "frames": 200,
+                "frame_errors": 21,
+                "fer": 0.105,
+                "ci95": [
+                  0.06618122702871178,
+                  0.15601870554750283
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 4,
+                "frames": 200,
+                "frame_errors": 2,
+                "fer": 0.01,
+                "ci95": [
+                  0.001213349013736031,
+                  0.03565466839723978
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 5,
+                "frames": 200,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.01827534035513624
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 6,
+                "frames": 200,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.01827534035513624
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": 4,
+            "gap_to_shannon_db": 7.494309709740543
+          }
+        }
+      },
+      "v5": {
+        "bits_per_symbol": 0.4664052287581699,
+        "net_bits_per_hz_with_rrc": 0.3454853546356814,
+        "shannon_es_n0_db": -4.183205327343799,
+        "shannon_eb_n0_db": -0.8708394328484776,
+        "sync_floor_es_n0_db": -5.784993760376917,
+        "sweeps": {
+          "256": {
+            "points": [
+              {
+                "es_n0_db": -3,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": -2,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": -1,
+                "frames": 256,
+                "frame_errors": 100,
+                "fer": 0.390625,
+                "ci95": [
+                  0.33048437039543255,
+                  0.4533293616887655
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 0,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 1,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 2,
+                "frames": 400,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.009179804583665262
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": 0,
+            "gap_to_shannon_db": 4.183205327343799
+          },
+          "1024": {
+            "points": [
+              {
+                "es_n0_db": -3,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": -2,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": -1,
+                "frames": 121,
+                "frame_errors": 100,
+                "fer": 0.8264462809917356,
+                "ci95": [
+                  0.7470231013654045,
+                  0.8892387067656651
+                ],
+                "conclusive": true,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 0,
+                "frames": 200,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.01827534035513624
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 1,
+                "frames": 200,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.01827534035513624
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              },
+              {
+                "es_n0_db": 2,
+                "frames": 200,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.01827534035513624
+                ],
+                "conclusive": false,
+                "not_acquired": 0
+              }
+            ],
+            "operating_point_es_n0_db": 0,
+            "gap_to_shannon_db": 4.183205327343799
+          }
+        }
+      }
+    },
+    "scope": "AWGN, integer delay and constant phase; one frame per capture; simulation only"
+  }
+}

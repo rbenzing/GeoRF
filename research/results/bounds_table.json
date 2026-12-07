@@ -1,0 +1,46 @@
+{
+  "experiment": "bounds_table",
+  "description": "Each geometric code against random codes and standard upper bounds (audit A3).",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "rows": [
+      {
+        "code": "[15, 5] over GF(5), profiles v2-v5",
+        "d": 6,
+        "griesmer_bound": 10,
+        "locality_bound_r2": 9,
+        "random_systematic_trials": 20000,
+        "random_d_histogram": {
+          "3": 16,
+          "4": 154,
+          "5": 1438,
+          "6": 7487,
+          "7": 10365,
+          "8": 540
+        },
+        "fraction_of_random_codes_with_larger_d": 0.54525
+      },
+      {
+        "code": "[39, 6] over GF(3), nested_geometry",
+        "d": 18,
+        "random_search_control_d": 19,
+        "griesmer_bound": 24,
+        "locality_bound_r2": 32
+      },
+      {
+        "code": "[120, 8] over GF(3), nested_geometry_4d",
+        "d": 48,
+        "random_search_control_d": 64,
+        "griesmer_bound": 78,
+        "locality_bound_r2": 110
+      }
+    ],
+    "note": "Upper bounds are not always achievable; best-known values are tabulated at codetables.de."
+  }
+}

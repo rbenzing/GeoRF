@@ -1,0 +1,55 @@
+{
+  "experiment": "pilot_budget",
+  "description": "Pilot overhead when one estimate is reused over several data blocks of a static channel.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "blocks_per_stationary_group": 4,
+    "pilot_fraction": {
+      "1": 0.2,
+      "2": 0.3333333333333333,
+      "4": 0.5
+    },
+    "points": [
+      {
+        "es_n0_db": 0,
+        "groups": 250,
+        "data_blocks": 1000,
+        "oracle_errors": 31,
+        "errors": {
+          "1": 191,
+          "2": 97,
+          "4": 45
+        }
+      },
+      {
+        "es_n0_db": 6,
+        "groups": 250,
+        "data_blocks": 1000,
+        "oracle_errors": 0,
+        "errors": {
+          "1": 0,
+          "2": 0,
+          "4": 0
+        }
+      },
+      {
+        "es_n0_db": 12,
+        "groups": 250,
+        "data_blocks": 1000,
+        "oracle_errors": 0,
+        "errors": {
+          "1": 0,
+          "2": 0,
+          "4": 0
+        }
+      }
+    ],
+    "scope": "integer cyclic grid, assumed timing, no cyclic prefix counted, not physical multipath, not OTFS; overhead excludes synchronization, guard and framing; observations are clustered"
+  }
+}

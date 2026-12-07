@@ -1,0 +1,630 @@
+{
+  "experiment": "v1_codes",
+  "description": "The four [39, 6] ternary codes: block error rate and erasure recovery.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "n": 39,
+    "k": 6,
+    "q": 3,
+    "code_rate": 0.15384615384615385,
+    "geometry": {
+      "dimension": 3,
+      "exceptional_points": 13,
+      "cone_points": 27,
+      "resolved_points": 39
+    },
+    "codes": {
+      "nested_geometry": {
+        "distance": 18,
+        "griesmer_bound": 24
+      },
+      "tensor_geometry": {
+        "distance": 18,
+        "griesmer_bound": 24
+      },
+      "random_search": {
+        "distance": 19,
+        "griesmer_bound": 24
+      },
+      "sparse_ldgm": {
+        "distance": 13,
+        "griesmer_bound": 24
+      }
+    },
+    "points": [
+      {
+        "es_n0_db": -3,
+        "channel": "awgn",
+        "blocks": 26000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 143,
+            "bler": 0.0055,
+            "ci95": [
+              0.004637428343483373,
+              0.006475746239480881
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 190,
+            "bler": 0.007307692307692308,
+            "ci95": [
+              0.0063085457225958656,
+              0.008419199854946168
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 101,
+            "bler": 0.003884615384615385,
+            "ci95": [
+              0.003165163419364708,
+              0.00471818657337189
+            ],
+            "conclusive": true
+          },
+          "sparse_ldgm": {
+            "errors": 149,
+            "bler": 0.005730769230769231,
+            "ci95": [
+              0.004849603167826037,
+              0.0067249955342597026
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 3.128943651190734
+      },
+      {
+        "es_n0_db": -1,
+        "channel": "awgn",
+        "blocks": 60000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 3,
+            "bler": 5e-05,
+            "ci95": [
+              1.0311320743561046e-05,
+              0.00014611419530169428
+            ],
+            "conclusive": false
+          },
+          "tensor_geometry": {
+            "errors": 6,
+            "bler": 0.0001,
+            "ci95": [
+              3.669909330647125e-05,
+              0.00021764509600180623
+            ],
+            "conclusive": false
+          },
+          "random_search": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "sparse_ldgm": {
+            "errors": 11,
+            "bler": 0.00018333333333333334,
+            "ci95": [
+              9.152277842144724e-05,
+              0.0003280102419987442
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 5.128943651190734
+      },
+      {
+        "es_n0_db": 1,
+        "channel": "awgn",
+        "blocks": 60000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "tensor_geometry": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "random_search": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "sparse_ldgm": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 7.128943651190734
+      },
+      {
+        "es_n0_db": 3,
+        "channel": "awgn",
+        "blocks": 60000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "tensor_geometry": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "random_search": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "sparse_ldgm": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 9.128943651190735
+      },
+      {
+        "es_n0_db": -3,
+        "channel": "rayleigh_iid",
+        "blocks": 9000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 148,
+            "bler": 0.016444444444444446,
+            "ci95": [
+              0.013918855001948774,
+              0.019289613541164093
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 152,
+            "bler": 0.016888888888888887,
+            "ci95": [
+              0.014328474692933905,
+              0.01976847844139885
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 103,
+            "bler": 0.011444444444444445,
+            "ci95": [
+              0.009350664191757733,
+              0.013862783455355984
+            ],
+            "conclusive": true
+          },
+          "sparse_ldgm": {
+            "errors": 165,
+            "bler": 0.018333333333333333,
+            "ci95": [
+              0.015662946017908807,
+              0.021321611470002496
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 3.128943651190734
+      },
+      {
+        "es_n0_db": -1,
+        "channel": "rayleigh_iid",
+        "blocks": 60000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 56,
+            "bler": 0.0009333333333333333,
+            "ci95": [
+              0.0007051045980863315,
+              0.0012118420644606938
+            ],
+            "conclusive": false
+          },
+          "tensor_geometry": {
+            "errors": 90,
+            "bler": 0.0015,
+            "ci95": [
+              0.0012063443652257392,
+              0.0018434376847856976
+            ],
+            "conclusive": false
+          },
+          "random_search": {
+            "errors": 47,
+            "bler": 0.0007833333333333334,
+            "ci95": [
+              0.0005756188800467645,
+              0.0010415327097032384
+            ],
+            "conclusive": false
+          },
+          "sparse_ldgm": {
+            "errors": 81,
+            "bler": 0.00135,
+            "ci95": [
+              0.001072234963678975,
+              0.0016776515581389867
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 5.128943651190734
+      },
+      {
+        "es_n0_db": 1,
+        "channel": "rayleigh_iid",
+        "blocks": 60000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 3,
+            "bler": 5e-05,
+            "ci95": [
+              1.0311320743561046e-05,
+              0.00014611419530169428
+            ],
+            "conclusive": false
+          },
+          "tensor_geometry": {
+            "errors": 5,
+            "bler": 8.333333333333333e-05,
+            "ci95": [
+              2.7058642386805588e-05,
+              0.00019446139480955313
+            ],
+            "conclusive": false
+          },
+          "random_search": {
+            "errors": 1,
+            "bler": 1.6666666666666667e-05,
+            "ci95": [
+              4.219633773782607e-07,
+              9.285718554191696e-05
+            ],
+            "conclusive": false
+          },
+          "sparse_ldgm": {
+            "errors": 2,
+            "bler": 3.3333333333333335e-05,
+            "ci95": [
+              4.036846801587506e-06,
+              0.00012040621864045643
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 7.128943651190734
+      },
+      {
+        "es_n0_db": 3,
+        "channel": "rayleigh_iid",
+        "blocks": 60000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "tensor_geometry": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "random_search": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          },
+          "sparse_ldgm": {
+            "errors": 0,
+            "bler": 0.0,
+            "ci95": [
+              0.0,
+              6.147943429734957e-05
+            ],
+            "conclusive": false
+          }
+        },
+        "eb_n0_db": 9.128943651190735
+      },
+      {
+        "es_n0_db": -3,
+        "channel": "rayleigh_block",
+        "blocks": 1000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 270,
+            "bler": 0.27,
+            "ci95": [
+              0.24269415008759498,
+              0.29866703746504736
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 281,
+            "bler": 0.281,
+            "ci95": [
+              0.2533197059785659,
+              0.30997601428736204
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 278,
+            "bler": 0.278,
+            "ci95": [
+              0.25041975045140225,
+              0.3068938177281915
+            ],
+            "conclusive": true
+          },
+          "sparse_ldgm": {
+            "errors": 274,
+            "bler": 0.274,
+            "ci95": [
+              0.24655555491546696,
+              0.3027818183100089
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 3.128943651190734
+      },
+      {
+        "es_n0_db": -1,
+        "channel": "rayleigh_block",
+        "blocks": 1000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 176,
+            "bler": 0.176,
+            "ci95": [
+              0.15287828961643138,
+              0.20104651271780774
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 179,
+            "bler": 0.179,
+            "ci95": [
+              0.155712734557923,
+              0.20419391015831231
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 178,
+            "bler": 0.178,
+            "ci95": [
+              0.15476764229594311,
+              0.20314505318223772
+            ],
+            "conclusive": true
+          },
+          "sparse_ldgm": {
+            "errors": 179,
+            "bler": 0.179,
+            "ci95": [
+              0.155712734557923,
+              0.20419391015831231
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 5.128943651190734
+      },
+      {
+        "es_n0_db": 1,
+        "channel": "rayleigh_block",
+        "blocks": 1000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 124,
+            "bler": 0.124,
+            "ci95": [
+              0.10420311919524627,
+              0.1460398249705473
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 130,
+            "bler": 0.13,
+            "ci95": [
+              0.10976931245370451,
+              0.15243649460044018
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 115,
+            "bler": 0.115,
+            "ci95": [
+              0.09588337997326375,
+              0.13641556786283282
+            ],
+            "conclusive": true
+          },
+          "sparse_ldgm": {
+            "errors": 127,
+            "bler": 0.127,
+            "ci95": [
+              0.10698432694945341,
+              0.14924003033485816
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 7.128943651190734
+      },
+      {
+        "es_n0_db": 3,
+        "channel": "rayleigh_block",
+        "blocks": 2000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 130,
+            "bler": 0.065,
+            "ci95": [
+              0.05458983750817444,
+              0.07670637897458914
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 141,
+            "bler": 0.0705,
+            "ci95": [
+              0.05966719484935848,
+              0.08261126315277587
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 128,
+            "bler": 0.064,
+            "ci95": [
+              0.05366898766680719,
+              0.07563048087688592
+            ],
+            "conclusive": true
+          },
+          "sparse_ldgm": {
+            "errors": 136,
+            "bler": 0.068,
+            "ci95": [
+              0.05735671775546186,
+              0.07992978675450121
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 9.128943651190735
+      }
+    ],
+    "erasures": [
+      {
+        "probability": 0.05,
+        "frames": 500,
+        "missing_symbols": 953,
+        "local_repaired": 883,
+        "local_fraction": 0.9265477439664218,
+        "local_full_blocks": 0.93,
+        "global_success": {
+          "nested_geometry": 1.0,
+          "tensor_geometry": 1.0,
+          "random_search": 1.0,
+          "sparse_ldgm": 1.0
+        }
+      },
+      {
+        "probability": 0.15,
+        "frames": 500,
+        "missing_symbols": 3055,
+        "local_repaired": 2206,
+        "local_fraction": 0.7220949263502455,
+        "local_full_blocks": 0.434,
+        "global_success": {
+          "nested_geometry": 1.0,
+          "tensor_geometry": 1.0,
+          "random_search": 1.0,
+          "sparse_ldgm": 1.0
+        }
+      },
+      {
+        "probability": 0.3,
+        "frames": 500,
+        "missing_symbols": 5794,
+        "local_repaired": 2838,
+        "local_fraction": 0.48981705212288573,
+        "local_full_blocks": 0.04,
+        "global_success": {
+          "nested_geometry": 1.0,
+          "tensor_geometry": 1.0,
+          "random_search": 1.0,
+          "sparse_ldgm": 1.0
+        }
+      },
+      {
+        "probability": 0.5,
+        "frames": 500,
+        "missing_symbols": 9610,
+        "local_repaired": 2468,
+        "local_fraction": 0.25681581685744015,
+        "local_full_blocks": 0.0,
+        "global_success": {
+          "nested_geometry": 1.0,
+          "tensor_geometry": 1.0,
+          "random_search": 1.0,
+          "sparse_ldgm": 1.0
+        }
+      }
+    ],
+    "scope": "ideal synchronization and channel knowledge; exhaustive ML; sparse LDGM is not LDPC"
+  }
+}

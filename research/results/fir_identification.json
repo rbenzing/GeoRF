@@ -1,0 +1,19 @@
+{
+  "experiment": "fir_identification",
+  "description": "Identify a five-tap sample-domain channel from 256 known symbols.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "known_timing": true,
+    "training_samples": 1053,
+    "taps": 5,
+    "noiseless_max_error": 1.2734335527125286e-15,
+    "noisy_nmse": 0.004798405090113292,
+    "scope": "aligned simulated FIR estimation only; no equalizer is integrated in the modem"
+  }
+}

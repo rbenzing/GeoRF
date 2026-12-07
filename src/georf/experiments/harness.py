@@ -1,0 +1,118 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The one Monte Carlo loop for symbol-level block error rates.
+
+All codebooks at an operating point see the same messages, noise and fading, so
+comparisons are paired. A point runs until every codebook has `min_errors`
+error events or `max_blocks` is reached; points that stop early are flagged so
+that they are never read as conclusive.
+"""
+
+import platform
+from collections.abc import Mapping
+
+import numpy as np
+import scipy
+from scipy.stats import binomtest
+
+from .. import __version__
+from ..coding.decoders import ml_decode
+
+CHANNELS = ("awgn", "rayleigh_iid", "rayleigh_block")
+MIN_ERRORS = 100
+
+
+def ci95(errors: int, trials: int) -> list[float]:
+    """Exact (Clopper-Pearson) 95 % confidence interval for an error rate."""
+    interval = binomtest(errors, trials).proportion_ci(confidence_level=0.95, method="exact")
+    return [float(interval.low), float(interval.high)]
+
+
+def environment() -> dict:
+    return {
+        "georf": __version__,
+        "python": platform.python_version(),
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+    }
+
+
+def require(condition: bool, message: str) -> None:
+    """Experiment self-check that survives `python -O`."""
+    if not condition:
+        raise AssertionError(message)
+
+
+def fading(channel: str, shape: tuple[int, int], rng) -> np.ndarray | None:
+    """Known channel gains for one batch.
+
+    rayleigh_iid draws a gain per symbol and the receiver knows each one: the
+    best case for diversity, equal to infinite interleaving with perfect
+    estimation. rayleigh_block draws one gain per codeword, which is the
+    realistic model for blocks far shorter than the coherence time.
+    """
+    if channel == "awgn":
+        return None
+    if channel == "rayleigh_iid":
+        return (rng.normal(size=shape) + 1j * rng.normal(size=shape)) / np.sqrt(2)
+    if channel == "rayleigh_block":
+        return (rng.normal(size=(shape[0], 1)) + 1j * rng.normal(size=(shape[0], 1))) / np.sqrt(2)
+    raise ValueError(f"unknown channel {channel!r}")
+
+
+def block_error_rates(
+    books: Mapping[str, np.ndarray],
+    es_n0_db: float,
+    *,
+    rng,
+    channel: str = "awgn",
+    min_errors: int = MIN_ERRORS,
+    max_blocks: int = 200_000,
+    batch: int = 2000,
+    reference: str | None = None,
+) -> dict:
+    """Exact-ML block error rate of each codebook at one operating point.
+
+    Codebooks must share their size and length. With `reference` set, the
+    discordant pair counts against that codebook are returned for paired tests.
+    """
+    sizes = {b.shape for b in books.values()}
+    if len(sizes) != 1:
+        raise ValueError("codebooks must share size and length")
+    size, width = next(iter(sizes))
+    errors = dict.fromkeys(books, 0)
+    discordant = {name: [0, 0] for name in books if reference and name != reference}
+    sigma = np.sqrt(10 ** (-es_n0_db / 10) / 2)
+    blocks = 0
+    while blocks < max_blocks and min(errors.values()) < min_errors:
+        n = min(batch, max_blocks - blocks)
+        ids = rng.integers(size, size=n)
+        noise = sigma * (rng.normal(size=(n, width)) + 1j * rng.normal(size=(n, width)))
+        gains = fading(channel, (n, width), rng)
+        wrong = {}
+        for name, book in books.items():
+            sent = book[ids]
+            received = sent + noise if gains is None else gains * sent + noise
+            wrong[name] = ml_decode(received, book, gains) != ids
+            errors[name] += int(wrong[name].sum())
+        for name, pair in discordant.items():
+            pair[0] += int((wrong[reference] & ~wrong[name]).sum())
+            pair[1] += int((wrong[name] & ~wrong[reference]).sum())
+        blocks += n
+    point = {
+        "es_n0_db": es_n0_db,
+        "channel": channel,
+        "blocks": blocks,
+        "codes": {
+            name: {
+                "errors": e,
+                "bler": e / blocks,
+                "ci95": ci95(e, blocks),
+                "conclusive": e >= min_errors,
+            }
+            for name, e in errors.items()
+        },
+    }
+    if reference:
+        point["reference"] = reference
+        point["discordant_reference_only_vs_other_only"] = discordant
+    return point

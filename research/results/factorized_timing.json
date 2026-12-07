@@ -1,0 +1,49 @@
+{
+  "experiment": "factorized_timing",
+  "description": "Factorized against dense ML decoding: exact agreement, product counts and timing.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "ternary_39_6_fibers": {
+      "frames": 256,
+      "exact_decision_agreement": 256,
+      "dense_complex_products_per_block": 28431,
+      "factorized_complex_products_per_block": 351,
+      "factorized_score_additions_per_block": 9477,
+      "complex_product_reduction": 81.0,
+      "median_seconds": {
+        "dense": 0.005220900056883693,
+        "factorized": 0.011830799980089068
+      }
+    },
+    "ternary_120_8_fibers": {
+      "frames": 256,
+      "exact_decision_agreement": 256,
+      "dense_complex_products_per_block": 787320,
+      "factorized_complex_products_per_block": 1080,
+      "factorized_score_additions_per_block": 262440,
+      "complex_product_reduction": 729.0,
+      "median_seconds": {
+        "dense": 0.09575330000370741,
+        "factorized": 0.5087009000126272
+      }
+    },
+    "v4_bytes_symbolwise": {
+      "frames": 20000,
+      "exact_decision_agreement": 20000,
+      "dense_complex_products_per_block": 3840,
+      "factorized_complex_products_per_block": 75,
+      "factorized_score_additions_per_block": 3840,
+      "complex_product_reduction": 51.2,
+      "median_seconds": {
+        "dense": 0.0534341000020504,
+        "factorized": 0.4297046000137925
+      }
+    }
+  }
+}

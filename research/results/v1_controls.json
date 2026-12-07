@@ -1,0 +1,442 @@
+{
+  "experiment": "v1_controls",
+  "description": "Nine-bit, 39-symbol comparison of the ternary codes with two custom binary controls.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "payload_bits": 9,
+    "symbols": 39,
+    "points": [
+      {
+        "es_n0_db": -6,
+        "channel": "awgn",
+        "blocks": 1000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 142,
+            "bler": 0.142,
+            "ci95": [
+              0.12094489570974322,
+              0.16518703835359716
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 139,
+            "bler": 0.139,
+            "ci95": [
+              0.11814585276496607,
+              0.16200450385549017
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 135,
+            "bler": 0.135,
+            "ci95": [
+              0.11441905042651311,
+              0.15775591555121934
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 346,
+            "bler": 0.346,
+            "ci95": [
+              0.3165068766280001,
+              0.37640312634933965
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 209,
+            "bler": 0.209,
+            "ci95": [
+              0.18418596781939156,
+              0.23553986955407752
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 0.3682209758717434
+      },
+      {
+        "es_n0_db": -5,
+        "channel": "awgn",
+        "blocks": 3000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 179,
+            "bler": 0.059666666666666666,
+            "ci95": [
+              0.051456754955078794,
+              0.0687477151452494
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 213,
+            "bler": 0.071,
+            "ci95": [
+              0.06206500867097287,
+              0.08078206806923419
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 138,
+            "bler": 0.046,
+            "ci95": [
+              0.03878326464771708,
+              0.05411781838085321
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 818,
+            "bler": 0.27266666666666667,
+            "ci95": [
+              0.25679226832065294,
+              0.2889855533420816
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 334,
+            "bler": 0.11133333333333334,
+            "ci95": [
+              0.10029412734409092,
+              0.12313673209204481
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 1.3682209758717434
+      },
+      {
+        "es_n0_db": -4,
+        "channel": "awgn",
+        "blocks": 7000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 102,
+            "bler": 0.014571428571428572,
+            "ci95": [
+              0.01189646123528793,
+              0.01766108038268094
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 182,
+            "bler": 0.026,
+            "ci95": [
+              0.022399145688525177,
+              0.03000259846822583
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 107,
+            "bler": 0.015285714285714286,
+            "ci95": [
+              0.012543475292597358,
+              0.01844172247766321
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 1386,
+            "bler": 0.198,
+            "ci95": [
+              0.18872072610312715,
+              0.20753148482741487
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 281,
+            "bler": 0.04014285714285714,
+            "ci95": [
+              0.035665500256977754,
+              0.045008179728801966
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 2.3682209758717434
+      },
+      {
+        "es_n0_db": -3,
+        "channel": "awgn",
+        "blocks": 28000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 119,
+            "bler": 0.00425,
+            "ci95": [
+              0.0035219950805640957,
+              0.005083631799602522
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 176,
+            "bler": 0.006285714285714286,
+            "ci95": [
+              0.0053936708873179185,
+              0.00728240426059088
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 101,
+            "bler": 0.003607142857142857,
+            "ci95": [
+              0.002939008577810965,
+              0.004381304207113502
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 3889,
+            "bler": 0.13889285714285715,
+            "ci95": [
+              0.13486184708036783,
+              0.14299895299015866
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 356,
+            "bler": 0.012714285714285714,
+            "ci95": [
+              0.011434871527989282,
+              0.014096239282187874
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 3.3682209758717434
+      },
+      {
+        "es_n0_db": -6,
+        "channel": "rayleigh_iid",
+        "blocks": 1000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 165,
+            "bler": 0.165,
+            "ci95": [
+              0.14250731760552257,
+              0.18948420837970906
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 216,
+            "bler": 0.216,
+            "ci95": [
+              0.1908608872675259,
+              0.24282293110399905
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 146,
+            "bler": 0.146,
+            "ci95": [
+              0.12468203828937685,
+              0.16942537545385403
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 452,
+            "bler": 0.452,
+            "ci95": [
+              0.42083362887655573,
+              0.4834497380590092
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 280,
+            "bler": 0.28,
+            "ci95": [
+              0.2523528830034035,
+              0.3089487860190631
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 0.3682209758717434
+      },
+      {
+        "es_n0_db": -5,
+        "channel": "rayleigh_iid",
+        "blocks": 2000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 195,
+            "bler": 0.0975,
+            "ci95": [
+              0.08484675023193887,
+              0.11134674372191584
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 209,
+            "bler": 0.1045,
+            "ci95": [
+              0.09143038223014203,
+              0.11874149133284531
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 168,
+            "bler": 0.084,
+            "ci95": [
+              0.0722098262529395,
+              0.09702577607156057
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 712,
+            "bler": 0.356,
+            "ci95": [
+              0.33498933576581097,
+              0.37743368586800974
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 342,
+            "bler": 0.171,
+            "ci95": [
+              0.15474058532917395,
+              0.18822992317619752
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 1.3682209758717434
+      },
+      {
+        "es_n0_db": -4,
+        "channel": "rayleigh_iid",
+        "blocks": 3000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 131,
+            "bler": 0.043666666666666666,
+            "ci95": [
+              0.03663588730958873,
+              0.05160379394548676
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 147,
+            "bler": 0.049,
+            "ci95": [
+              0.041551926176737995,
+              0.057342464520549495
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 102,
+            "bler": 0.034,
+            "ci95": [
+              0.027806223738784948,
+              0.04112268531776287
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 854,
+            "bler": 0.2846666666666667,
+            "ci95": [
+              0.2685686793654823,
+              0.3011856048101762
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 268,
+            "bler": 0.08933333333333333,
+            "ci95": [
+              0.0793644492569261,
+              0.1001112362177104
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 2.3682209758717434
+      },
+      {
+        "es_n0_db": -3,
+        "channel": "rayleigh_iid",
+        "blocks": 11000,
+        "codes": {
+          "nested_geometry": {
+            "errors": 145,
+            "bler": 0.013181818181818182,
+            "ci95": [
+              0.011134608905266775,
+              0.015492333911117236
+            ],
+            "conclusive": true
+          },
+          "tensor_geometry": {
+            "errors": 184,
+            "bler": 0.016727272727272726,
+            "ci95": [
+              0.014413761875711736,
+              0.019301395650718433
+            ],
+            "conclusive": true
+          },
+          "random_search": {
+            "errors": 102,
+            "bler": 0.009272727272727273,
+            "ci95": [
+              0.007566947009906289,
+              0.011245275548211031
+            ],
+            "conclusive": true
+          },
+          "punctured_polar": {
+            "errors": 2417,
+            "bler": 0.21972727272727272,
+            "ci95": [
+              0.21201899066802113,
+              0.22758417160986172
+            ],
+            "conclusive": true
+          },
+          "sparse_parity_check": {
+            "errors": 438,
+            "bler": 0.039818181818181815,
+            "ci95": [
+              0.03624099333853596,
+              0.0436414727215584
+            ],
+            "conclusive": true
+          }
+        },
+        "eb_n0_db": 3.3682209758717434
+      }
+    ],
+    "scope": "custom punctured polar transform (not 3GPP) and custom sparse parity-check code (not 5G LDPC); exact ML; same symbol energy; different modulation"
+  }
+}

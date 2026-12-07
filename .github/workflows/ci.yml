@@ -1,0 +1,73 @@
+# Not yet executed on a hosted runner. Record the first green run in
+# docs/assurance/STATUS.md before treating any job here as evidence.
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m ruff check .
+      - run: python -m ruff format --check .
+
+  test:
+    # Portable tests on every supported platform. The OpenSSL labs are skipped
+    # here when the runner's OpenSSL is older than 3.5; the next job enforces them.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev,geo]"
+      - run: python -m unittest discover -s tests -v
+
+  test-openssl:
+    # Debian trixie ships OpenSSL 3.5. A skipped lab is not validation, so a
+    # missing or too-old OpenSSL fails this job.
+    runs-on: ubuntu-latest
+    container: python:3.13
+    env:
+      GEORF_REQUIRE_OPENSSL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: openssl version
+      - run: python -m pip install -e ".[dev,geo]"
+      - run: python -m unittest discover -s tests -v
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[dev]"
+      - run: python scripts/check.py --build
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: false
+      - name: Reject unproved or natively evaluated statements
+        working-directory: lean
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' build.log

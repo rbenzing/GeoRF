@@ -1,0 +1,7 @@
+# Keep line endings identical on every platform so file hashes and signed
+# release manifests are reproducible.
+* text=auto eol=lf
+*.whl binary
+*.npz binary
+# Historical evidence is stored byte for byte.
+research/archive/** -text

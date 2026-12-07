@@ -1,0 +1,90 @@
+{
+  "experiment": "block_channel",
+  "description": "Two on-grid paths estimated from four averaged pilots, against an oracle receiver.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "pilot_symbols": 60,
+    "data_symbols": 15,
+    "pilot_overhead": 0.8,
+    "grid": [
+      [
+        0,
+        -1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        -1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "known_path_count": 2,
+    "points": [
+      {
+        "es_n0_db": 0,
+        "frames": 1000,
+        "estimated_errors": 122,
+        "oracle_errors": 102,
+        "support_correct": 959,
+        "mean_pilot_prediction_nmse": 0.04127667382533029
+      },
+      {
+        "es_n0_db": 6,
+        "frames": 1000,
+        "estimated_errors": 1,
+        "oracle_errors": 1,
+        "support_correct": 1000,
+        "mean_pilot_prediction_nmse": 0.008665505401094072
+      },
+      {
+        "es_n0_db": 12,
+        "frames": 1000,
+        "estimated_errors": 0,
+        "oracle_errors": 0,
+        "support_correct": 1000,
+        "mean_pilot_prediction_nmse": 0.002166464272439706
+      },
+      {
+        "es_n0_db": 18,
+        "frames": 1000,
+        "estimated_errors": 0,
+        "oracle_errors": 0,
+        "support_correct": 1000,
+        "mean_pilot_prediction_nmse": 0.0005278682034574784
+      }
+    ],
+    "scope": "integer cyclic grid, assumed timing, no cyclic prefix counted, not physical multipath, not OTFS"
+  }
+}

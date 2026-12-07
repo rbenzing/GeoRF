@@ -1,0 +1,19 @@
+{
+  "experiment": "shift_acquisition",
+  "description": "Recover one unknown cyclic (delay, Doppler) shift from a separate 15-symbol pilot.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "trials": 200,
+    "correct": 200,
+    "pilot_symbols": 15,
+    "data_symbols": 15,
+    "noise_std_per_component": 0.1,
+    "scope": "integer cyclic grid, assumed timing, no cyclic prefix counted, not physical multipath, not OTFS"
+  }
+}

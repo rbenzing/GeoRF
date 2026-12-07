@@ -1,0 +1,95 @@
+{
+  "experiment": "waveform_audit",
+  "description": "Waveform length per profile and decode checks at a high Es/N0.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "es_n0_db": 15,
+    "rows": [
+      {
+        "payload_bytes": 16,
+        "trials_per_profile": 10,
+        "profiles": {
+          "v1": {
+            "samples": 4157,
+            "passed": 10
+          },
+          "v2": {
+            "samples": 2093,
+            "passed": 10
+          },
+          "v3": {
+            "samples": 2093,
+            "passed": 10
+          },
+          "v4": {
+            "samples": 2093,
+            "passed": 10
+          },
+          "v5": {
+            "samples": 6057,
+            "passed": 10
+          }
+        }
+      },
+      {
+        "payload_bytes": 256,
+        "trials_per_profile": 10,
+        "profiles": {
+          "v1": {
+            "samples": 41597,
+            "passed": 10
+          },
+          "v2": {
+            "samples": 16493,
+            "passed": 10
+          },
+          "v3": {
+            "samples": 16493,
+            "passed": 10
+          },
+          "v4": {
+            "samples": 16493,
+            "passed": 10
+          },
+          "v5": {
+            "samples": 22377,
+            "passed": 10
+          }
+        }
+      },
+      {
+        "payload_bytes": 1024,
+        "trials_per_profile": 10,
+        "profiles": {
+          "v1": {
+            "samples": 161405,
+            "passed": 10
+          },
+          "v2": {
+            "samples": 62573,
+            "passed": 10
+          },
+          "v3": {
+            "samples": 62573,
+            "passed": 10
+          },
+          "v4": {
+            "samples": 62573,
+            "passed": 10
+          },
+          "v5": {
+            "samples": 74217,
+            "passed": 10
+          }
+        }
+      }
+    ],
+    "scope": "flat AWGN simulation; sanity check only"
+  }
+}

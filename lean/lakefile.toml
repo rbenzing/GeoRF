@@ -1,0 +1,5 @@
+name = "georf"
+defaultTargets = ["GeoRF"]
+
+[[lean_lib]]
+name = "GeoRF"

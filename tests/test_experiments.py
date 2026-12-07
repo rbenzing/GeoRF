@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The Monte Carlo harness, the experiment registry and the command-line tools."""
+
+import io
+import json
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from math import erfc, sqrt
+from pathlib import Path
+
+import numpy as np
+
+from georf import cli, phy
+from georf.experiments import __main__ as runner
+from georf.experiments import harness, modem, short_block
+from georf.experiments.harness import block_error_rates
+
+
+class HarnessTests(unittest.TestCase):
+    def test_bpsk_matches_theory(self):
+        # One real symbol per block: P = Q(sqrt(2 Es/N0)).
+        book = np.array([[1.0 + 0j], [-1.0 + 0j]])
+        rng = np.random.default_rng(1)
+        point = block_error_rates({"bpsk": book}, 4.0, rng=rng, max_blocks=400_000)
+        expected = 0.5 * erfc(sqrt(10**0.4))
+        low, high = point["codes"]["bpsk"]["ci95"]
+        self.assertTrue(low <= expected <= high, (low, expected, high))
+        self.assertTrue(point["codes"]["bpsk"]["conclusive"])
+        self.assertGreaterEqual(point["codes"]["bpsk"]["errors"], harness.MIN_ERRORS)
+
+    def test_points_without_enough_errors_are_flagged(self):
+        book = np.array([[4.0 + 0j] * 8, [-4.0 + 0j] * 8])
+        point = block_error_rates({"strong": book}, 10.0, rng=np.random.default_rng(2), max_blocks=4000)
+        self.assertEqual(point["blocks"], 4000)
+        self.assertFalse(point["codes"]["strong"]["conclusive"])
+
+    def test_paired_comparison_and_fading_models(self):
+        books = short_block.reference_books()
+        self.assertEqual({b.shape for b in books.values()}, {(256, 16)})
+        for b in books.values():
+            np.testing.assert_allclose(np.sum(abs(b) ** 2, axis=1), 16)
+        rng = np.random.default_rng(3)
+        for channel in harness.CHANNELS:
+            point = block_error_rates(
+                books, 0.0, rng=rng, channel=channel, reference="v4_labeled", max_blocks=2000, min_errors=5
+            )
+            pairs = point["discordant_reference_only_vs_other_only"]
+            self.assertNotIn("v4_labeled", pairs)
+            for name, (reference_only, other_only) in pairs.items():
+                difference = point["codes"]["v4_labeled"]["errors"] - point["codes"][name]["errors"]
+                self.assertEqual(reference_only - other_only, difference)
+        with self.assertRaises(ValueError):
+            block_error_rates(books, 0.0, rng=rng, channel="rician")
+        with self.assertRaises(ValueError):
+            block_error_rates({"a": np.ones((2, 3)), "b": np.ones((2, 4))}, 0.0, rng=rng)
+
+    def test_block_fading_is_worse_than_independent_fading(self):
+        book = {"v4": short_block.reference_books()["v4_labeled"]}
+        rng = np.random.default_rng(4)
+        iid = block_error_rates(book, 4.0, rng=rng, channel="rayleigh_iid", max_blocks=20000)
+        block = block_error_rates(book, 4.0, rng=rng, channel="rayleigh_block", max_blocks=20000)
+        self.assertGreater(block["codes"]["v4"]["bler"], 5 * iid["codes"]["v4"]["bler"])
+
+    def test_confidence_interval(self):
+        low, high = harness.ci95(0, 1000)
+        self.assertEqual(low, 0.0)
+        self.assertAlmostEqual(high, 1 - 0.025 ** (1 / 1000), places=6)
+
+
+class RegistryTests(unittest.TestCase):
+    def test_every_experiment_runs_in_quick_mode(self):
+        for name in runner.EXPERIMENTS:
+            with self.subTest(experiment=name):
+                report = runner.run(name, quick=True)
+                self.assertTrue(report["description"])
+                json.dumps(report)  # must be serializable
+
+    def test_quick_runs_never_write_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "results"
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(runner.main(["run", "fir_identification", "--quick", "--out", str(out)]), 0)
+            self.assertFalse(out.exists())
+            with redirect_stdout(io.StringIO()):
+                runner.main(["run", "fir_identification", "--out", str(out)])
+            written = (out / "fir_identification.json").read_bytes()
+            self.assertNotIn(b"\r", written)  # same bytes on every platform
+            report = json.loads(written)
+            self.assertEqual(report["experiment"], "fir_identification")
+            self.assertIn("numpy", report["environment"])
+
+    def test_custom_controls_are_valid_codes(self):
+        from georf.coding.field import rank
+
+        self.assertEqual(rank(short_block.custom_polar_39_9(), 2), 9)
+        self.assertEqual(rank(short_block.custom_sparse_39_9(), 2), 9)
+
+    def test_rates_and_fir_validation(self):
+        self.assertAlmostEqual(modem.bits_per_symbol("v4"), 8 / 15)
+        self.assertAlmostEqual(modem.bits_per_symbol("v5"), 8 / 15 * 223 / 255)
+        self.assertAlmostEqual(modem.bits_per_symbol("v1"), 8 / 39)
+        self.assertLess(modem.fir_identification()["noiseless_max_error"], 1e-12)
+        with self.assertRaises(ValueError):
+            modem.fit_fir(np.zeros(10), np.zeros(12), 3)
+
+
+class CliTests(unittest.TestCase):
+    def run_cli(self, *argv) -> str:
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            cli.main([str(a) for a in argv])
+        return buffer.getvalue()
+
+    def test_encode_decode_sigmf_and_raw(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            (p / "in.bin").write_bytes(b"command line payload")
+            self.run_cli("encode", p / "in.bin", p / "capture")
+            self.assertTrue((p / "capture.sigmf-meta").exists())
+            self.run_cli("decode", p / "capture", p / "out.bin")
+            self.assertEqual((p / "out.bin").read_bytes(), b"command line payload")
+            with self.assertRaises(ValueError):
+                self.run_cli("decode", "--profile", "v4", p / "capture", p / "wrong.bin")
+            self.run_cli("encode", "--profile", "v2", "--raw", p / "in.bin", p / "legacy.iq")
+            self.run_cli("decode", "--profile", "v2", "--raw", p / "legacy.iq", p / "legacy.bin")
+            self.assertEqual((p / "legacy.bin").read_bytes(), b"command line payload")
+            (p / "big.bin").write_bytes(bytes(phy.MAX_PAYLOAD + 1))
+            with self.assertRaises(ValueError):
+                self.run_cli("encode", p / "big.bin", p / "big")
+
+    def test_profiles_listing(self):
+        rows = json.loads(self.run_cli("profiles"))
+        self.assertEqual([row["profile"] for row in rows], list(phy.PROFILE_NAMES))
+        self.assertEqual(rows[-1]["framing"], "ConcatenatedFraming")
+
+    def test_secure_demo(self):
+        result = json.loads(self.run_cli("secure-demo", "--profile", "v5"))
+        self.assertEqual(result["handshake"], "PASS")
+        self.assertEqual(result["replay"], "rejected")
+        self.assertEqual(result["tamper"], "rejected")
+
+
+if __name__ == "__main__":
+    unittest.main()

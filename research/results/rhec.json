@@ -1,0 +1,51 @@
+{
+  "experiment": "rhec",
+  "description": "Exact small parameters, the distance witness, local recovery and Weyl covariance.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "projective": {
+      "n": 30,
+      "k": 6,
+      "d_exact": 12,
+      "words_checked": 15625,
+      "slice_ranks": [
+        2,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "affine": {
+      "n": 25,
+      "k": 6,
+      "d_exact": 8,
+      "words_checked": 15625,
+      "slice_ranks": [
+        2,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "six_dimensional": {
+      "n": 137256,
+      "k": 62,
+      "d_exact_by_bound_and_witness": 72030,
+      "witness_weight": 72030,
+      "fiber_checks": 1000
+    },
+    "weyl": {
+      "closure_and_group_trials": 128,
+      "max_error": 4.171376023691846e-16,
+      "chart_line_checks": 128
+    }
+  }
+}
