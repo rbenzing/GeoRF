@@ -1,0 +1,79 @@
+{
+  "seed": 611,
+  "pilot_symbols": 60,
+  "data_symbols": 15,
+  "grid": [
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "known_path_count": 2,
+  "results": [
+    {
+      "esn0_db": 0,
+      "frames": 1000,
+      "estimated_errors": 122,
+      "oracle_errors": 102,
+      "support_correct": 959,
+      "mean_pilot_prediction_nmse": 0.04127667382533029
+    },
+    {
+      "esn0_db": 6,
+      "frames": 1000,
+      "estimated_errors": 1,
+      "oracle_errors": 1,
+      "support_correct": 1000,
+      "mean_pilot_prediction_nmse": 0.00866550540109407
+    },
+    {
+      "esn0_db": 12,
+      "frames": 1000,
+      "estimated_errors": 0,
+      "oracle_errors": 0,
+      "support_correct": 1000,
+      "mean_pilot_prediction_nmse": 0.002166464272439706
+    },
+    {
+      "esn0_db": 18,
+      "frames": 1000,
+      "estimated_errors": 0,
+      "oracle_errors": 0,
+      "support_correct": 1000,
+      "mean_pilot_prediction_nmse": 0.0005278682034574783
+    }
+  ],
+  "scope": "cyclic symbol blocks, assumed timing and grid, no sample-domain integration"
+}

@@ -1,0 +1,131 @@
+{
+  "geometry": {
+    "cone_points": 9,
+    "resolved_points": 12,
+    "exceptional_points": 4
+  },
+  "seed": 20261207,
+  "n": 12,
+  "k": 4,
+  "field": 3,
+  "modulation": "3-PSK",
+  "decoder": "exhaustive ML",
+  "minimum_distances": {
+    "resolved_product": 6,
+    "cone_pullback": 4,
+    "random_linear_seed17": 5,
+    "random_linear_seed13_d6": 6
+  },
+  "results": [
+    {
+      "es_n0_db": -2,
+      "frames": 10000,
+      "codes": {
+        "resolved_product": {
+          "errors": 1263,
+          "bler": 0.1263
+        },
+        "cone_pullback": {
+          "errors": 2054,
+          "bler": 0.2054
+        },
+        "random_linear_seed17": {
+          "errors": 1463,
+          "bler": 0.1463
+        },
+        "random_linear_seed13_d6": {
+          "errors": 1171,
+          "bler": 0.1171
+        }
+      }
+    },
+    {
+      "es_n0_db": 0,
+      "frames": 10000,
+      "codes": {
+        "resolved_product": {
+          "errors": 276,
+          "bler": 0.0276
+        },
+        "cone_pullback": {
+          "errors": 675,
+          "bler": 0.0675
+        },
+        "random_linear_seed17": {
+          "errors": 306,
+          "bler": 0.0306
+        },
+        "random_linear_seed13_d6": {
+          "errors": 193,
+          "bler": 0.0193
+        }
+      }
+    },
+    {
+      "es_n0_db": 2,
+      "frames": 10000,
+      "codes": {
+        "resolved_product": {
+          "errors": 15,
+          "bler": 0.0015
+        },
+        "cone_pullback": {
+          "errors": 104,
+          "bler": 0.0104
+        },
+        "random_linear_seed17": {
+          "errors": 24,
+          "bler": 0.0024
+        },
+        "random_linear_seed13_d6": {
+          "errors": 18,
+          "bler": 0.0018
+        }
+      }
+    },
+    {
+      "es_n0_db": 4,
+      "frames": 10000,
+      "codes": {
+        "resolved_product": {
+          "errors": 0,
+          "bler": 0.0
+        },
+        "cone_pullback": {
+          "errors": 6,
+          "bler": 0.0006
+        },
+        "random_linear_seed17": {
+          "errors": 0,
+          "bler": 0.0
+        },
+        "random_linear_seed13_d6": {
+          "errors": 0,
+          "bler": 0.0
+        }
+      }
+    },
+    {
+      "es_n0_db": 6,
+      "frames": 10000,
+      "codes": {
+        "resolved_product": {
+          "errors": 0,
+          "bler": 0.0
+        },
+        "cone_pullback": {
+          "errors": 0,
+          "bler": 0.0
+        },
+        "random_linear_seed17": {
+          "errors": 0,
+          "bler": 0.0
+        },
+        "random_linear_seed13_d6": {
+          "errors": 0,
+          "bler": 0.0
+        }
+      }
+    }
+  ]
+}

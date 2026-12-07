@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "server_chain": true,
+    "client_chain": true,
+    "wrong_hostname_rejected": true,
+    "wrong_purpose_rejected": true,
+    "missing_crl_rejected": true,
+    "expired_crl_rejected": true,
+    "revoked_client_rejected": true,
+    "unrevoked_client_accepted": true,
+    "previous_crl_still_accepts_client": true,
+    "tls_unrevoked_peer_accepted": true,
+    "tls_revoked_peer_rejected": true
+  },
+  "scope": "ephemeral CA, offline path validation and localhost mutual TLS; no production enrollment, custody, CRL distribution or rollback protection"
+}

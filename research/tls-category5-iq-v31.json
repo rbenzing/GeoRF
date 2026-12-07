@@ -1,0 +1,20 @@
+{
+  "security_profile": "category5",
+  "results": {
+    "mutual_tls": true,
+    "no_client_certificate_rejected": true,
+    "untrusted_client_rejected": true,
+    "wrong_hostname_rejected": true,
+    "classical_only_group_rejected": true,
+    "tls_over_simulated_iq": true
+  },
+  "negotiation": "Connecting to 127.0.0.1\nCan't use SSL_get_servername\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nRequested Signature Algorithms: id-ml-dsa-87\nPeer certificate: CN=localhost\nHash used: UNDEF\nSignature type: mldsa87\nVerification: OK\nVerified peername: localhost\nNegotiated TLS1.3 group: SecP384r1MLKEM1024\n",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "iq_bridge": {
+    "frames": 173,
+    "wire_bytes": 86946,
+    "iq_samples": 5412769
+  },
+  "iq_profile": "v4",
+  "scope": "localhost TLS with optional simulated IQ byte bridge; ephemeral pinned leaf certificates; not production PKI or physical RF"
+}

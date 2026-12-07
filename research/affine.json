@@ -1,0 +1,11 @@
+{
+  "dimension": 39,
+  "group_law_trials": 128,
+  "max_group_law_error": 6.1704833383259285e-15,
+  "energy_max_error": 7.105427357601002e-15,
+  "awgn_coupled_frames": 2048,
+  "decision_agreement": 2048,
+  "original_block_errors": 286,
+  "transformed_block_errors": 286,
+  "scope": "Unitary coordinate transformation with coupled AWGN and known transform; not a full OTFS modem or performance improvement."
+}

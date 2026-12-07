@@ -1,0 +1,44 @@
+test_composition (test_affine.AffineTests.test_composition) ... ok
+test_unitary_control (test_affine.AffineTests.test_unitary_control) ... ok
+test_all_single_erasures (test_georf.Tests.test_all_single_erasures) ... ok
+test_blowup (test_georf.Tests.test_blowup) ... ok
+test_controls (test_georf.Tests.test_controls) ... ok
+test_distance (test_georf.Tests.test_distance) ... ok
+test_fragment (test_georf.Tests.test_fragment) ... ok
+test_global (test_georf.Tests.test_global) ... ok
+test_phy (test_georf.Tests.test_phy) ... ok
+test_pqc_iq (test_georf.Tests.test_pqc_iq) ... ok
+test_session (test_georf.Tests.test_session) ... ok
+test_certificate (test_release.ReleaseTests.test_certificate) ... ok
+test_chart_exact (test_release.ReleaseTests.test_chart_exact) ... ok
+test_file_roundtrip (test_release.ReleaseTests.test_file_roundtrip) ... ok
+test_handshake_rejects_tampering (test_release.ReleaseTests.test_handshake_rejects_tampering) ... ok
+test_invalid_iq (test_release.ReleaseTests.test_invalid_iq) ... ok
+test_session_limits (test_release.ReleaseTests.test_session_limits) ... ok
+test_covariance_and_composition (test_rhec.RHECTests.test_covariance_and_composition) ... ok
+test_disjoint_fiber_helpers (test_rhec.RHECTests.test_disjoint_fiber_helpers) ... ok
+test_exact_small_distance (test_rhec.RHECTests.test_exact_small_distance) ... ok
+test_matrix_product (test_rhec.RHECTests.test_matrix_product) ... ok
+test_projective_action_rejected (test_rhec.RHECTests.test_projective_action_rejected) ... ok
+test_weyl_unknown_channel_collision (test_rhec.RHECTests.test_weyl_unknown_channel_collision) ... ok
+test_all_local_erasures (test_v2.V2.test_all_local_erasures) ... ok
+test_constraint_and_invariants (test_v2.V2.test_constraint_and_invariants) ... ok
+test_exact_soft_decoder (test_v2.V2.test_exact_soft_decoder) ... ok
+test_independent_generator (test_v2.V2.test_independent_generator) ... ok
+test_nonunitary_metric (test_v2.V2.test_nonunitary_metric) ... ok
+test_phy2 (test_v2.V2.test_phy2) ... ok
+test_pqc_new_phy (test_v2.V2.test_pqc_new_phy) ... ok
+test_session_concurrency (test_v2.V2.test_session_concurrency) ... ok
+test_weyl_and_unitary (test_v2.V2.test_weyl_and_unitary) ... ok
+test_bad_pilot (test_v21.Validation21.test_bad_pilot) ... ok
+test_fragments_and_parser (test_v21.Validation21.test_fragments_and_parser) ... ok
+test_noise_only_rejection (test_v21.Validation21.test_noise_only_rejection) ... ok
+test_pilot_recovery (test_v21.Validation21.test_pilot_recovery) ... ok
+test_polar_reference (test_v21.Validation21.test_polar_reference) ... ok
+test_record_state_after_failure (test_v21.Validation21.test_record_state_after_failure) ... ok
+test_recovery_rejects_noninteger (test_v21.Validation21.test_recovery_rejects_noninteger) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.495s
+
+OK

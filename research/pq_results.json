@@ -1,0 +1,13 @@
+{
+  "kem": "ML-KEM-768",
+  "signature": "ML-DSA-65 (both identities)",
+  "aead": "AES-256-GCM",
+  "kem_ciphertext_bytes": 1088,
+  "receiver_signature_bytes": 3309,
+  "sender_signature_bytes": 3309,
+  "payload_bytes": 34,
+  "coded_payload_symbols": 1488,
+  "noiseless_roundtrip": "PASS",
+  "tamper_rejection": "PASS",
+  "handshake_transport": "local only"
+}

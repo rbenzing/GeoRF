@@ -1,0 +1,45 @@
+{
+  "seed": 223,
+  "blocks_per_stationary_group": 4,
+  "pilot_fraction": {
+    "1": 0.2,
+    "2": 0.3333333333333333,
+    "4": 0.5
+  },
+  "results": [
+    {
+      "esn0_db": 0,
+      "groups": 250,
+      "data_blocks": 1000,
+      "oracle_errors": 31,
+      "errors": {
+        "1": 191,
+        "2": 97,
+        "4": 45
+      }
+    },
+    {
+      "esn0_db": 6,
+      "groups": 250,
+      "data_blocks": 1000,
+      "oracle_errors": 0,
+      "errors": {
+        "1": 0,
+        "2": 0,
+        "4": 0
+      }
+    },
+    {
+      "esn0_db": 12,
+      "groups": 250,
+      "data_blocks": 1000,
+      "oracle_errors": 0,
+      "errors": {
+        "1": 0,
+        "2": 0,
+        "4": 0
+      }
+    }
+  ],
+  "scope": "integer cyclic channel, shared exact timing and fixed coefficients across each group; overhead excludes synchronization, guard, and framing; no hardware or full OTFS"
+}

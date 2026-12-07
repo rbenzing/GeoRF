@@ -1,0 +1,11 @@
+digraph G {
+ graph [bgcolor="transparent",pad=0.25,rankdir=TB, fontname="Helvetica",label="Disjoint local recovery paths (affine chart)",labelloc=t,fontsize=18];
+ node [shape=box,style="rounded,filled",fillcolor="#eef4fb",color="#3c6593",fontname="Helvetica",margin="0.14,0.10"];
+ edge [color="#58728c"];
+ loss [label="Erased coordinate (x,t)",fillcolor="#fce9e6",color="#b35b4a"];
+ f [label="Fiber: same x\nr+1 known t values"];
+ a [label="Chart line 1: fixed t\nD+2r+1 known x values"];
+ b [label="Chart line 2: fixed t\nD+2r+1 known x values"];
+ result [label="Recovered symbol\nLagrange interpolation",fillcolor="#e5f4e9",color="#3b805b"];
+ loss -> {f a b}; {f a b} -> result;
+}

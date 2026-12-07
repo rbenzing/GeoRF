@@ -1,0 +1,23 @@
+{
+  "python_crypto_backend": "OpenSSL 3.5.5 27 Jan 2026",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)\nbuilt on: Fri Apr  3 10:05:32 2026 UTC\nplatform: debian-amd64\noptions:  bn(64,64)\ncompiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -fzero-call-used-regs=used-gpr -Wa,--noexecstack -g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/openssl-3.5.5=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DZLIB -DZSTD -DNDEBUG -Wdate-time -D_FORTIFY_SOURCE=2\nOPENSSLDIR: \"/usr/lib/ssl\"\nENGINESDIR: \"/usr/lib/x86_64-linux-gnu/engines-3\"\nMODULESDIR: \"/usr/lib/x86_64-linux-gnu/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfffa32035f8bffff:0x1a415f66f1bf2fbb:0x00001c3020814010:0x0000000000000000:0x0000000000000000\n",
+  "executable_sha384": "c5d3b1e5e479d53ce8251a669616316d8c7384ab0ef44fb2d1ac837b69610b03342e7fce1f1e12a2e9e20e25777d8d85",
+  "providers": "Providers:\n  default\n    name: OpenSSL Default Provider\n    version: 3.5.5\n    status: active\n    build info: 3.5.5\n    gettable provider parameters:\n      name: pointer to a UTF8 encoded string (arbitrary size)\n      version: pointer to a UTF8 encoded string (arbitrary size)\n      buildinfo: pointer to a UTF8 encoded string (arbitrary size)\n      status: integer (arbitrary size)\n",
+  "advertised_rngs": "Provided RNGs and seed sources:\n  CTR-DRBG @ default\n  HASH-DRBG @ default\n  HMAC-DRBG @ default\n  SEED-SRC @ default\n  TEST-RAND @ default\n",
+  "rng": {
+    "requests": 4,
+    "bytes_per_request": 48,
+    "liveness": true,
+    "approved_rng": false,
+    "scope": "local OpenSSL CLI only; no entropy assessment"
+  },
+  "module_validated": false,
+  "production_authorized": false,
+  "blockers": [
+    "CMVP certificate and exact operational environment review",
+    "approved-mode operation and per-service indicators",
+    "entropy-source/RBG validation evidence",
+    "independent authorization and production key custody"
+  ],
+  "fips_fetch_probe": "unavailable"
+}

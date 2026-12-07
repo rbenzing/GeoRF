@@ -1,0 +1,97 @@
+{
+  "seed": 221,
+  "information_bits": 8,
+  "complex_symbols": 16,
+  "energy_per_block": 16,
+  "results": [
+    {
+      "esn0_db": -4,
+      "channel": "awgn",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 2026,
+        "nr_order_polar_qpsk": 1382
+      },
+      "geo_only_error": 1277,
+      "polar_only_error": 633
+    },
+    {
+      "esn0_db": -4,
+      "channel": "rayleigh_oracle",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 2395,
+        "nr_order_polar_qpsk": 1703
+      },
+      "geo_only_error": 1262,
+      "polar_only_error": 570
+    },
+    {
+      "esn0_db": -2,
+      "channel": "awgn",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 1104,
+        "nr_order_polar_qpsk": 515
+      },
+      "geo_only_error": 920,
+      "polar_only_error": 331
+    },
+    {
+      "esn0_db": -2,
+      "channel": "rayleigh_oracle",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 1556,
+        "nr_order_polar_qpsk": 816
+      },
+      "geo_only_error": 1113,
+      "polar_only_error": 373
+    },
+    {
+      "esn0_db": 0,
+      "channel": "awgn",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 303,
+        "nr_order_polar_qpsk": 119
+      },
+      "geo_only_error": 291,
+      "polar_only_error": 107
+    },
+    {
+      "esn0_db": 0,
+      "channel": "rayleigh_oracle",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 764,
+        "nr_order_polar_qpsk": 279
+      },
+      "geo_only_error": 658,
+      "polar_only_error": 173
+    },
+    {
+      "esn0_db": 2,
+      "channel": "awgn",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 40,
+        "nr_order_polar_qpsk": 8
+      },
+      "geo_only_error": 39,
+      "polar_only_error": 7
+    },
+    {
+      "esn0_db": 2,
+      "channel": "rayleigh_oracle",
+      "frames": 4000,
+      "errors": {
+        "geo_5psk_padded": 266,
+        "nr_order_polar_qpsk": 55
+      },
+      "geo_only_error": 251,
+      "polar_only_error": 40
+    }
+  ],
+  "scope": "NR reliability-order mother code only; exact ML; no full NR, LDPC or OTFS comparison"
+}

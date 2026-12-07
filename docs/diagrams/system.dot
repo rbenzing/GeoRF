@@ -1,0 +1,14 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="transparent",pad=0.2, fontname="Helvetica",label="Research-target PHY and security boundary",labelloc=t,fontsize=18];
+ node [shape=box,style="rounded,filled",fillcolor="#eef4fb",color="#3c6593",fontname="Helvetica",margin="0.14,0.10"];
+ edge [color="#58728c"];
+ p [label="PQC + AEAD",fillcolor="#e5f4e9",color="#3b805b"];
+ c [label="Geometric FEC"];
+ s [label="Phase mapping"];
+ h [label="Offline channel"];
+ r [label="Reference acquisition\nand equalization",fillcolor="#fff2dc",color="#b7863f"];
+ d [label="Local / global decoder"];
+ a [label="Authenticate\nand decrypt",fillcolor="#e5f4e9",color="#3b805b"];
+ u [label="Unknown group action\ncreates ambiguity",fillcolor="#fce9e6",color="#b35b4a"];
+ p -> c -> s -> h -> r -> d -> a; u -> r [style=dashed];
+}

@@ -1,0 +1,3 @@
+# Contributing
+
+Add a deterministic regression test for every new algebraic claim. Keep hypotheses, proofs and observations distinct. Cite primary literature and retain failed experiments. For new code families, document coordinate order, field, generator rank, distance proof or bounds, and decoder assumptions. For security changes, rely on reviewed standard primitives; do not treat waveform secrecy as security. Do not add third-party paper PDFs without permission or a compatible redistribution license. Project license is not selected here; repository owner should choose it before public release.

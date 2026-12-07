@@ -1,0 +1,11 @@
+{
+  "profile": "v2",
+  "handshake": "PASS",
+  "transport": "offline IQ, RRC, AWGN, delay, phase rotation",
+  "mutual_key_confirmation": "PASS",
+  "payload": "PASS",
+  "replay": "rejected",
+  "tamper": "rejected",
+  "bidirectional": "PASS",
+  "scope": "laboratory reference only"
+}

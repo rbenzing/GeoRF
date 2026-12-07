@@ -1,0 +1,272 @@
+{
+  "seed": 230701,
+  "information_bits": 8,
+  "complex_slots": 16,
+  "energy_per_block": 16,
+  "design_db": 2.0,
+  "distances": {
+    "v3": {
+      "min_squared_distance": 14.999999999999998,
+      "mean_squared_distance": 29.97808775996082,
+      "nearest_pairs": 22
+    },
+    "v4": {
+      "min_squared_distance": 16.909830056250527,
+      "mean_squared_distance": 30.10923000625647,
+      "nearest_pairs": 6
+    },
+    "polar": {
+      "min_squared_distance": 15.999999999999996,
+      "mean_squared_distance": 32.12549019607843,
+      "nearest_pairs": 1536
+    }
+  },
+  "awgn_union_bound_at_design_db": {
+    "v3": 0.0010128415602109865,
+    "v4": 0.000906899184081993,
+    "polar": 0.0022732948730465603
+  },
+  "results": [
+    {
+      "esn0_db": -4,
+      "channel": "awgn",
+      "frames": 10000,
+      "errors": {
+        "v3": 3458,
+        "v4": 3465,
+        "polar": 3359
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          2051,
+          2044
+        ],
+        "polar": [
+          2096,
+          1990
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.9253001611313649,
+        "polar": 0.10044744319816785
+      }
+    },
+    {
+      "esn0_db": -4,
+      "channel": "rayleigh_oracle",
+      "frames": 10000,
+      "errors": {
+        "v3": 4287,
+        "v4": 4217,
+        "polar": 4215
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          1956,
+          2026
+        ],
+        "polar": [
+          2077,
+          2075
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.2741948240469117,
+        "polar": 0.9876181585273158
+      }
+    },
+    {
+      "esn0_db": -2,
+      "channel": "awgn",
+      "frames": 10000,
+      "errors": {
+        "v3": 1260,
+        "v4": 1260,
+        "polar": 1325
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          991,
+          991
+        ],
+        "polar": [
+          1011,
+          1076
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 1.0,
+        "polar": 0.16121667500792472
+      }
+    },
+    {
+      "esn0_db": -2,
+      "channel": "rayleigh_oracle",
+      "frames": 10000,
+      "errors": {
+        "v3": 2105,
+        "v4": 2048,
+        "polar": 2026
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          1333,
+          1390
+        ],
+        "polar": [
+          1403,
+          1381
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.28319740608018595,
+        "polar": 0.6906364952507785
+      }
+    },
+    {
+      "esn0_db": 0,
+      "channel": "awgn",
+      "frames": 10000,
+      "errors": {
+        "v3": 205,
+        "v4": 198,
+        "polar": 244
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          185,
+          192
+        ],
+        "polar": [
+          183,
+          229
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.7573567644910357,
+        "polar": 0.026503525076693422
+      }
+    },
+    {
+      "esn0_db": 0,
+      "channel": "rayleigh_oracle",
+      "frames": 10000,
+      "errors": {
+        "v3": 709,
+        "v4": 644,
+        "polar": 756
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          472,
+          537
+        ],
+        "polar": [
+          511,
+          623
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.043871020872494615,
+        "polar": 0.0009716141112517717
+      }
+    },
+    {
+      "esn0_db": 2,
+      "channel": "awgn",
+      "frames": 10000,
+      "errors": {
+        "v3": 12,
+        "v4": 10,
+        "polar": 29
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          10,
+          12
+        ],
+        "polar": [
+          9,
+          28
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.8318119049072266,
+        "polar": 0.0025632079923525453
+      }
+    },
+    {
+      "esn0_db": 2,
+      "channel": "rayleigh_oracle",
+      "frames": 10000,
+      "errors": {
+        "v3": 148,
+        "v4": 132,
+        "polar": 153
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          121,
+          137
+        ],
+        "polar": [
+          115,
+          136
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.35039724623965696,
+        "polar": 0.2067199822216796
+      }
+    },
+    {
+      "esn0_db": 4,
+      "channel": "awgn",
+      "frames": 10000,
+      "errors": {
+        "v3": 0,
+        "v4": 0,
+        "polar": 2
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          0,
+          0
+        ],
+        "polar": [
+          0,
+          2
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 1.0,
+        "polar": 0.5
+      }
+    },
+    {
+      "esn0_db": 4,
+      "channel": "rayleigh_oracle",
+      "frames": 10000,
+      "errors": {
+        "v3": 18,
+        "v4": 15,
+        "polar": 21
+      },
+      "discordant_v4_only_control_only": {
+        "v3": [
+          14,
+          17
+        ],
+        "polar": [
+          15,
+          21
+        ]
+      },
+      "paired_exact_p_unadjusted": {
+        "v3": 0.720100131817162,
+        "polar": 0.4050322461407632
+      }
+    }
+  ],
+  "scope": "equal-energy short offline blocks; exact ML; oracle fading; not full NR"
+}

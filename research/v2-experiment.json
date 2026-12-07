@@ -1,0 +1,465 @@
+{
+  "parent_matrix_product_exact": true,
+  "variants": {
+    "projective_3": {
+      "n": 18,
+      "k": 5,
+      "d": 6,
+      "rate": 0.2777777777777778,
+      "minimum_weight_words": 40,
+      "weight_distribution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        40,
+        0,
+        48,
+        44,
+        120,
+        420,
+        620,
+        976,
+        616,
+        200,
+        0
+      ],
+      "cross_constraint_rank": 1,
+      "basis_rank": 5
+    },
+    "projective_4": {
+      "n": 24,
+      "k": 5,
+      "d": 9,
+      "rate": 0.20833333333333334,
+      "minimum_weight_words": 40,
+      "weight_distribution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        40,
+        0,
+        0,
+        80,
+        144,
+        144,
+        328,
+        720,
+        784,
+        656,
+        156,
+        32,
+        0
+      ],
+      "cross_constraint_rank": 1,
+      "basis_rank": 5
+    },
+    "projective_5": {
+      "n": 30,
+      "k": 5,
+      "d": 12,
+      "rate": 0.16666666666666666,
+      "minimum_weight_words": 40,
+      "weight_distribution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        220,
+        160,
+        160,
+        0,
+        800,
+        1104,
+        400,
+        200,
+        0,
+        0,
+        0
+      ],
+      "cross_constraint_rank": 1,
+      "basis_rank": 5
+    },
+    "affine_3": {
+      "n": 15,
+      "k": 5,
+      "d": 6,
+      "rate": 0.3333333333333333,
+      "minimum_weight_words": 40,
+      "weight_distribution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        56,
+        64,
+        284,
+        540,
+        820,
+        904,
+        376,
+        40
+      ],
+      "cross_constraint_rank": 1,
+      "basis_rank": 5
+    },
+    "affine_4": {
+      "n": 20,
+      "k": 5,
+      "d": 9,
+      "rate": 0.25,
+      "minimum_weight_words": 40,
+      "weight_distribution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        108,
+        160,
+        192,
+        404,
+        840,
+        872,
+        400,
+        108,
+        0
+      ],
+      "cross_constraint_rank": 1,
+      "basis_rank": 5
+    },
+    "affine_5": {
+      "n": 25,
+      "k": 5,
+      "d": 12,
+      "rate": 0.2,
+      "minimum_weight_words": 40,
+      "weight_distribution": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0,
+        248,
+        192,
+        96,
+        0,
+        1024,
+        1052,
+        368,
+        104,
+        0,
+        0
+      ],
+      "cross_constraint_rank": 1,
+      "basis_rank": 5
+    }
+  },
+  "distances": {
+    "glued": 6,
+    "random": 7,
+    "rs_direct_sum": 4
+  },
+  "comparisons": [
+    {
+      "channel": "awgn",
+      "es_n0_db": 0,
+      "eb_n0_db": 1.11272488273682,
+      "frames": 1000,
+      "codes": {
+        "glued": {
+          "errors": 114,
+          "bler": 0.114,
+          "ci95": [
+            0.09496128197328355,
+            0.1353439130716079
+          ]
+        },
+        "random": {
+          "errors": 120,
+          "bler": 0.12,
+          "ci95": [
+            0.10050092374816791,
+            0.1417668637928255
+          ]
+        },
+        "rs_direct_sum": {
+          "errors": 328,
+          "bler": 0.328,
+          "ci95": [
+            0.298944000842608,
+            0.3580726557706361
+          ]
+        },
+        "glued_unitary": {
+          "errors": 139,
+          "bler": 0.139,
+          "ci95": [
+            0.1181458527649661,
+            0.16200450385548976
+          ]
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "es_n0_db": 3,
+      "eb_n0_db": 4.11272488273682,
+      "frames": 1000,
+      "codes": {
+        "glued": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        },
+        "random": {
+          "errors": 3,
+          "bler": 0.003,
+          "ci95": [
+            0.0006190999316499173,
+            0.008742023238657654
+          ]
+        },
+        "rs_direct_sum": {
+          "errors": 42,
+          "bler": 0.042,
+          "ci95": [
+            0.03043470626314015,
+            0.05635029157580088
+          ]
+        },
+        "glued_unitary": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        }
+      }
+    },
+    {
+      "channel": "awgn",
+      "es_n0_db": 6,
+      "eb_n0_db": 7.11272488273682,
+      "frames": 1000,
+      "codes": {
+        "glued": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        },
+        "random": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        },
+        "rs_direct_sum": {
+          "errors": 1,
+          "bler": 0.001,
+          "ci95": [
+            2.5317487491674634e-05,
+            0.0055589242798499
+          ]
+        },
+        "glued_unitary": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        }
+      }
+    },
+    {
+      "channel": "delay_doppler",
+      "es_n0_db": 0,
+      "eb_n0_db": 1.11272488273682,
+      "frames": 1000,
+      "codes": {
+        "glued": {
+          "errors": 182,
+          "bler": 0.182,
+          "ci95": [
+            0.1585496533114348,
+            0.20733884949016557
+          ]
+        },
+        "random": {
+          "errors": 173,
+          "bler": 0.173,
+          "ci95": [
+            0.15004636823868384,
+            0.1978966080926744
+          ]
+        },
+        "rs_direct_sum": {
+          "errors": 452,
+          "bler": 0.452,
+          "ci95": [
+            0.4208336288764247,
+            0.48344973805901
+          ]
+        },
+        "glued_unitary": {
+          "errors": 184,
+          "bler": 0.184,
+          "ci95": [
+            0.16044228318478793,
+            0.20943413341453215
+          ]
+        }
+      }
+    },
+    {
+      "channel": "delay_doppler",
+      "es_n0_db": 3,
+      "eb_n0_db": 4.11272488273682,
+      "frames": 1000,
+      "codes": {
+        "glued": {
+          "errors": 6,
+          "bler": 0.006,
+          "ci95": [
+            0.0022049824851513777,
+            0.01301342327097445
+          ]
+        },
+        "random": {
+          "errors": 10,
+          "bler": 0.01,
+          "ci95": [
+            0.004805510691058102,
+            0.018313243055112373
+          ]
+        },
+        "rs_direct_sum": {
+          "errors": 110,
+          "bler": 0.11,
+          "ci95": [
+            0.09127777445947532,
+            0.13105246363748774
+          ]
+        },
+        "glued_unitary": {
+          "errors": 12,
+          "bler": 0.012,
+          "ci95": [
+            0.006215525559595244,
+            0.020867679591036675
+          ]
+        }
+      }
+    },
+    {
+      "channel": "delay_doppler",
+      "es_n0_db": 6,
+      "eb_n0_db": 7.11272488273682,
+      "frames": 1000,
+      "codes": {
+        "glued": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        },
+        "random": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        },
+        "rs_direct_sum": {
+          "errors": 12,
+          "bler": 0.012,
+          "ci95": [
+            0.006215525559595244,
+            0.020867679591036675
+          ]
+        },
+        "glued_unitary": {
+          "errors": 0,
+          "bler": 0.0,
+          "ci95": [
+            0.0,
+            0.003682083896639526
+          ]
+        }
+      }
+    }
+  ],
+  "exact_decoder_agreement": 3000,
+  "pilot": {
+    "trials": 200,
+    "correct": 200,
+    "pilot_symbols": 15,
+    "data_symbols": 15,
+    "model": "single cyclic integer shift, separate pilot, noise std .1 per component"
+  },
+  "limitations": "Oracle full channel for data decoding, finite cyclic model, RS direct sum not optimized, no standardized LDPC/polar/OTFS, no RF or novelty claim."
+}

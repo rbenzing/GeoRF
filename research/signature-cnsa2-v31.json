@@ -1,0 +1,9 @@
+{
+  "algorithm": "ML-DSA-87",
+  "manifest_digest": "SHA-384",
+  "signature_bytes": 4627,
+  "valid_signature": true,
+  "modified_manifest_rejected": true,
+  "modified_signature_rejected": true,
+  "scope": "ephemeral localhost test only; no release trust root or release authorization"
+}

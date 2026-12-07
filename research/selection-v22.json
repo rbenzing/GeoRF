@@ -1,0 +1,488 @@
+{
+  "seed": 2202,
+  "information_bits": 8,
+  "complex_slots": 16,
+  "distances": {
+    "geo_5psk_padded": {
+      "min_squared_distance": 14.999999999999998,
+      "mean_squared_distance": 23.960358291327037,
+      "nearest_pairs": 5000
+    },
+    "nr_order_polar_qpsk": {
+      "min_squared_distance": 15.999999999999996,
+      "mean_squared_distance": 32.12549019607843,
+      "nearest_pairs": 1536
+    },
+    "geo_selected": {
+      "min_squared_distance": 14.999999999999998,
+      "mean_squared_distance": 29.97808775996082,
+      "nearest_pairs": 22
+    },
+    "geo_random_subset": {
+      "min_squared_distance": 14.999999999999998,
+      "mean_squared_distance": 30.009281344536415,
+      "nearest_pairs": 442
+    }
+  },
+  "results": [
+    {
+      "esn0_db": -4,
+      "channel": "awgn",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 1595,
+        "nr_order_polar_qpsk": 1061,
+        "geo_selected": 1047,
+        "geo_random_subset": 1123
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          435,
+          983
+        ],
+        "nr_order_polar_qpsk": [
+          602,
+          616
+        ],
+        "geo_random_subset": [
+          578,
+          654
+        ]
+      }
+    },
+    {
+      "esn0_db": -4,
+      "channel": "rayleigh_oracle",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 1812,
+        "nr_order_polar_qpsk": 1273,
+        "geo_selected": 1287,
+        "geo_random_subset": 1358
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          395,
+          920
+        ],
+        "nr_order_polar_qpsk": [
+          622,
+          608
+        ],
+        "geo_random_subset": [
+          561,
+          632
+        ]
+      }
+    },
+    {
+      "esn0_db": -2,
+      "channel": "awgn",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 787,
+        "nr_order_polar_qpsk": 392,
+        "geo_selected": 403,
+        "geo_random_subset": 366
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          244,
+          628
+        ],
+        "nr_order_polar_qpsk": [
+          319,
+          308
+        ],
+        "geo_random_subset": [
+          318,
+          281
+        ]
+      }
+    },
+    {
+      "esn0_db": -2,
+      "channel": "rayleigh_oracle",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 1178,
+        "nr_order_polar_qpsk": 615,
+        "geo_selected": 626,
+        "geo_random_subset": 684
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          280,
+          832
+        ],
+        "nr_order_polar_qpsk": [
+          420,
+          409
+        ],
+        "geo_random_subset": [
+          399,
+          457
+        ]
+      }
+    },
+    {
+      "esn0_db": 0,
+      "channel": "awgn",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 232,
+        "nr_order_polar_qpsk": 76,
+        "geo_selected": 61,
+        "geo_random_subset": 85
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          46,
+          217
+        ],
+        "nr_order_polar_qpsk": [
+          56,
+          71
+        ],
+        "geo_random_subset": [
+          58,
+          82
+        ]
+      }
+    },
+    {
+      "esn0_db": 0,
+      "channel": "rayleigh_oracle",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 580,
+        "nr_order_polar_qpsk": 213,
+        "geo_selected": 193,
+        "geo_random_subset": 230
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          105,
+          492
+        ],
+        "nr_order_polar_qpsk": [
+          153,
+          173
+        ],
+        "geo_random_subset": [
+          148,
+          185
+        ]
+      }
+    },
+    {
+      "esn0_db": 2,
+      "channel": "awgn",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 22,
+        "nr_order_polar_qpsk": 11,
+        "geo_selected": 1,
+        "geo_random_subset": 3
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          0,
+          21
+        ],
+        "nr_order_polar_qpsk": [
+          1,
+          11
+        ],
+        "geo_random_subset": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "esn0_db": 2,
+      "channel": "rayleigh_oracle",
+      "frames": 3000,
+      "errors": {
+        "geo_5psk_padded": 232,
+        "nr_order_polar_qpsk": 44,
+        "geo_selected": 50,
+        "geo_random_subset": 67
+      },
+      "discordant_selected_only_other_only": {
+        "geo_5psk_padded": [
+          29,
+          211
+        ],
+        "nr_order_polar_qpsk": [
+          46,
+          40
+        ],
+        "geo_random_subset": [
+          44,
+          61
+        ]
+      }
+    }
+  ],
+  "selected_ids": [
+    0,
+    258,
+    1005,
+    524,
+    792,
+    687,
+    1311,
+    1559,
+    2501,
+    2992,
+    1868,
+    2197,
+    2395,
+    160,
+    476,
+    1475,
+    1669,
+    2313,
+    2739,
+    1186,
+    2003,
+    2780,
+    3000,
+    108,
+    178,
+    311,
+    761,
+    1582,
+    1897,
+    2146,
+    389,
+    32,
+    997,
+    1449,
+    1939,
+    2503,
+    415,
+    1006,
+    2159,
+    714,
+    1152,
+    2918,
+    289,
+    730,
+    793,
+    958,
+    1513,
+    1637,
+    1777,
+    1918,
+    2335,
+    2362,
+    2413,
+    2771,
+    3054,
+    144,
+    522,
+    879,
+    1044,
+    1185,
+    1313,
+    1370,
+    1740,
+    2080,
+    2502,
+    2630,
+    2949,
+    2738,
+    2828,
+    242,
+    370,
+    580,
+    1421,
+    2101,
+    2452,
+    2479,
+    2862,
+    3116,
+    10,
+    185,
+    277,
+    376,
+    379,
+    501,
+    509,
+    517,
+    651,
+    692,
+    765,
+    779,
+    783,
+    876,
+    885,
+    897,
+    1000,
+    1010,
+    1019,
+    1172,
+    1235,
+    1254,
+    1288,
+    1317,
+    1422,
+    1490,
+    1503,
+    1521,
+    1673,
+    1711,
+    1715,
+    1766,
+    1782,
+    1793,
+    1877,
+    2005,
+    2039,
+    2055,
+    2125,
+    2140,
+    2141,
+    2148,
+    2491,
+    2507,
+    2508,
+    2517,
+    2726,
+    2744,
+    2790,
+    2906,
+    2934,
+    3012,
+    21,
+    24,
+    46,
+    308,
+    490,
+    719,
+    786,
+    883,
+    1183,
+    1295,
+    1304,
+    1399,
+    1555,
+    1653,
+    1706,
+    1860,
+    1875,
+    1893,
+    2138,
+    2266,
+    2377,
+    2500,
+    2514,
+    3063,
+    5,
+    196,
+    228,
+    235,
+    292,
+    392,
+    408,
+    506,
+    511,
+    512,
+    518,
+    523,
+    656,
+    790,
+    797,
+    891,
+    895,
+    1001,
+    1020,
+    1022,
+    1023,
+    1193,
+    1483,
+    1488,
+    1516,
+    1869,
+    1891,
+    1896,
+    2012,
+    2023,
+    2134,
+    2135,
+    2294,
+    2316,
+    2504,
+    2505,
+    2506,
+    2510,
+    2511,
+    2512,
+    2513,
+    2519,
+    2521,
+    2523,
+    2651,
+    2652,
+    2730,
+    2837,
+    3007,
+    3041,
+    19,
+    261,
+    390,
+    519,
+    678,
+    789,
+    799,
+    1003,
+    1008,
+    1016,
+    1017,
+    1785,
+    1889,
+    2385,
+    2481,
+    2509,
+    2515,
+    2516,
+    2520,
+    2522,
+    2524,
+    2749,
+    2910,
+    2913,
+    502,
+    503,
+    505,
+    513,
+    886,
+    1012,
+    1013,
+    1532,
+    1882,
+    2017,
+    2518,
+    2900,
+    3016,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "scope": "offline exact ML, fixed equal-energy slots, polar mother code reference; no full standard implementation"
+}

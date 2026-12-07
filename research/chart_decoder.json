@@ -1,0 +1,26 @@
+{
+  "3d": {
+    "frames": 256,
+    "exact_decision_agreement": 256,
+    "dense_complex_products_per_frame": 28431,
+    "chart_complex_products_per_frame": 351,
+    "chart_score_additions_per_frame": 9477,
+    "median_seconds": {
+      "dense": 0.0022264480001013,
+      "chart": 0.007597479999958523
+    },
+    "complex_product_reduction": 81.0
+  },
+  "4d": {
+    "frames": 256,
+    "exact_decision_agreement": 256,
+    "dense_complex_products_per_frame": 787320,
+    "chart_complex_products_per_frame": 1080,
+    "chart_score_additions_per_frame": 262440,
+    "median_seconds": {
+      "dense": 0.04298584799994387,
+      "chart": 0.5051221270000497
+    },
+    "complex_product_reduction": 729.0
+  }
+}

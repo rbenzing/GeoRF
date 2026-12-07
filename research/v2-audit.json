@@ -1,0 +1,39 @@
+{
+  "erasure_patterns_checked": 3003,
+  "erasure_count": 5,
+  "codewords": 3125,
+  "all_single_erasure_cases": 46875,
+  "iq_frames": [
+    {
+      "payload_bytes": 16,
+      "old_samples": 4157,
+      "new_samples": 2093,
+      "sample_reduction": 0.49651190762569164,
+      "trials_per_profile": 10,
+      "old_pass": 10,
+      "new_pass": 10
+    },
+    {
+      "payload_bytes": 256,
+      "old_samples": 41597,
+      "new_samples": 16493,
+      "sample_reduction": 0.603505060461091,
+      "trials_per_profile": 10,
+      "old_pass": 10,
+      "new_pass": 10
+    },
+    {
+      "payload_bytes": 1024,
+      "old_samples": 161405,
+      "new_samples": 62573,
+      "sample_reduction": 0.6123230383197547,
+      "trials_per_profile": 10,
+      "old_pass": 10,
+      "new_pass": 10
+    }
+  ],
+  "channel": "flat AWGN simulation, 15 dB sample-domain channel parameter, no hardware",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)"
+}

@@ -1,0 +1,14 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="transparent", pad=0.25, nodesep=0.35, ranksep=0.45, fontname="Helvetica", label="Resolved-cone evaluation construction", labelloc=t, fontsize=18];
+ node [shape=box, style="rounded,filled", fillcolor="#eef4fb", color="#3c6593", fontname="Helvetica", margin="0.16,0.12"];
+ edge [color="#58728c", fontname="Helvetica"];
+ cone [label="Rank-one cone X\nsingular at zero"];
+ resolution [label="Y = Tot(O(-2))\nsmooth line bundle"];
+ zero [label="Exceptional divisor E\nt = 0",fillcolor="#e5f4e9",color="#3b805b"];
+ fiber [label="q symbols per direction\nt in Fq"];
+ eval [label="Bounded sections\nF = sum t^j Pj(a)"];
+ code [label="Matrix-product code\nC = [C0 ... Cr] V"];
+ affine [label="Affine restriction\nWeyl covariance"];
+ cone -> resolution [label="resolve"];
+ resolution -> zero; resolution -> fiber; zero -> eval; fiber -> eval; eval -> code; code -> affine;
+}

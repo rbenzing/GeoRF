@@ -1,0 +1,10 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /mnt/data/georf-pq-v2
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: georf-pq
+  Building wheel for georf-pq (pyproject.toml): started
+  Building wheel for georf-pq (pyproject.toml): finished with status 'done'
+  Created wheel for georf-pq: filename=georf_pq-2.0.0rc1-py3-none-any.whl size=25850 sha256=6c456e130b2bde4205b264f1970dc49a5ff39e4d2e8210c970481f5e8a902b0c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-npqcvky9/wheels/ee/ca/07/6d180deb0fa09761bd62ec5b6384c8cf92402566f4ddb65fa1
+Successfully built georf-pq
