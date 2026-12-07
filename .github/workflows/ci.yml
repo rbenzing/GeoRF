@@ -1,5 +1,5 @@
-# Not yet executed on a hosted runner. Record the first green run in
-# docs/assurance/STATUS.md before treating any job here as evidence.
+# Results of hosted runs are recorded in docs/assurance/STATUS.md. A job is
+# evidence only once that page records it green.
 name: CI
 on: [push, pull_request, workflow_dispatch]
 permissions:
