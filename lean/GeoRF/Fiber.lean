@@ -6,8 +6,8 @@ no imports. These are arithmetic facts about one fiber. They are NOT a proof of
 any code's dimension, injectivity or minimum distance; see
 docs/assurance/STATUS.md for the theorem that would close the formal gate.
 
-Status: never compiled in this repository. CI builds this project with
-`lake build` and fails on `sorryAx`.
+CI builds this project and rejects `sorryAx` and native evaluation. The build
+record is in docs/assurance/STATUS.md.
 -/
 
 namespace GeoRF

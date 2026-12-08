@@ -9,8 +9,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: python -m pip install -e ".[dev]"
@@ -27,8 +27,8 @@ jobs:
         python: ["3.11", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install -e ".[dev,geo]"
@@ -42,7 +42,7 @@ jobs:
     env:
       GEORF_REQUIRE_OPENSSL: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: openssl version
       - run: python -m pip install -e ".[dev,geo]"
       - run: python -m unittest discover -s tests -v
@@ -50,8 +50,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - run: python -m pip install -e ".[dev]"
@@ -60,7 +60,7 @@ jobs:
   lean:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
@@ -69,5 +69,9 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          lake build 2>&1 | tee build.log
-          ! grep -E 'sorryAx|ofReduceBool|native_decide' build.log
+          # Elaborate the file directly, so that the `#print axioms` reports are
+          # in this log whether or not Lake replays an earlier build.
+          lake env lean GeoRF/Fiber.lean 2>&1 | tee axioms.log
+          # One report per theorem. Raise the count when theorems are added.
+          test "$(grep -c "'GeoRF\." axioms.log)" -eq 3
+          ! grep -E 'sorryAx|ofReduceBool|native_decide' axioms.log

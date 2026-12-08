@@ -30,7 +30,7 @@ The TLS, PKI and signing labs need OpenSSL 3.5 or later on `PATH`. Without it th
 | `research/archive/` | Historical evidence. Read-only | [research/README.md](research/README.md) |
 | `research/results/` | Evidence produced by the current code | same |
 | `docs/` | Architecture, decisions, theory, assurance, history | [docs/README.md](docs/README.md) |
-| `lean/` | Lake project with fiber identities (not yet compiled) | [status](docs/assurance/STATUS.md) |
+| `lean/` | Lake project with fiber identities, compiled only in CI | [status](docs/assurance/STATUS.md) |
 
 ## Rules that do not bend
 

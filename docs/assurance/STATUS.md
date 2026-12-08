@@ -20,8 +20,8 @@ Last updated 2026-12-07 for 4.0.0.dev0.
 | Statistical method | **Met** | One harness; 100 error events or flagged inconclusive; bound references on every result | |
 | Security components | **Laboratory only** | Tests for the session, TLS, PKI, signing and the production gate | Independent review, validated module, approved RNG, key custody, PKI operations. See [SECURITY-ASSURANCE.md](SECURITY-ASSURANCE.md) |
 | CNSA 2.0 | **Algorithm-policy alignment only** | [CNSA2-ALIGNMENT.md](CNSA2-ALIGNMENT.md) | Everything in that document's "Blocked" rows |
-| Formal verification | **Open** | `lean/` is a Lake project with three arithmetic identities. It has never been compiled | See "Formal gate" below |
-| Hosted CI | **Partly met** | First hosted run, on `cd12a8a`: 12 of 13 jobs passed, including the job that requires OpenSSL. The `lean` job failed. See the verification record | A recorded run with every job green |
+| Formal verification | **Open** | `lean/` is a Lake project with three arithmetic identities about one fiber. CI compiles them. They say nothing about any code | See "Formal gate" below |
+| Hosted CI | **Met** | Every job green on `ee5df20`, including the job that requires OpenSSL and the Lean build. See the verification record | |
 | Radio hardware | **Blocked** | None. Nothing has been transmitted | Authorized cabled or shielded tests by a qualified operator |
 | Independent review | **Blocked** | None | Signed mathematical and security review against a tagged commit |
 | Licence | **Selected** | Apache-2.0, [ADR-0007](../architecture/decisions/0007-licence.md) | Owner confirms the copyright holder and contribution terms |
@@ -35,18 +35,17 @@ The Lean files prove facts about one fiber. They say nothing about any code. The
 
 Until then the minimum distance rests on exhaustive enumeration in Python and on the written proofs in [../theory/GLUED-CODE.md](../theory/GLUED-CODE.md).
 
-The pinned Lean toolchain could not be installed in the environment where this layout was made, so the three identities in `lean/GeoRF/Fiber.lean` are unverified. Treat them as candidates until CI has built them. The first hosted run stopped before compiling them, because the project had no `lake-manifest.json`. The manifest has been added since; no run has yet reached the compiler.
+The three identities in `lean/GeoRF/Fiber.lean` were first compiled by CI on `ee5df20`, with Lean 4.19.0. CI is the only place they are checked: the toolchain is not installed in the development environment used so far. The axiom lists that `#print axioms` reports have not been read by a person.
 
 ## Open work, in priority order
 
-1. Get the `lean` job green on a hosted runner and record the run here.
-2. A frame-length code with soft iterative decoding, to close the remaining gap to capacity.
-3. An equalizer, and evaluation on standard tapped-delay-line profiles.
-4. A conformant polar comparison (12 or more payload bits, CRC, list decoding) and an LDPC reference at equal net rate.
-5. Compile the Lean project; state and prove the distance theorem.
-6. Cycle-slip detection and an interleaver for bursty channels.
-7. Independent mathematical and security review.
-8. Hardware tests in an authorized shielded or cabled setup.
+1. A frame-length code with soft iterative decoding, to close the remaining gap to capacity.
+2. An equalizer, and evaluation on standard tapped-delay-line profiles.
+3. A conformant polar comparison (12 or more payload bits, CRC, list decoding) and an LDPC reference at equal net rate.
+4. State and prove the distance theorem in Lean.
+5. Cycle-slip detection and an interleaver for bursty channels.
+6. Independent mathematical and security review.
+7. Hardware tests in an authorized shielded or cabled setup.
 
 ## Verification record
 
@@ -55,5 +54,6 @@ The pinned Lean toolchain could not be installed in the environment where this l
 | 2026-12-07 | 3.2.0rc1, `6e7f971` | Python 3.14.10, NumPy 2.5.5, SciPy 1.18.1, cryptography 51.0.1, OpenSSL 3.5.9, Windows 11 | 73 tests: 71 passed, 2 skipped (H3 not installed; symlinks not permitted) |
 | 2026-12-07 | 4.0.0.dev0, working tree on `6e7f971` | Same | 128 tests: 126 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds. With no OpenSSL on `PATH`: 119 passed, 9 skipped, no errors |
 | 2026-12-07 | 4.0.0.dev0, `cd12a8a` | GitHub-hosted runners: Ubuntu, Windows and macOS with Python 3.11 to 3.13 | [Run 47933309936](https://github.com/rbenzing/GeoRF/actions/runs/47933309936): lint, build, the nine test jobs and the job that requires OpenSSL passed. The `lean` job failed before compiling anything: no `lake-manifest.json` |
+| 2026-12-07 | 4.0.0.dev0, `ee5df20` | Same runners; Lean 4.19.0 | [Run 47939924402](https://github.com/rbenzing/GeoRF/actions/runs/47939924402): all 13 jobs passed, including the Lean build. Only warning: two actions targeted a deprecated Node.js version |
 
 Skipped tests are not validation. The H3 test needs the optional `geo` extra; the symlink test needs a platform that allows creating symlinks.

@@ -33,7 +33,7 @@ A restructuring release that resolves the findings of the 2026-12 engineering an
 - The Reed-Solomon direct-sum control is labelled as a deliberately weak control with minimum distance 4.
 - Tests that need the OpenSSL tool skip with a stated reason when it is missing, or fail when `GEORF_REQUIRE_OPENSSL=1`.
 - One CI workflow replaces three. Results of hosted runs are recorded in `docs/assurance/STATUS.md`.
-- The Lean sources are a Lake project without Mathlib. They remain uncompiled.
+- The Lean sources are a Lake project without Mathlib. CI compiles them.
 - Documentation reorganised into `docs/architecture`, `development`, `theory`, `assurance` and `history`. The bibliography was verified entry by entry and corrected.
 - Results recorded up to 3.2.0rc1 moved to `research/archive/` and are read-only. New results go to `research/results/`.
 
