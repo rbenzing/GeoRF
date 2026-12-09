@@ -1,6 +1,6 @@
 # ADR-0004: One tracking receiver with a false-alarm-derived threshold
 
-Status: Accepted
+Status: Accepted. The tracking paragraph is amended by [ADR-0008](0008-profile-v6-soft-decision-outer-code.md): the loops are driven by likelihood-weighted codewords, not by the decision alone.
 Date: 2026-12-07
 
 ## Context

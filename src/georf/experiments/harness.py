@@ -1,14 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The one Monte Carlo loop for symbol-level block error rates.
+"""The Monte Carlo loops: symbol-level block error rates and frame error counts.
 
 All codebooks at an operating point see the same messages, noise and fading, so
-comparisons are paired. A point runs until every codebook has `min_errors`
-error events or `max_blocks` is reached; points that stop early are flagged so
-that they are never read as conclusive.
+comparisons are paired. A point runs until it has `min_errors` error events or
+its budget is spent; points that stop early are flagged so that they are never
+read as conclusive.
 """
 
 import platform
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 
 import numpy as np
 import scipy
@@ -40,6 +40,21 @@ def require(condition: bool, message: str) -> None:
     """Experiment self-check that survives `python -O`."""
     if not condition:
         raise AssertionError(message)
+
+
+def error_count(trial: Callable[[int], bool], *, max_trials: int, min_errors: int = MIN_ERRORS) -> dict:
+    """Run `trial(index)`, true for an error, until `min_errors` errors or `max_trials` trials."""
+    errors = trials = 0
+    while trials < max_trials and errors < min_errors:
+        errors += bool(trial(trials))
+        trials += 1
+    return {
+        "trials": trials,
+        "errors": errors,
+        "rate": errors / trials,
+        "ci95": ci95(errors, trials),
+        "conclusive": errors >= min_errors,
+    }
 
 
 def fading(channel: str, shape: tuple[int, int], rng) -> np.ndarray | None:

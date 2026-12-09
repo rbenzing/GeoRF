@@ -9,14 +9,17 @@ A restructuring release that resolves the findings of the 2026-12 engineering an
 ### Added
 
 - Wire profile **v5**: Reed-Solomon RS(255, 223) outer code across the frame, a header protected by its own shortened codeword, and a 127-chip PN preamble with a -24 dB autocorrelation sidelobe. For a 1 KiB payload it works at about 0 dB Es/N0, against about 4 dB for v4. It is the default.
-- One receiver for every profile, with segmented preamble detection, a threshold derived from a false-alarm probability of 1e-9 per timing hypothesis, maximum-likelihood carrier-offset estimation, and decision-directed tracking of phase, frequency and timing.
+- Wire profile **v6**: a low-density parity-check outer code over GF(256), decoded iteratively from the likelihood of every inner codeword, with the header protected by the same code. For a 1 KiB payload it holds 10 % frame errors at about -3 dB Es/N0, against about 0 dB for v5, which is about 2 dB from the Shannon limit at its rate. v5 remains the default: the error floor of v6 has not been measured. See ADR-0008 and `docs/theory/OUTER-CODE.md`.
+- `coding.nbldpc`: the v6 outer code, with linear-time encoding and a sum-product decoder that uses the Walsh-Hadamard transform. `coding.gf256`: the field shared by both outer codes.
+- Experiments `inner_capacity` and `ideal_sync_frame_error_rate`.
+- One receiver for every profile, with segmented preamble detection, a threshold derived from a false-alarm probability of 1e-9 per timing hypothesis, maximum-likelihood carrier-offset estimation, and tracking of phase, frequency and timing. The loops are driven by all codewords weighted by their likelihood and start from the best of five carrier-frequency hypotheses, which removed the cycle slips seen near -3 dB.
 - Channel simulator impairments: carrier offset, clock offset, fractional delay, tapped-delay-line multipath with per-tap Doppler, and block Rayleigh fading.
 - `coding.bounds`: Griesmer bound, locality bound, Shannon limits and the finite-blocklength normal approximation.
 - `coding.reference_codes`: the 3GPP TS 38.212 clause 5.3.3.3 (32, K) block code, verified against four sources, and a searched [32, 8, 12] code.
 - `coding.rs`: Reed-Solomon codes over GF(256).
 - SigMF recordings (`.sigmf-data` and `.sigmf-meta`) with a SHA-512 of the dataset.
 - Experiments `frame_error_rate`, `reference_comparison`, `bounds_table` and `impairments`, and a runner: `python -m georf.experiments`.
-- `AGENTS.md`, `CLAUDE.md`, architecture overview, wire-profile specification, seven decision records, development workflow, experiment rules, glossary, release process, status page, `SECURITY.md`.
+- `AGENTS.md`, `CLAUDE.md`, architecture overview, wire-profile specification, eight decision records, development workflow, experiment rules, glossary, release process, status page, `SECURITY.md`.
 - Licence: Apache-2.0, with a `NOTICE` file and SPDX identifiers in every source file.
 - `scripts/check.py`: one command for lint, format, tests and build. Ruff configuration. `.gitattributes` and `.editorconfig`.
 

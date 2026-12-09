@@ -19,7 +19,7 @@ An arrow means "is imported by". Imports go left to right only.
 
 | Package | Responsibility | Must not |
 |---|---|---|
-| `georf.coding` | Finite fields, code families, byte codebooks, decoders, bounds, Reed–Solomon, reference codes. Pure mathematics on integers and symbol arrays | Know about samples, files or keys |
+| `georf.coding` | Finite fields, code families, byte codebooks, decoders, bounds, the Reed–Solomon and LDPC outer codes, reference codes. Pure mathematics on integers and symbol arrays | Know about samples, files or keys |
 | `georf.phy` | Pulse, channel simulator, acquisition and tracking, frame formats, wire profiles, IQ files | Do cryptography |
 | `georf.security` | Laboratory session, OpenSSL-based TLS/PKI/signing labs, production gate | Be imported by `coding` or `phy` |
 | `georf.telemetry` | Consent-based location context and bounded record framing | Depend on any other subpackage |
@@ -35,6 +35,7 @@ These exist exactly once. Reuse them; do not add a second.
 |---|---|
 | Gaussian elimination, rank, kernel, exhaustive codebook | `coding/field.py` |
 | Exact ML decision, dense and factorized | `coding/decoders.py` |
+| GF(256) arithmetic for both outer codes | `coding/gf256.py` |
 | Heisenberg–Weyl operators and their group law | `coding/weyl.py` |
 | PSK alphabets, chord table, codebook geometry, union bound | `coding/modulation.py` |
 | Griesmer, locality, Shannon and finite-blocklength references | `coding/bounds.py` |
@@ -62,7 +63,7 @@ flowchart LR
 
 - A **profile** is a preamble, a 256-word byte codebook and a frame format. `phy.encode(data, profile)` and `phy.decode(samples, profile)` are the whole public surface. Profiles are selected by name; nothing is negotiated. See [WIRE-PROFILES.md](WIRE-PROFILES.md).
 - The **inner code** maps one byte to one short codeword (39 ternary or 15 quinary PSK symbols) and is decoded by exhaustive maximum likelihood.
-- The **outer code** (profile v5 only) is Reed–Solomon over GF(256) across the bytes of a frame. Without it a frame is a string of independent 8-bit blocks and fails when any one fails. See [ADR-0003](decisions/0003-profile-v5-concatenated-code.md).
+- The **outer code** works across the bytes of a frame. Without one a frame is a string of independent 8-bit blocks and fails when any one fails. In profile v5 it is Reed–Solomon over GF(256), decoded from hard decisions ([ADR-0003](decisions/0003-profile-v5-concatenated-code.md)). In v6 it is an LDPC code over GF(256), decoded iteratively from the likelihood of every inner codeword ([ADR-0008](decisions/0008-profile-v6-soft-decision-outer-code.md), [theory](../theory/OUTER-CODE.md)).
 - The **receiver** is the same for every profile. See [ADR-0004](decisions/0004-one-tracking-receiver.md).
 
 ## Security components
@@ -82,7 +83,7 @@ Two cryptographic module boundaries exist and must not be confused: the `cryptog
 ## What is deliberately absent
 
 - No equalizer. Delay spread beyond a fraction of a symbol is expected to fail.
-- No frame-length modern code (LDPC or polar with list decoding). The outer code is classical Reed–Solomon.
+- No code on the channel symbols themselves. The frame-length code of v6 sits on top of the 15-symbol inner codebook, which caps what it can reach.
 - No hardware abstraction, no network service beyond localhost labs, no production key management.
 
 Open work is tracked in [../assurance/STATUS.md](../assurance/STATUS.md).

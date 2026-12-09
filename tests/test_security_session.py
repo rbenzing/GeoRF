@@ -119,7 +119,7 @@ class HandshakeTests(unittest.TestCase):
         self.assertNotEqual(a.tx, c.tx)
 
     def test_over_the_simulated_modem(self):
-        for profile in ("v2", "v5"):
+        for profile in ("v2", "v5", "v6"):
             link = iq_link(profile)
             a, b = handshake(link)
             self.assertEqual(b.open(link(a.seal(b"over IQ"))), b"over IQ")

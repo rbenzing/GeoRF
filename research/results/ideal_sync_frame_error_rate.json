@@ -1,0 +1,316 @@
+{
+  "experiment": "ideal_sync_frame_error_rate",
+  "description": "Frame error rate of v5 and v6 when synchronization and channel knowledge are perfect.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "payload_bytes": [
+      256,
+      1024
+    ],
+    "profiles": {
+      "v5": {
+        "bits_per_symbol": 0.4664052287581699,
+        "shannon_es_n0_db": -4.183205327343799,
+        "sweeps": {
+          "256": {
+            "frame_symbols": 5460,
+            "points": [
+              {
+                "es_n0_db": -1.5,
+                "frames": 106,
+                "frame_errors": 100,
+                "fer": 0.9433962264150944,
+                "ci95": [
+                  0.8808622861377607,
+                  0.9789466334687663
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 4.860391656234672e-140
+              },
+              {
+                "es_n0_db": -1.0,
+                "frames": 352,
+                "frame_errors": 100,
+                "fer": 0.2840909090909091,
+                "ci95": [
+                  0.23754911482351143,
+                  0.3343076397416397
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 1.0260536167620611e-184
+              },
+              {
+                "es_n0_db": -0.5,
+                "frames": 3000,
+                "frame_errors": 23,
+                "fer": 0.007666666666666666,
+                "ci95": [
+                  0.004866036233360932,
+                  0.011481682060433044
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 7.822572041996634e-238
+              },
+              {
+                "es_n0_db": 0.0,
+                "frames": 3000,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0012288708038255115
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 2.25495931546863e-300
+              },
+              {
+                "es_n0_db": 0.5,
+                "frames": 3000,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0012288708038255115
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 0.0
+              }
+            ]
+          },
+          "1024": {
+            "frame_symbols": 18420,
+            "points": [
+              {
+                "es_n0_db": -1.5,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 0.0
+              },
+              {
+                "es_n0_db": -1.0,
+                "frames": 161,
+                "frame_errors": 100,
+                "fer": 0.6211180124223602,
+                "ci95": [
+                  0.5414032171238533,
+                  0.6962860903733061
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 0.0
+              },
+              {
+                "es_n0_db": -0.5,
+                "frames": 600,
+                "frame_errors": 12,
+                "fer": 0.02,
+                "ci95": [
+                  0.010375953483207256,
+                  0.034675159686079746
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 0.0
+              },
+              {
+                "es_n0_db": 0.0,
+                "frames": 600,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.006129271330669257
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 0.0
+              },
+              {
+                "es_n0_db": 0.5,
+                "frames": 600,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.006129271330669257
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 0.0
+              }
+            ]
+          }
+        }
+      },
+      "v6": {
+        "bits_per_symbol": 0.4,
+        "shannon_es_n0_db": -4.955183845713597,
+        "sweeps": {
+          "256": {
+            "frame_symbols": 5565,
+            "points": [
+              {
+                "es_n0_db": -4.0,
+                "frames": 107,
+                "frame_errors": 100,
+                "fer": 0.9345794392523364,
+                "ci95": [
+                  0.8698465353124423,
+                  0.973295103114392
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 3.1916061121964508e-18
+              },
+              {
+                "es_n0_db": -3.75,
+                "frames": 151,
+                "frame_errors": 100,
+                "fer": 0.6622516556291391,
+                "ci95": [
+                  0.5808785053986611,
+                  0.7371156577716449
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 6.803043160447017e-25
+              },
+              {
+                "es_n0_db": -3.5,
+                "frames": 680,
+                "frame_errors": 100,
+                "fer": 0.14705882352941177,
+                "ci95": [
+                  0.12128250561197727,
+                  0.17594129782445278
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 8.711501239062547e-33
+              },
+              {
+                "es_n0_db": -3.25,
+                "frames": 3000,
+                "frame_errors": 18,
+                "fer": 0.006,
+                "ci95": [
+                  0.003559741583024746,
+                  0.009466070736543326
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 5.895724754612727e-42
+              },
+              {
+                "es_n0_db": -3.0,
+                "frames": 3000,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0012288708038255115
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 1.833983131443074e-52
+              },
+              {
+                "es_n0_db": -2.5,
+                "frames": 3000,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.0012288708038255115
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 9.254463743679055e-78
+              }
+            ]
+          },
+          "1024": {
+            "frame_symbols": 20925,
+            "points": [
+              {
+                "es_n0_db": -4.0,
+                "frames": 100,
+                "frame_errors": 100,
+                "fer": 1.0,
+                "ci95": [
+                  0.9637833073548235,
+                  1.0
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 2.3828769641650602e-40
+              },
+              {
+                "es_n0_db": -3.75,
+                "frames": 163,
+                "frame_errors": 100,
+                "fer": 0.6134969325153374,
+                "ci95": [
+                  0.5341620785507748,
+                  0.688625021402398
+                ],
+                "conclusive": true,
+                "normal_approximation_fer": 5.99588635569481e-61
+              },
+              {
+                "es_n0_db": -3.5,
+                "frames": 600,
+                "frame_errors": 3,
+                "fer": 0.005,
+                "ci95": [
+                  0.0010323095169951205,
+                  0.014542042139563284
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 3.048518502270774e-86
+              },
+              {
+                "es_n0_db": -3.25,
+                "frames": 600,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.006129271330669257
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 2.0079911100084212e-116
+              },
+              {
+                "es_n0_db": -3.0,
+                "frames": 600,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.006129271330669257
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 1.0484411552542651e-151
+              },
+              {
+                "es_n0_db": -2.5,
+                "frames": 600,
+                "frame_errors": 0,
+                "fer": 0.0,
+                "ci95": [
+                  0.0,
+                  0.006129271330669257
+                ],
+                "conclusive": false,
+                "normal_approximation_fer": 1.5531218259697586e-238
+              }
+            ]
+          }
+        }
+      }
+    },
+    "scope": "white noise; ideal timing, carrier, gain and noise variance; new random payload per frame"
+  }
+}

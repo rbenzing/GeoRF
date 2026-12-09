@@ -4,7 +4,8 @@
 A profile is a preamble, a 256-word byte codebook and a frame format. Profiles
 are selected explicitly by name; nothing is negotiated or downgraded. v1 to v4
 are frozen as transmitted. v5 adds a frame-level outer code, a protected header
-and a preamble with low autocorrelation sidelobes.
+and a preamble with low autocorrelation sidelobes. v6 replaces the outer code
+with one that is decoded iteratively from soft decisions.
 """
 
 from functools import cache
@@ -16,11 +17,11 @@ from ..coding import labeling, selection, veronese
 from ..coding.decoders import FactorizedDecoder
 from ..coding.glued import prefix_labels
 from ..coding.modulation import psk
-from .framing import MAX_PAYLOAD, ConcatenatedFraming, CrcFraming
+from .framing import MAX_PAYLOAD, ConcatenatedFraming, CrcFraming, LdpcFraming
 from .pulse import SPS, rrc
-from .receiver import Demodulator, acquire
+from .receiver import acquire, demodulator
 
-PROFILE_NAMES = ("v1", "v2", "v3", "v4", "v5")
+PROFILE_NAMES = ("v1", "v2", "v3", "v4", "v5", "v6")
 DEFAULT_PROFILE = "v5"
 
 # 127-chip maximal-length sequence (x^7 + x^3 + x^2 + x + 1), sent as BPSK. The
@@ -66,6 +67,8 @@ def profile(name: str) -> Profile:
         return Profile(name, _random_psk3(94), labeling.labels(), psk(5), CrcFraming(b"GR4\x01"))
     if name == "v5":
         return Profile(name, _pn127(), labeling.labels(), psk(5), ConcatenatedFraming(b"GR5\x01"))
+    if name == "v6":
+        return Profile(name, _pn127(), labeling.labels(), psk(5), LdpcFraming(b"GR6\x01"))
     raise ValueError("unknown IQ profile")
 
 
@@ -82,7 +85,8 @@ def decode(iq, profile_name: str = DEFAULT_PROFILE, *, factorized: bool = False)
     """Recover the payload of the one frame in a capture, or raise ValueError.
 
     `factorized` selects the per-symbol factorized metric instead of the dense
-    one. Both are exact maximum likelihood per inner codeword.
+    one for the hard decisions. Both are exact maximum likelihood per inner
+    codeword.
     """
     p = profile(profile_name)
     iq = np.asarray(iq, dtype=complex)
@@ -96,5 +100,5 @@ def decode(iq, profile_name: str = DEFAULT_PROFILE, *, factorized: bool = False)
         def decide(received, gain):
             return decoder.decode(received, gain)[0]
 
-    demodulator = Demodulator(matched, acquire(matched, p.preamble), len(p.preamble), p.book, decide=decide)
-    return p.framing.parse(demodulator.read)
+    tracker = demodulator(matched, acquire(matched, p.preamble), len(p.preamble), p.book, decide=decide)
+    return p.framing.parse(tracker.read, tracker.read_soft)

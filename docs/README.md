@@ -14,7 +14,7 @@ Each topic has one authoritative document. If two documents disagree, the one li
 ## Architecture
 
 - [OVERVIEW.md](architecture/OVERVIEW.md): packages, dependency rules, transmit and receive paths.
-- [WIRE-PROFILES.md](architecture/WIRE-PROFILES.md): the specification of profiles v1 to v5.
+- [WIRE-PROFILES.md](architecture/WIRE-PROFILES.md): the specification of profiles v1 to v6.
 - [decisions/](architecture/decisions/README.md): architecture decision records. Why things are the way they are.
 
 ## Development
@@ -27,7 +27,8 @@ Each topic has one authoritative document. If two documents disagree, the one li
 ## Theory
 
 - [RHEC-CONSTRUCTION.md](theory/RHEC-CONSTRUCTION.md): the resolved-cone evaluation family, with proofs.
-- [GLUED-CODE.md](theory/GLUED-CODE.md): the [15, 5, 6] code over GF(5) behind profiles v2 to v5, with its bounds.
+- [GLUED-CODE.md](theory/GLUED-CODE.md): the [15, 5, 6] code over GF(5) behind profiles v2 to v6, with its bounds.
+- [OUTER-CODE.md](theory/OUTER-CODE.md): the soft-decision LDPC outer code of profile v6 and how the receiver feeds it.
 - [PRIOR-ART.md](theory/PRIOR-ART.md): what is known and what is not claimed.
 - [REFERENCES.md](theory/REFERENCES.md) and [references.bib](theory/references.bib): the bibliography.
 - [papers/](theory/papers/): working manuscripts. None is peer reviewed.

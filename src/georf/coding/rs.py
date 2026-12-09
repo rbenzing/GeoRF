@@ -1,23 +1,13 @@
 # SPDX-License-Identifier: Apache-2.0
 """Systematic Reed-Solomon codes over GF(256) with errors-only decoding.
 
-Field polynomial x^8 + x^4 + x^3 + x^2 + 1 (0x11D); generator roots
-alpha^0 .. alpha^(parity-1). Shortened codes are handled by length alone.
-This is the frame-level outer code of wire profile v5.
+The field is the one in `gf256`; generator roots alpha^0 .. alpha^(parity-1).
+Shortened codes are handled by length alone. This is the frame-level outer
+code of wire profile v5 and the header code of v5 and v6.
 """
 
-_PRIMITIVE = 0x11D
-_EXP = [0] * 510
-_LOG = [0] * 256
-_value = 1
-for _i in range(255):
-    _EXP[_i] = _value
-    _LOG[_value] = _i
-    _value <<= 1
-    if _value & 0x100:
-        _value ^= _PRIMITIVE
-for _i in range(255, 510):
-    _EXP[_i] = _EXP[_i - 255]
+from .gf256 import EXP as _EXP
+from .gf256 import LOG as _LOG
 
 _UNCORRECTABLE = "uncorrectable Reed-Solomon block"
 

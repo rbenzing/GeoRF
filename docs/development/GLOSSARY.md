@@ -28,14 +28,20 @@ These terms are binding in code, tests and documents. Several entries exist beca
 | **Expurgation**, **codeword selection** | Keeping a subset of a code's words. v3 and v4 keep 256 of 3125 | "shaping" |
 | **Shaping** | Changing the positions or probabilities of constellation points to approach a Gaussian input. Not done anywhere in this project; constant-modulus signalling has no shaping gain | For labeling or selection |
 | **Inner code** | The byte-to-codeword map: 39 or 15 PSK symbols per byte, decoded by exhaustive ML | |
-| **Outer code** | The Reed–Solomon code across the bytes of a frame, in profile v5 | |
+| **Outer code** | The code across the bytes of a frame: Reed–Solomon in profile v5, an LDPC code over GF(256) in v6 | |
+| **Hard decision**, **soft decision** | A hard decision is the single most likely codeword. A soft decision keeps the likelihood of every codeword. v5 decodes its outer code from hard decisions, v6 from soft ones | "soft" for a quantized hard decision |
+| **Constrained capacity** | The mutual information of a channel whose input is restricted to a fixed signal set, here the 256 inner codewords. Below the Shannon capacity, which allows any input | "capacity" unqualified |
+| **Error floor** | The region where the error rate stops falling steeply with Es/N0, usually because of low-weight codewords. Not measured for the v6 code | |
+| **Wrong codeword** | A decoder output that satisfies every check but is not what was sent. Only the CRC can catch it | "undetected error", unless it also passes the CRC |
+| **Ideal synchronization** | A simulation in which the receiver is given timing, carrier, gain and noise variance. The difference from the full receiver is the cost of synchronization | |
+| **Cycle slip** | A tracking loop leaving lock and settling, if at all, at a different phase | |
 | **Block error rate (BLER)** | Probability that one inner codeword is decided wrongly | "error rate" unqualified |
 | **Frame error rate (FER)** | Probability that a whole frame fails its checks | BLER |
 | **Locality**, **availability** | Number of other symbols needed to repair one erased symbol, and the number of disjoint ways to do it. Storage metrics | As a link-performance advantage |
 | **Griesmer bound** | n ≥ Σ ⌈d/qⁱ⌉ for i from 0 to k − 1. An upper bound on d, not always achievable | |
 | **Locality bound** | d ≤ n − k − ⌈k/r⌉ + 2 for locality r | |
 | **Normal approximation** | Finite-blocklength estimate of the best achievable error rate. An approximation, not a bound, and loose at very short lengths | "bound", "limit" |
-| **Exact ML** | Maximum-likelihood decision by comparing every candidate. What every decoder here does | |
+| **Exact ML** | Maximum-likelihood decision by comparing every candidate. What every inner decoder here does. The v6 outer decoder is iterative and is not maximum likelihood | |
 
 ## Baselines
 

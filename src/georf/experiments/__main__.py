@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import algebra, decoders, delay_doppler, modem, short_block
+from . import algebra, decoders, delay_doppler, modem, outer_code, short_block
 from .harness import environment
 
 EXPERIMENTS = {
@@ -34,6 +34,8 @@ EXPERIMENTS = {
     "shift_acquisition": delay_doppler.shift_acquisition,
     "block_channel": delay_doppler.block_channel,
     "pilot_budget": delay_doppler.pilot_budget,
+    "inner_capacity": outer_code.inner_capacity,
+    "ideal_sync_frame_error_rate": outer_code.ideal_sync_frame_error_rate,
     "frame_error_rate": modem.frame_error_rate,
     "waveform_audit": modem.waveform_audit,
     "impairments": modem.impairments,

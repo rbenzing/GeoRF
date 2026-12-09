@@ -34,6 +34,10 @@
           "v5": {
             "samples": 6057,
             "passed": 10
+          },
+          "v6": {
+            "samples": 4137,
+            "passed": 10
           }
         }
       },
@@ -60,6 +64,10 @@
           "v5": {
             "samples": 22377,
             "passed": 10
+          },
+          "v6": {
+            "samples": 22797,
+            "passed": 10
           }
         }
       },
@@ -85,6 +93,10 @@
           },
           "v5": {
             "samples": 74217,
+            "passed": 10
+          },
+          "v6": {
+            "samples": 84237,
             "passed": 10
           }
         }

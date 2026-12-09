@@ -13,7 +13,7 @@ import threading
 from .. import phy
 from ..phy.channel import simulate
 
-BRIDGE_PROFILES = ("v2", "v3", "v4", "v5")
+BRIDGE_PROFILES = ("v2", "v3", "v4", "v5", "v6")
 ES_N0_DB = 23.0
 
 

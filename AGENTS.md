@@ -21,7 +21,7 @@ The TLS, PKI and signing labs need OpenSSL 3.5 or later on `PATH`. Without it th
 
 | Path | Holds | Read first |
 |---|---|---|
-| `src/georf/coding/` | Field arithmetic, code families, byte codebooks, decoders, bounds, Reed–Solomon, reference codes | [architecture overview](docs/architecture/OVERVIEW.md) |
+| `src/georf/coding/` | Field arithmetic, code families, byte codebooks, decoders, bounds, Reed–Solomon and LDPC outer codes, reference codes | [architecture overview](docs/architecture/OVERVIEW.md) |
 | `src/georf/phy/` | Pulse, channel simulator, receiver, framing, wire profiles, IQ files | [wire profiles](docs/architecture/WIRE-PROFILES.md) |
 | `src/georf/security/` | Laboratory session, OpenSSL labs, release signing, production gate | [security assurance](docs/assurance/SECURITY-ASSURANCE.md) |
 | `src/georf/telemetry/` | Consent-based location context and record framing | module docstrings |
@@ -34,8 +34,8 @@ The TLS, PKI and signing labs need OpenSSL 3.5 or later on `PATH`. Without it th
 
 ## Rules that do not bend
 
-1. **Wire profiles are frozen.** The label tables, preambles and frame formats of v1 to v5 are pinned by digests in `tests/test_coding_codebooks.py` and `tests/test_phy_modem.py`. A different table is a new profile with a new name, a new frame magic and an ADR. Never update a digest to make a test pass.
-2. **Some code is part of the wire format.** The pivot order in `coding/field.py` and the seeded searches in `coding/veronese.py`, `coding/selection.py` and `coding/labeling.py` determine those tables. Refactor them only with the digests green.
+1. **Wire profiles are frozen.** The label tables, preambles, outer codes and frame formats of v1 to v6 are pinned by digests in `tests/test_coding_codebooks.py`, `tests/test_coding_nbldpc.py` and `tests/test_phy_modem.py`. A different table is a new profile with a new name, a new frame magic and an ADR. Never update a digest to make a test pass.
+2. **Some code is part of the wire format.** The pivot order in `coding/field.py`, the seeded searches in `coding/veronese.py`, `coding/selection.py` and `coding/labeling.py`, the field tables in `coding/gf256.py` and the graph construction in `coding/nbldpc.py` determine those tables. Refactor them only with the digests green.
 3. **Evidence is immutable.** Never edit or regenerate anything under `research/archive/`. New evidence comes only from `python -m georf.experiments run`, into `research/results/`. Quick runs write nothing.
 4. **Claims need a reference.** A performance statement names its metric as the [glossary](docs/development/GLOSSARY.md) defines it, its operating point, a bound or limit for scale, and a baseline described exactly. A point with fewer than 100 error events is reported as inconclusive. See [experiment rules](docs/development/EXPERIMENTS.md).
 5. **Standards are cited, not remembered.** Give the document, version, clause and retrieval date. Never transcribe a table from memory: check it against two independent sources and add a structural test, as `reference_codes.py` does.

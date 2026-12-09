@@ -35,6 +35,14 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual(point["blocks"], 4000)
         self.assertFalse(point["codes"]["strong"]["conclusive"])
 
+    def test_error_count_stops_on_errors_or_budget(self):
+        enough = harness.error_count(lambda i: i % 2 == 0, max_trials=1000, min_errors=10)
+        self.assertEqual((enough["trials"], enough["errors"], enough["conclusive"]), (19, 10, True))
+        short = harness.error_count(lambda i: i == 3, max_trials=50, min_errors=10)
+        self.assertEqual((short["trials"], short["errors"], short["conclusive"]), (50, 1, False))
+        self.assertAlmostEqual(short["rate"], 0.02)
+        self.assertTrue(short["ci95"][0] < 0.02 < short["ci95"][1])
+
     def test_paired_comparison_and_fading_models(self):
         books = short_block.reference_books()
         self.assertEqual({b.shape for b in books.values()}, {(256, 16)})
@@ -99,6 +107,7 @@ class RegistryTests(unittest.TestCase):
     def test_rates_and_fir_validation(self):
         self.assertAlmostEqual(modem.bits_per_symbol("v4"), 8 / 15)
         self.assertAlmostEqual(modem.bits_per_symbol("v5"), 8 / 15 * 223 / 255)
+        self.assertAlmostEqual(modem.bits_per_symbol("v6"), 8 / 15 * 3 / 4)
         self.assertAlmostEqual(modem.bits_per_symbol("v1"), 8 / 39)
         self.assertLess(modem.fir_identification()["noiseless_max_error"], 1e-12)
         with self.assertRaises(ValueError):
@@ -132,7 +141,7 @@ class CliTests(unittest.TestCase):
     def test_profiles_listing(self):
         rows = json.loads(self.run_cli("profiles"))
         self.assertEqual([row["profile"] for row in rows], list(phy.PROFILE_NAMES))
-        self.assertEqual(rows[-1]["framing"], "ConcatenatedFraming")
+        self.assertEqual([row["framing"] for row in rows[-2:]], ["ConcatenatedFraming", "LdpcFraming"])
 
     def test_secure_demo(self):
         result = json.loads(self.run_cli("secure-demo", "--profile", "v5"))

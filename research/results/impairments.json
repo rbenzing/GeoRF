@@ -68,6 +68,34 @@
           "-3 dB at 4 samples": 5,
           "-6 dB at 2 samples": 5
         }
+      },
+      "v6": {
+        "frame_samples": 84237,
+        "carrier_offset_cycles_per_sample": {
+          "1e-05": 5,
+          "0.0001": 5,
+          "0.001": 5,
+          "0.002": 5,
+          "0.003": 5,
+          "0.005": 0
+        },
+        "clock_offset_ppm": {
+          "20": 5,
+          "100": 5,
+          "300": 5,
+          "1000": 0
+        },
+        "fractional_delay_samples": {
+          "0.25": 5,
+          "0.5": 5,
+          "0.75": 5
+        },
+        "two_ray_echo": {
+          "-10 dB at 4 samples": 5,
+          "-6 dB at 4 samples": 5,
+          "-3 dB at 4 samples": 5,
+          "-6 dB at 2 samples": 5
+        }
       }
     },
     "v5_exponential_multipath_at_20_db": {
@@ -81,15 +109,15 @@
       },
       "1.0 symbol rms-scale": {
         "realizations": 40,
-        "decoded": 34
+        "decoded": 35
       }
     },
     "v5_block_rayleigh_fading": [
       {
         "mean_es_n0_db": 5,
         "frames": 200,
-        "decoded": 161,
-        "fer": 0.19499999999999995
+        "decoded": 160,
+        "fer": 0.19999999999999996
       },
       {
         "mean_es_n0_db": 10,

@@ -1,0 +1,122 @@
+{
+  "experiment": "inner_capacity",
+  "description": "Information the 256-word inner codebook can carry per symbol, against Es/N0.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "codebook": "v4 labels on 5-PSK, 256 words of 15 symbols",
+    "blocks_per_point": 100000,
+    "rows": [
+      {
+        "es_n0_db": -8,
+        "bits_per_symbol": 0.2073299239091618,
+        "standard_error": 0.0005569795086522924,
+        "unconstrained_bits_per_symbol": 0.21224474326039539,
+        "largest_outer_rate": 0.3887436073296784,
+        "byte_error_rate": 0.75966
+      },
+      {
+        "es_n0_db": -7,
+        "bits_per_symbol": 0.25245671974765566,
+        "standard_error": 0.0005821267750684646,
+        "unconstrained_bits_per_symbol": 0.26246470714087766,
+        "largest_outer_rate": 0.47335634952685435,
+        "byte_error_rate": 0.68065
+      },
+      {
+        "es_n0_db": -6,
+        "bits_per_symbol": 0.3028489330973253,
+        "standard_error": 0.0005877896173635751,
+        "unconstrained_bits_per_symbol": 0.32329932269384243,
+        "largest_outer_rate": 0.5678417495574849,
+        "byte_error_rate": 0.5832
+      },
+      {
+        "es_n0_db": -5,
+        "bits_per_symbol": 0.3570579349282923,
+        "standard_error": 0.0005645144480707096,
+        "unconstrained_bits_per_symbol": 0.39640916116311387,
+        "largest_outer_rate": 0.6694836279905481,
+        "byte_error_rate": 0.46856
+      },
+      {
+        "es_n0_db": -4,
+        "bits_per_symbol": 0.40979325606674366,
+        "standard_error": 0.000510233795323327,
+        "unconstrained_bits_per_symbol": 0.4834749533456802,
+        "largest_outer_rate": 0.7683623551251444,
+        "byte_error_rate": 0.34438
+      },
+      {
+        "es_n0_db": -3,
+        "bits_per_symbol": 0.45608081473184947,
+        "standard_error": 0.00042817410980599445,
+        "unconstrained_bits_per_symbol": 0.5861039264453475,
+        "largest_outer_rate": 0.8551515276222178,
+        "byte_error_rate": 0.22498
+      },
+      {
+        "es_n0_db": -2,
+        "bits_per_symbol": 0.49278472531436746,
+        "standard_error": 0.0003226095439609348,
+        "unconstrained_bits_per_symbol": 0.7057190507735135,
+        "largest_outer_rate": 0.923971359964439,
+        "byte_error_rate": 0.12249
+      },
+      {
+        "es_n0_db": -1,
+        "bits_per_symbol": 0.5158151781665979,
+        "standard_error": 0.00021205541413106603,
+        "unconstrained_bits_per_symbol": 0.8434438252036525,
+        "largest_outer_rate": 0.9671534590623712,
+        "byte_error_rate": 0.05546
+      },
+      {
+        "es_n0_db": 0,
+        "bits_per_symbol": 0.527551372327095,
+        "standard_error": 0.00011901633162465639,
+        "unconstrained_bits_per_symbol": 1.0,
+        "largest_outer_rate": 0.9891588231133033,
+        "byte_error_rate": 0.01916
+      },
+      {
+        "es_n0_db": 1,
+        "bits_per_symbol": 0.5319443869199254,
+        "standard_error": 5.6727078027819124e-05,
+        "unconstrained_bits_per_symbol": 1.1756366346923888,
+        "largest_outer_rate": 0.9973957254748602,
+        "byte_error_rate": 0.00466
+      },
+      {
+        "es_n0_db": 2,
+        "bits_per_symbol": 0.5330362873330963,
+        "standard_error": 3.0722620573465196e-05,
+        "unconstrained_bits_per_symbol": 1.3701046697509862,
+        "largest_outer_rate": 0.9994430387495554,
+        "byte_error_rate": 0.00091
+      },
+      {
+        "es_n0_db": 3,
+        "bits_per_symbol": 0.5333161213620994,
+        "standard_error": 4.524776367005392e-06,
+        "unconstrained_bits_per_symbol": 1.5826823549115563,
+        "largest_outer_rate": 0.9999677275539363,
+        "byte_error_rate": 6e-05
+      },
+      {
+        "es_n0_db": 4,
+        "bits_per_symbol": 0.5333326822541639,
+        "standard_error": 3.4579824583589327e-07,
+        "unconstrained_bits_per_symbol": 1.8122461913006254,
+        "largest_outer_rate": 0.9999987792265572,
+        "byte_error_rate": 0.0
+      }
+    ],
+    "scope": "white noise, known gain and noise variance; Monte Carlo estimate of mutual information"
+  }
+}

@@ -1,6 +1,6 @@
 # References
 
-Every entry was checked against the publisher, Crossref, arXiv or the standards body on 2026-12-07. Fields that could not be confirmed are marked. Third-party PDFs are not redistributed. This is a targeted bibliography, not a systematic review. BibTeX for the papers is in [references.bib](references.bib).
+Every entry was checked against the publisher, Crossref, arXiv or the standards body on 2026-12-07; R26 to R32 were checked against Crossref on 2026-12-09. Fields that could not be confirmed are marked. Third-party PDFs are not redistributed. This is a targeted bibliography, not a systematic review. BibTeX for the papers is in [references.bib](references.bib).
 
 ## Papers
 
@@ -29,6 +29,13 @@ Every entry was checked against the publisher, Crossref, arXiv or the standards 
 | R23 | P. Gopalan, C. Huang, H. Simitci and S. Yekhanin, "On the locality of codeword symbols", IEEE Transactions on Information Theory 58(11), 6925–6934, 2012. doi:[10.1109/TIT.2012.2208937](https://doi.org/10.1109/TIT.2012.2208937) | The distance bound for codes with locality |
 | R24 | Y. Polyanskiy, H. V. Poor and S. Verdú, "Channel coding rate in the finite blocklength regime", IEEE Transactions on Information Theory 56(5), 2307–2359, 2010. doi:[10.1109/TIT.2010.2043769](https://doi.org/10.1109/TIT.2010.2043769) | Finite-blocklength reference for short blocks |
 | R25 | G. D. Forney, Jr., *Concatenated Codes*, MIT Press, Cambridge, MA, 1966 (Research Monograph 37). Year also cited as 1967; no DOI found | The inner/outer construction used by profile v5 |
+| R26 | M. C. Davey and D. MacKay, "Low-density parity check codes over GF(q)", IEEE Communications Letters 2(6), 165–167, 1998. doi:[10.1109/4234.681360](https://doi.org/10.1109/4234.681360) | LDPC codes over large fields; the family of the v6 outer code |
+| R27 | D. Declercq and M. Fossorier, "Decoding algorithms for nonbinary LDPC codes over GF(q)", IEEE Transactions on Communications 55(4), 633–643, 2007. doi:[10.1109/TCOMM.2007.894088](https://doi.org/10.1109/TCOMM.2007.894088) | Sum-product decoding over GF(q) with a fast transform |
+| R28 | C. Poulliat, M. Fossorier and D. Declercq, "Design of regular (2, d_c)-LDPC codes over GF(q) using their binary images", IEEE Transactions on Communications 56(10), 1626–1635, 2008. doi:[10.1109/TCOMM.2008.060527](https://doi.org/10.1109/TCOMM.2008.060527) | Codes with two checks per symbol: the design that was tried first and rejected at rate 3/4 |
+| R29 | X.-Y. Hu, E. Eleftheriou and D. M. Arnold, "Regular and irregular progressive edge-growth Tanner graphs", IEEE Transactions on Information Theory 51(1), 386–398, 2005. doi:[10.1109/TIT.2004.839541](https://doi.org/10.1109/TIT.2004.839541) | Progressive edge growth, used to place the information bytes |
+| R30 | H. Jin, A. Khandekar and R. McEliece, "Irregular repeat-accumulate codes", Proc. 2nd International Symposium on Turbo Codes and Related Topics, Brest, 2000. Pages (1–8) and month (September) not confirmed against a primary record; no DOI found | The staircase parity structure and its linear-time encoding |
+| R31 | L. Barnault and D. Declercq, "Fast decoding algorithm for LDPC over GF(2^q)", Proc. IEEE Information Theory Workshop, Paris, 2003, 70–73. doi:[10.1109/ITW.2003.1216697](https://doi.org/10.1109/ITW.2003.1216697) | The Walsh–Hadamard check-node update |
+| R32 | G. Ungerboeck, "Channel coding with multilevel/phase signals", IEEE Transactions on Information Theory 28(1), 55–67, 1982. doi:[10.1109/TIT.1982.1056454](https://doi.org/10.1109/TIT.1982.1056454) | Capacity of a channel whose input is restricted to a fixed signal set |
 
 R17 and R18 are the two NIST standards below; the numbers are kept so that older documents still resolve.
 

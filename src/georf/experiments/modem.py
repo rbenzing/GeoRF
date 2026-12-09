@@ -13,7 +13,7 @@ from ..coding import bounds
 from ..phy.channel import rayleigh_taps, simulate
 from ..phy.pulse import SPS, rrc
 from ..phy.receiver import sync_floor_db
-from .harness import MIN_ERRORS, ci95
+from .harness import MIN_ERRORS, error_count
 
 ES_N0_SWEEPS = {
     "v1": (-5, -4, -3, -2, -1, 0),
@@ -21,14 +21,14 @@ ES_N0_SWEEPS = {
     "v3": (1, 2, 3, 4, 5, 6),
     "v4": (1, 2, 3, 4, 5, 6),
     "v5": (-3, -2, -1, 0, 1, 2),
+    "v6": (-5, -4, -3, -2, -1, 0),
 }
 
 
 def bits_per_symbol(name: str) -> float:
     """Information bits per payload symbol, counting the outer code but not framing overhead."""
     p = phy.profile(name)
-    outer = (255 - p.framing.parity) / 255 if hasattr(p.framing, "parity") else 1.0
-    return 8 / p.width * outer
+    return 8 / p.width * p.framing.rate
 
 
 def _outcome(capture, name: str, data: bytes) -> str:
@@ -40,20 +40,22 @@ def _outcome(capture, name: str, data: bytes) -> str:
 
 def _frame_errors(name, data, es_n0_db, *, seed, min_errors, max_frames, **channel) -> dict:
     waveform = phy.encode(data, name)
-    errors = frames = sync = 0
-    while frames < max_frames and errors < min_errors:
-        outcome = _outcome(simulate(waveform, es_n0_db, delay=13, seed=seed + frames, **channel), name, data)
-        frames += 1
-        errors += outcome != "ok"
-        sync += outcome == "preamble not acquired"
+    outcomes = []
+
+    def trial(index: int) -> bool:
+        capture = simulate(waveform, es_n0_db, delay=13, seed=seed + index, **channel)
+        outcomes.append(_outcome(capture, name, data))
+        return outcomes[-1] != "ok"
+
+    count = error_count(trial, max_trials=max_frames, min_errors=min_errors)
     return {
         "es_n0_db": es_n0_db,
-        "frames": frames,
-        "frame_errors": errors,
-        "fer": errors / frames,
-        "ci95": ci95(errors, frames),
-        "conclusive": errors >= min_errors,
-        "not_acquired": sync,
+        "frames": count["trials"],
+        "frame_errors": count["errors"],
+        "fer": count["rate"],
+        "ci95": count["ci95"],
+        "conclusive": count["conclusive"],
+        "not_acquired": outcomes.count("preamble not acquired"),
     }
 
 
@@ -66,7 +68,7 @@ def frame_error_rate(quick: bool = False) -> dict:
     profile's spectral efficiency.
     """
     rng = np.random.default_rng(5150)
-    sizes = {256: phy.PROFILE_NAMES} if quick else {256: phy.PROFILE_NAMES, 1024: ("v4", "v5")}
+    sizes = {256: phy.PROFILE_NAMES} if quick else {256: phy.PROFILE_NAMES, 1024: ("v4", "v5", "v6")}
     # Longer frames cost more per trial, so they get a smaller frame budget.
     max_frames = {256: 8, 1024: 8} if quick else {256: 400, 1024: 200}
     min_errors = 4 if quick else MIN_ERRORS
@@ -143,7 +145,7 @@ def impairments(quick: bool = False) -> dict:
     seeds = range(2) if quick else range(5)
     data = rng.integers(0, 256, 256 if quick else 1024, dtype=np.uint8).tobytes()
     out = {"payload_bytes": len(data), "es_n0_db": 23, "seeds": len(seeds), "profiles": {}}
-    for name in ("v4", "v5"):
+    for name in ("v4", "v5", "v6"):
         waveform = phy.encode(data, name)
 
         def passes(waveform=waveform, name=name, **channel):
