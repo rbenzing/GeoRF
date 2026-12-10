@@ -33,7 +33,13 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 59
+                "not_acquired": 59,
+                "outcomes": {
+                  "CRC failed": 36,
+                  "invalid length": 3,
+                  "preamble not acquired": 59,
+                  "truncated frame": 2
+                }
               },
               {
                 "es_n0_db": -4,
@@ -45,7 +51,14 @@
                   0.9894227334689208
                 ],
                 "conclusive": true,
-                "not_acquired": 16
+                "not_acquired": 16,
+                "outcomes": {
+                  "CRC failed": 81,
+                  "invalid length": 2,
+                  "ok": 4,
+                  "preamble not acquired": 16,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": -3,
@@ -57,7 +70,14 @@
                   0.5739982339673737
                 ],
                 "conclusive": true,
-                "not_acquired": 8
+                "not_acquired": 8,
+                "outcomes": {
+                  "CRC failed": 90,
+                  "invalid length": 1,
+                  "ok": 99,
+                  "preamble not acquired": 8,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": -2,
@@ -69,7 +89,12 @@
                   0.11391072846740881
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 32,
+                  "ok": 367,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": -1,
@@ -81,7 +106,11 @@
                   0.035722873593619205
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 7,
+                  "ok": 393
+                }
               },
               {
                 "es_n0_db": 0,
@@ -93,7 +122,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               }
             ],
             "operating_point_es_n0_db": -2,
@@ -120,7 +152,14 @@
                   0.9843597078608258
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 94,
+                  "invalid length": 4,
+                  "ok": 5,
+                  "profile mismatch": 1,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": 3,
@@ -132,7 +171,12 @@
                   0.4994746799897581
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 99,
+                  "invalid length": 1,
+                  "ok": 131
+                }
               },
               {
                 "es_n0_db": 4,
@@ -144,7 +188,12 @@
                   0.1252433130966568
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 36,
+                  "ok": 363,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": 5,
@@ -156,7 +205,11 @@
                   0.03236129448077503
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 6,
+                  "ok": 394
+                }
               },
               {
                 "es_n0_db": 6,
@@ -168,7 +221,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 7,
@@ -180,7 +236,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               }
             ],
             "operating_point_es_n0_db": 4,
@@ -207,7 +266,12 @@
                   0.8605572497942392
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 98,
+                  "ok": 26,
+                  "profile mismatch": 2
+                }
               },
               {
                 "es_n0_db": 2,
@@ -219,7 +283,12 @@
                   0.2823103075217682
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 93,
+                  "invalid length": 2,
+                  "ok": 305
+                }
               },
               {
                 "es_n0_db": 3,
@@ -231,7 +300,11 @@
                   0.048671548908089064
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 11,
+                  "ok": 389
+                }
               },
               {
                 "es_n0_db": 4,
@@ -243,7 +316,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 5,
@@ -255,7 +331,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 6,
@@ -267,7 +346,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               }
             ],
             "operating_point_es_n0_db": 3,
@@ -294,7 +376,14 @@
                   0.8549771170495037
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 94,
+                  "invalid length": 2,
+                  "ok": 27,
+                  "profile mismatch": 3,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": 2,
@@ -306,7 +395,12 @@
                   0.23994561558504465
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 78,
+                  "ok": 321,
+                  "profile mismatch": 1
+                }
               },
               {
                 "es_n0_db": 3,
@@ -318,7 +412,12 @@
                   0.042281030036672794
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 8,
+                  "ok": 391,
+                  "profile mismatch": 1
+                }
               },
               {
                 "es_n0_db": 4,
@@ -330,7 +429,11 @@
                   0.013849769962013312
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 1,
+                  "ok": 399
+                }
               },
               {
                 "es_n0_db": 5,
@@ -342,7 +445,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 6,
@@ -354,7 +460,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               }
             ],
             "operating_point_es_n0_db": 3,
@@ -372,7 +481,14 @@
                   0.9997493600492607
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 96,
+                  "invalid length": 2,
+                  "ok": 1,
+                  "profile mismatch": 1,
+                  "truncated frame": 1
+                }
               },
               {
                 "es_n0_db": 2,
@@ -384,7 +500,11 @@
                   0.67742815168816
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 100,
+                  "ok": 66
+                }
               },
               {
                 "es_n0_db": 3,
@@ -396,7 +516,11 @@
                   0.15601870554750283
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 21,
+                  "ok": 179
+                }
               },
               {
                 "es_n0_db": 4,
@@ -408,7 +532,11 @@
                   0.03565466839723978
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "CRC failed": 2,
+                  "ok": 198
+                }
               },
               {
                 "es_n0_db": 5,
@@ -420,7 +548,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               },
               {
                 "es_n0_db": 6,
@@ -432,7 +563,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               }
             ],
             "operating_point_es_n0_db": 4,
@@ -459,7 +593,10 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "uncorrectable Reed-Solomon block": 100
+                }
               },
               {
                 "es_n0_db": -2,
@@ -471,7 +608,10 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "uncorrectable Reed-Solomon block": 100
+                }
               },
               {
                 "es_n0_db": -1,
@@ -483,7 +623,11 @@
                   0.4387170996070108
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 165,
+                  "uncorrectable Reed-Solomon block": 100
+                }
               },
               {
                 "es_n0_db": 0,
@@ -495,7 +639,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 1,
@@ -507,7 +654,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 2,
@@ -519,7 +669,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               }
             ],
             "operating_point_es_n0_db": 0,
@@ -537,7 +690,10 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "uncorrectable Reed-Solomon block": 100
+                }
               },
               {
                 "es_n0_db": -2,
@@ -549,7 +705,10 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "uncorrectable Reed-Solomon block": 100
+                }
               },
               {
                 "es_n0_db": -1,
@@ -561,7 +720,11 @@
                   0.8661907853461241
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 25,
+                  "uncorrectable Reed-Solomon block": 100
+                }
               },
               {
                 "es_n0_db": 0,
@@ -573,7 +736,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               },
               {
                 "es_n0_db": 1,
@@ -585,7 +751,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               },
               {
                 "es_n0_db": 2,
@@ -597,7 +766,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               }
             ],
             "operating_point_es_n0_db": 0,
@@ -624,7 +796,11 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 8
+                "not_acquired": 8,
+                "outcomes": {
+                  "outer code did not converge": 92,
+                  "preamble not acquired": 8
+                }
               },
               {
                 "es_n0_db": -4,
@@ -636,7 +812,11 @@
                   0.9997493600492607
                 ],
                 "conclusive": true,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 1,
+                  "outer code did not converge": 100
+                }
               },
               {
                 "es_n0_db": -3,
@@ -648,7 +828,11 @@
                   0.017944144605585417
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 398,
+                  "outer code did not converge": 2
+                }
               },
               {
                 "es_n0_db": -2,
@@ -660,7 +844,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": -1,
@@ -672,7 +859,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               },
               {
                 "es_n0_db": 0,
@@ -684,7 +874,10 @@
                   0.009179804583665262
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 400
+                }
               }
             ],
             "operating_point_es_n0_db": -3,
@@ -702,7 +895,11 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 7
+                "not_acquired": 7,
+                "outcomes": {
+                  "outer code did not converge": 93,
+                  "preamble not acquired": 7
+                }
               },
               {
                 "es_n0_db": -4,
@@ -714,7 +911,11 @@
                   1.0
                 ],
                 "conclusive": true,
-                "not_acquired": 2
+                "not_acquired": 2,
+                "outcomes": {
+                  "outer code did not converge": 98,
+                  "preamble not acquired": 2
+                }
               },
               {
                 "es_n0_db": -3,
@@ -726,7 +927,11 @@
                   0.057374351126845816
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 195,
+                  "outer code did not converge": 5
+                }
               },
               {
                 "es_n0_db": -2,
@@ -738,7 +943,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               },
               {
                 "es_n0_db": -1,
@@ -750,7 +958,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               },
               {
                 "es_n0_db": 0,
@@ -762,7 +973,10 @@
                   0.01827534035513624
                 ],
                 "conclusive": false,
-                "not_acquired": 0
+                "not_acquired": 0,
+                "outcomes": {
+                  "ok": 200
+                }
               }
             ],
             "operating_point_es_n0_db": -3,

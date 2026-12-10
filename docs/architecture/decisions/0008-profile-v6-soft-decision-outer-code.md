@@ -51,3 +51,12 @@ A prototype run agreed: of 3,000 frames at −3 dB with ideal synchronization, f
 - **Soft-decision Reed–Solomon decoding (erasures, Chase).** A fraction of a decibel for similar effort.
 - **Keeping hard-decision tracking and adding cycle-slip detection.** Treats the symptom. Weighting by likelihood removes most slips at their source.
 - **Making v6 the default now.** Deferred until the error floor is known.
+
+## Follow-up measurements, 2026-12-10
+
+The two unknowns listed under "Consequences" were measured after this record was accepted. The record itself is unchanged.
+
+- **Error floor.** `research/results/error_floor.json`: 132,000 frames above the waterfall with ideal synchronization. One block did not converge, at −3 dB. No decoder settled on a wrong codeword and no wrong payload was accepted. The rate of wrong codewords is below 1.2×10⁻⁴ per 256-byte frame at each level tested, with 95 % confidence. The frame-error experiments now record how each frame failed.
+- **Tracking at the working point.** `research/results/impairments.json`: at −2 dB, v6 decoded 40 of 40 frames of 1 KiB under every impairment tested except a carrier offset of 3×10⁻³ cycles per sample (36 of 40) and a clock offset of 300 ppm (39 of 40).
+- **Default profile.** The condition set here for making v6 the default, a measured error floor, is met to the extent a bound of 10⁻⁴ meets it. The default has not been changed; that is the owner's decision.
+

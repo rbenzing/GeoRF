@@ -5,6 +5,8 @@ Everything here is a simulation at complex baseband. No radio hardware is
 involved and nothing here is a link budget.
 """
 
+from collections import Counter
+
 import numpy as np
 from scipy.signal import upfirdn
 
@@ -56,7 +58,20 @@ def _frame_errors(name, data, es_n0_db, *, seed, min_errors, max_frames, **chann
         "ci95": count["ci95"],
         "conclusive": count["conclusive"],
         "not_acquired": outcomes.count("preamble not acquired"),
+        "outcomes": dict(sorted(Counter(outcomes).items())),
     }
+
+
+def _decoded(waveform, name: str, data: bytes, es_n0_db: float, seeds, **channel) -> int:
+    """How many of the noise seeds give the right payload under one channel condition."""
+    return sum(
+        _outcome(simulate(waveform, es_n0_db, seed=seed, **{"delay": 13, **channel}), name, data) == "ok"
+        for seed in seeds
+    )
+
+
+def _echo(delay: float, level_db: float) -> list:
+    return [(0, 1.0), (delay, 10 ** (level_db / 20) * np.exp(1j))]
 
 
 def frame_error_rate(quick: bool = False) -> dict:
@@ -149,10 +164,7 @@ def impairments(quick: bool = False) -> dict:
         waveform = phy.encode(data, name)
 
         def passes(waveform=waveform, name=name, **channel):
-            return sum(
-                _outcome(simulate(waveform, 23, seed=seed, **{"delay": 13, **channel}), name, data) == "ok"
-                for seed in seeds
-            )
+            return _decoded(waveform, name, data, 23, seeds, **channel)
 
         echoes = {
             "-10 dB at 4 samples": (4, -10),
@@ -168,10 +180,31 @@ def impairments(quick: bool = False) -> dict:
             "clock_offset_ppm": {str(v): passes(clock_ppm=v) for v in (20, 100, 300, 1000)},
             "fractional_delay_samples": {str(v): passes(delay=13 + v) for v in (0.25, 0.5, 0.75)},
             "two_ray_echo": {
-                label: passes(taps=[(0, 1.0), (delay, 10 ** (level / 20) * np.exp(1j))])
-                for label, (delay, level) in echoes.items()
+                label: passes(taps=_echo(delay, level)) for label, (delay, level) in echoes.items()
             },
         }
+    # The same impairments one decibel above each profile's working point, where they matter.
+    near_seeds = range(500, 502) if quick else range(500, 540)
+    near = {}
+    for name, db in (("v5", 1), ("v6", -2)):
+        waveform = phy.encode(data, name)
+
+        def decoded(waveform=waveform, name=name, db=db, **channel):
+            return _decoded(waveform, name, data, db, near_seeds, **channel)
+
+        near[name] = {
+            "es_n0_db": db,
+            "frames_per_condition": len(near_seeds),
+            "no_impairment": decoded(),
+            "carrier_offset_cycles_per_sample": {str(f): decoded(cfo=f) for f in (1e-4, 1e-3, 2e-3, 3e-3)},
+            "clock_offset_ppm": {str(v): decoded(clock_ppm=v) for v in (20, 100, 300)},
+            "fractional_delay_samples": {str(v): decoded(delay=13 + v) for v in (0.25, 0.5, 0.75)},
+            "two_ray_echo": {
+                "-10 dB at 4 samples": decoded(taps=_echo(4, -10)),
+                "-6 dB at 4 samples": decoded(taps=_echo(4, -6)),
+            },
+        }
+    out["one_db_above_working_point"] = near
     # Synthetic exponential power-delay profile, Rayleigh taps, static over the frame.
     short = rng.integers(0, 256, 256, dtype=np.uint8).tobytes()
     waveform = phy.encode(short, "v5")

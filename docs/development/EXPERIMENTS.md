@@ -26,7 +26,7 @@ Documents quote numbers from `research/results/` and name the file.
 1. Write a function `name(quick: bool = False) -> dict` in the module of `src/georf/experiments/` that fits, with a one-line docstring saying what it measures.
 2. Register it in `EXPERIMENTS` in `experiments/__main__.py`. The smoke test then runs it automatically.
 3. Make `quick` finish in a few seconds.
-4. Use `harness.block_error_rates` for symbol-level error rates. Do not write another Monte Carlo loop.
+4. Use `harness.block_error_rates` for symbol-level error rates, `harness.error_count` for frame error rates and `harness.outcome_counts` when a fixed, large number of frames must be shared among processes. Do not write another Monte Carlo loop.
 5. Use fixed seeds. Return a `scope` string that says what the result does not show.
 6. Use `harness.require` for self-checks, not `assert`.
 

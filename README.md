@@ -64,7 +64,7 @@ All in simulation; details and files in [docs/architecture/WIRE-PROFILES.md](doc
 | Es/N0 for at most 10 % frame errors, 1 KiB payload | about 4 dB | about 0 dB | about −3 dB |
 | Distance from the Shannon limit at that rate | about 7.5 dB | about 4.2 dB | about 2.0 dB |
 
-- Coding one byte at a time, as profiles v1 to v4 do, loses most of the available coding gain. The outer code of v5 recovers about 4 dB of it. Decoding the outer code iteratively from soft decisions, as v6 does, recovers about 2 dB more. v6 is not the default: its error floor has not been measured.
+- Coding one byte at a time, as profiles v1 to v4 do, loses most of the available coding gain. The outer code of v5 recovers about 4 dB of it. Decoding the outer code iteratively from soft decisions, as v6 does, recovers about 2 dB more. In 132,000 frames above its waterfall, with ideal synchronization, the v6 decoder never settled on a wrong codeword. v5 is still the default; switching is an open decision.
 - In an 8-bit, 16-slot comparison in white noise, the block code that 5G NR specifies for this size and a searched [32, 8, 12] code both beat every byte codebook here. Under block fading no code is distinguishable from another: the channel, not the code, sets the error rate.
 - The receiver tolerates a carrier offset of 3×10⁻³ cycles per sample and a clock offset of 300 ppm on a 1 KiB frame.
 

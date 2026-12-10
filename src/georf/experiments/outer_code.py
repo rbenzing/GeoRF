@@ -7,17 +7,23 @@ same frames through the real receiver, which has to estimate all four; the
 difference between the two is what synchronization costs.
 """
 
+from functools import partial
+
 import numpy as np
 
 from .. import phy
 from ..coding import bounds
-from .harness import MIN_ERRORS, error_count
+from .harness import MIN_ERRORS, ci95, error_count, outcome_counts
 from .modem import bits_per_symbol
 
 ES_N0_SWEEPS = {
     "v5": (-1.5, -1.0, -0.5, 0.0, 0.5),
     "v6": (-4.0, -3.75, -3.5, -3.25, -3.0, -2.5),
 }
+# Levels above the v6 waterfall, by payload size, at which the error floor is looked for.
+FLOOR_SWEEPS = {256: (-3.0, -2.5, -2.0, -1.0), 1024: (-3.25, -2.5)}
+# Ways a v6 frame fails after its decoder has settled on a codeword that was not sent.
+WRONG_CODEWORD = ("CRC failed", "profile mismatch", "invalid length")
 
 
 def _observe(book: np.ndarray, ids: np.ndarray, es_n0_db: float, rng) -> np.ndarray:
@@ -72,7 +78,9 @@ def inner_capacity(quick: bool = False) -> dict:
     }
 
 
-def _frame_error(name: str, data: bytes, es_n0_db: float, rng) -> bool:
+def frame_outcome(name: str, size: int, es_n0_db: float, rng) -> str:
+    """Send one frame with a new random payload: "ok", "wrong payload" or the decoder's complaint."""
+    data = rng.integers(0, 256, size, dtype=np.uint8).tobytes()
     profile = phy.profile(name)
     ids = np.frombuffer(profile.framing.build(data), dtype=np.uint8)
     scores = _observe(np.asarray(profile.book), ids, es_n0_db, rng)
@@ -86,9 +94,9 @@ def _frame_error(name: str, data: bytes, es_n0_db: float, rng) -> bool:
         return take(count).argmax(axis=1).astype(np.uint8).tobytes()
 
     try:
-        return profile.framing.parse(read, take) != data
-    except ValueError:
-        return True
+        return "ok" if profile.framing.parse(read, take) == data else "wrong payload"
+    except ValueError as error:
+        return str(error)
 
 
 def ideal_sync_frame_error_rate(quick: bool = False) -> dict:
@@ -118,8 +126,7 @@ def ideal_sync_frame_error_rate(quick: bool = False) -> dict:
             for db in sweep[::3] if quick else sweep:
 
                 def trial(_index: int, size=size, db=db, name=name) -> bool:
-                    data = rng.integers(0, 256, size, dtype=np.uint8).tobytes()
-                    return _frame_error(name, data, db, rng)
+                    return frame_outcome(name, size, db, rng) != "ok"
 
                 count = error_count(trial, max_trials=max_trials[size], min_errors=min_errors)
                 points.append(
@@ -138,5 +145,51 @@ def ideal_sync_frame_error_rate(quick: bool = False) -> dict:
     return {
         "payload_bytes": list(sizes),
         "profiles": profiles,
+        "scope": "white noise; ideal timing, carrier, gain and noise variance; new random payload per frame",
+    }
+
+
+def error_floor(quick: bool = False) -> dict:
+    """How often v6 fails above its waterfall with ideal synchronization, and in which way.
+
+    A frame can fail because a block's decoder did not converge, which is
+    detected, or because it converged to a codeword that was not sent. The
+    second kind is caught only by the header checks and the CRC-32; a frame
+    that passes them with the wrong payload is an undetected error. A count of
+    zero bounds a rate and does not measure it: the intervals say how far.
+    """
+    frames = {256: 4} if quick else {256: 30_000, 1024: 6_000}
+    sweeps = {}
+    for size, count in frames.items():
+        points = []
+        for db in FLOOR_SWEEPS[size][:1] if quick else FLOOR_SWEEPS[size]:
+            outcomes = outcome_counts(
+                partial(frame_outcome, "v6", size, db),
+                count,
+                seed=[6061, size, round(db * 100) + 10_000],
+                workers=0 if quick else None,
+            )
+            failed = count - outcomes.get("ok", 0)
+            wrong = sum(outcomes.get(kind, 0) for kind in WRONG_CODEWORD)
+            undetected = outcomes.get("wrong payload", 0)
+            points.append(
+                {
+                    "es_n0_db": db,
+                    "frames": count,
+                    "outcomes": outcomes,
+                    "frame_errors": failed,
+                    "fer": failed / count,
+                    "fer_ci95": ci95(failed, count),
+                    "wrong_codeword_frames": wrong,
+                    "wrong_codeword_rate_ci95": ci95(wrong, count),
+                    "undetected_frames": undetected,
+                    "undetected_rate_ci95": ci95(undetected, count),
+                }
+            )
+        sweeps[str(size)] = points
+    return {
+        "profile": "v6",
+        "payload_bytes": sorted(frames),
+        "sweeps": sweeps,
         "scope": "white noise; ideal timing, carrier, gain and noise variance; new random payload per frame",
     }

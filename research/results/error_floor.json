@@ -1,0 +1,164 @@
+{
+  "experiment": "error_floor",
+  "description": "How often v6 fails above its waterfall with ideal synchronization, and in which way.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "profile": "v6",
+    "payload_bytes": [
+      256,
+      1024
+    ],
+    "sweeps": {
+      "256": [
+        {
+          "es_n0_db": -3.0,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 29999,
+            "outer code did not converge": 1
+          },
+          "frame_errors": 1,
+          "fer": 3.3333333333333335e-05,
+          "fer_ci95": [
+            8.439265767034295e-07,
+            0.00018570729611228087
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "es_n0_db": -2.5,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "es_n0_db": -2.0,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "es_n0_db": -1.0,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        }
+      ],
+      "1024": [
+        {
+          "es_n0_db": -3.25,
+          "frames": 6000,
+          "outcomes": {
+            "ok": 6000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ]
+        },
+        {
+          "es_n0_db": -2.5,
+          "frames": 6000,
+          "outcomes": {
+            "ok": 6000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ]
+        }
+      ]
+    },
+    "scope": "white noise; ideal timing, carrier, gain and noise variance; new random payload per frame"
+  }
+}

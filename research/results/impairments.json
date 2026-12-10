@@ -98,6 +98,58 @@
         }
       }
     },
+    "one_db_above_working_point": {
+      "v5": {
+        "es_n0_db": 1,
+        "frames_per_condition": 40,
+        "no_impairment": 40,
+        "carrier_offset_cycles_per_sample": {
+          "0.0001": 40,
+          "0.001": 40,
+          "0.002": 40,
+          "0.003": 40
+        },
+        "clock_offset_ppm": {
+          "20": 40,
+          "100": 40,
+          "300": 40
+        },
+        "fractional_delay_samples": {
+          "0.25": 40,
+          "0.5": 40,
+          "0.75": 40
+        },
+        "two_ray_echo": {
+          "-10 dB at 4 samples": 40,
+          "-6 dB at 4 samples": 40
+        }
+      },
+      "v6": {
+        "es_n0_db": -2,
+        "frames_per_condition": 40,
+        "no_impairment": 40,
+        "carrier_offset_cycles_per_sample": {
+          "0.0001": 40,
+          "0.001": 40,
+          "0.002": 40,
+          "0.003": 36
+        },
+        "clock_offset_ppm": {
+          "20": 40,
+          "100": 40,
+          "300": 39
+        },
+        "fractional_delay_samples": {
+          "0.25": 40,
+          "0.5": 40,
+          "0.75": 40
+        },
+        "two_ray_echo": {
+          "-10 dB at 4 samples": 40,
+          "-6 dB at 4 samples": 40
+        }
+      }
+    },
     "v5_exponential_multipath_at_20_db": {
       "0.25 symbol rms-scale": {
         "realizations": 40,

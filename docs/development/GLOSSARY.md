@@ -31,7 +31,7 @@ These terms are binding in code, tests and documents. Several entries exist beca
 | **Outer code** | The code across the bytes of a frame: Reed–Solomon in profile v5, an LDPC code over GF(256) in v6 | |
 | **Hard decision**, **soft decision** | A hard decision is the single most likely codeword. A soft decision keeps the likelihood of every codeword. v5 decodes its outer code from hard decisions, v6 from soft ones | "soft" for a quantized hard decision |
 | **Constrained capacity** | The mutual information of a channel whose input is restricted to a fixed signal set, here the 256 inner codewords. Below the Shannon capacity, which allows any input | "capacity" unqualified |
-| **Error floor** | The region where the error rate stops falling steeply with Es/N0, usually because of low-weight codewords. Not measured for the v6 code | |
+| **Error floor** | The region where the error rate stops falling steeply with Es/N0, usually because of low-weight codewords. None is visible for the v6 code down to about 10⁻⁴ per frame with ideal synchronization (`error_floor.json`) | |
 | **Wrong codeword** | A decoder output that satisfies every check but is not what was sent. Only the CRC can catch it | "undetected error", unless it also passes the CRC |
 | **Ideal synchronization** | A simulation in which the receiver is given timing, carrier, gain and noise variance. The difference from the full receiver is the cost of synchronization | |
 | **Cycle slip** | A tracking loop leaving lock and settling, if at all, at a different phase | |

@@ -73,7 +73,7 @@ One weakness remained. The preamble gives the carrier frequency to within a stan
 
 ## 7. What is not known
 
-- The minimum distance and the error floor. See [ADR-0008](../architecture/decisions/0008-profile-v6-soft-decision-outer-code.md).
+- The minimum distance, and the error floor below about 10⁻⁴ per frame. In 132,000 frames above the waterfall with ideal synchronization no decoder settled on a wrong codeword (`research/results/error_floor.json`).
 - Whether the coefficients or the degree profile can be improved. Neither was optimized.
 - Behaviour in fading or with bursts. There is no interleaver.
 - Behaviour with a real oscillator. The tracking results are for constant offsets in simulation.

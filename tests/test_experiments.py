@@ -13,8 +13,13 @@ import numpy as np
 
 from georf import cli, phy
 from georf.experiments import __main__ as runner
-from georf.experiments import harness, modem, short_block
+from georf.experiments import harness, modem, outer_code, short_block
 from georf.experiments.harness import block_error_rates
+
+
+def coin(rng) -> str:
+    """A picklable trial for the parallel counter."""
+    return "heads" if rng.random() < 0.25 else "tails"
 
 
 class HarnessTests(unittest.TestCase):
@@ -42,6 +47,27 @@ class HarnessTests(unittest.TestCase):
         self.assertEqual((short["trials"], short["errors"], short["conclusive"]), (50, 1, False))
         self.assertAlmostEqual(short["rate"], 0.02)
         self.assertTrue(short["ci95"][0] < 0.02 < short["ci95"][1])
+
+    def test_outcome_counts_do_not_depend_on_the_number_of_workers(self):
+        inline = harness.outcome_counts(coin, 1050, seed=[7, 11], chunk=200, workers=0)
+        self.assertEqual(sum(inline.values()), 1050)
+        self.assertEqual(sorted(inline), ["heads", "tails"])
+        self.assertTrue(200 < inline["heads"] < 330)
+        self.assertEqual(harness.outcome_counts(coin, 1050, seed=[7, 11], chunk=200, workers=2), inline)
+        self.assertNotEqual(harness.outcome_counts(coin, 1050, seed=[7, 12], chunk=200, workers=0), inline)
+        self.assertEqual(harness.outcome_counts(coin, 0, seed=1, workers=0), {})
+
+    def test_frame_outcomes_name_the_way_a_frame_failed(self):
+        rng = np.random.default_rng(5)
+        self.assertEqual(outer_code.frame_outcome("v6", 64, 6.0, rng), "ok")
+        self.assertEqual(outer_code.frame_outcome("v6", 64, -9.0, rng), "outer code did not converge")
+        self.assertEqual(outer_code.frame_outcome("v5", 64, -9.0, rng), "uncorrectable Reed-Solomon block")
+        data = bytes(range(64))
+        point = modem._frame_errors("v6", data, 10, seed=1, min_errors=1, max_frames=2)
+        self.assertEqual(point["outcomes"], {"ok": 2})
+        lost = modem._frame_errors("v6", data, -12, seed=1, min_errors=2, max_frames=2)
+        self.assertEqual(sum(lost["outcomes"].values()), 2)
+        self.assertNotIn("ok", lost["outcomes"])
 
     def test_paired_comparison_and_fading_models(self):
         books = short_block.reference_books()

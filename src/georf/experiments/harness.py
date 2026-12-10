@@ -7,8 +7,12 @@ its budget is spent; points that stop early are flagged so that they are never
 read as conclusive.
 """
 
+import os
 import platform
+from collections import Counter
 from collections.abc import Callable, Mapping
+from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 
 import numpy as np
 import scipy
@@ -19,6 +23,8 @@ from ..coding.decoders import ml_decode
 
 CHANNELS = ("awgn", "rayleigh_iid", "rayleigh_block")
 MIN_ERRORS = 100
+# Worker processes get one numerical thread each; otherwise they fight over the cores.
+_THREAD_SETTINGS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")
 
 
 def ci95(errors: int, trials: int) -> list[float]:
@@ -55,6 +61,43 @@ def error_count(trial: Callable[[int], bool], *, max_trials: int, min_errors: in
         "ci95": ci95(errors, trials),
         "conclusive": errors >= min_errors,
     }
+
+
+def _chunk_outcomes(trial, seed, count: int) -> Counter:
+    rng = np.random.default_rng(seed)
+    return Counter(trial(rng) for _ in range(count))
+
+
+def outcome_counts(trial, trials: int, *, seed, chunk: int = 200, workers: int | None = None) -> dict:
+    """Count the outcomes of `trial(rng)`, each a short string, over `trials` independent runs.
+
+    For points far below the reach of `error_count`: a fixed, large number of
+    trials shared among worker processes. The trials are cut into chunks with
+    their own random streams, so the counts depend on `seed` and `chunk` and
+    not on the number of workers. `workers=0` runs everything in this process.
+    `trial` must be picklable: a module-level function or a `functools.partial`
+    of one.
+    """
+    sizes = [chunk] * (trials // chunk) + [trials % chunk] * bool(trials % chunk)
+    seeds = np.random.SeedSequence(seed).spawn(len(sizes))
+    if workers == 0:
+        parts = [_chunk_outcomes(trial, s, n) for s, n in zip(seeds, sizes, strict=True)]
+    else:
+        saved = {name: os.environ.get(name) for name in _THREAD_SETTINGS}
+        os.environ.update(dict.fromkeys(_THREAD_SETTINGS, "1"))
+        try:
+            with ProcessPoolExecutor(workers or max(1, (os.cpu_count() or 2) - 2)) as pool:
+                parts = list(pool.map(_chunk_outcomes, repeat(trial), seeds, sizes))
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    del os.environ[name]
+                else:
+                    os.environ[name] = value
+    total = Counter()
+    for part in parts:
+        total.update(part)
+    return dict(sorted(total.items()))
 
 
 def fading(channel: str, shape: tuple[int, int], rng) -> np.ndarray | None:

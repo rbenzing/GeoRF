@@ -4,7 +4,7 @@
 
 This page is the only place gate status is recorded. Update it in the same change that moves a gate. Gate records up to 3.2.0rc1 are in [../history/GATE-HISTORY.md](../history/GATE-HISTORY.md).
 
-Last updated 2026-12-09 for 4.0.0.dev0.
+Last updated 2026-12-10 for 4.0.0.dev0.
 
 ## Gates
 
@@ -13,15 +13,15 @@ Last updated 2026-12-09 for 4.0.0.dev0.
 | Finite constructions are exact and reproducible | **Met** | Exhaustive parameters, rank certificates and frozen digests in the test suite; `research/results/certificate.json`, `rhec.json` | |
 | Inner decoders are exact ML | **Met** | Factorized and dense decisions agree in tests and in `factorized_timing.json`. The v6 outer decoder is iterative and is not ML | |
 | Codes are measured against standard bounds | **Met, and the result is unfavourable** | `bounds_table.json`: the [15, 5, 6] code is below 54.5 % of random codes and below the Griesmer (10) and locality (9) bounds | A code that reaches the bounds, if the family is to be argued on distance |
-| Frame-level coding | **Partly met** | Profile v6 decodes an LDPC outer code over GF(256) from soft decisions: 1 KiB working point about −3 dB, against 0 dB for v5 and 4 dB for v4; about 2 dB from the Shannon limit (`frame_error_rate.json`, `ideal_sync_frame_error_rate.json`, [ADR-0008](../architecture/decisions/0008-profile-v6-soft-decision-outer-code.md)) | The v6 error floor measured; a code on the channel symbols, which the 15-symbol inner codebook now limits (`inner_capacity.json`) |
+| Frame-level coding | **Partly met** | Profile v6 decodes an LDPC outer code over GF(256) from soft decisions: 1 KiB working point about −3 dB, against 0 dB for v5 and 4 dB for v4; about 2 dB from the Shannon limit (`frame_error_rate.json`, `ideal_sync_frame_error_rate.json`, [ADR-0008](../architecture/decisions/0008-profile-v6-soft-decision-outer-code.md)) | A code on the channel symbols, which the 15-symbol inner codebook now limits (`inner_capacity.json`). No error floor is visible for v6 down to about 10⁻⁴ per frame with ideal synchronization (`error_floor.json`); through the full receiver it has not been looked for |
 | Standards-conformant baselines | **Partly met** | TS 38.212 clause 5.3.3.3 (32, 8) code and a searched [32, 8, 12] code in `reference_comparison.json`; in white noise both beat the byte codebooks | A polar comparison with at least 12 payload bits, CRC and list decoding; a frame-length LDPC reference |
-| Synchronization and tracking | **Met in simulation** | Threshold from false-alarm probability; carrier and clock tracking driven by soft decisions and started from several frequency hypotheses; `impairments.json` | Tolerance measured at the v6 working point and not only at 23 dB; hardware measurement |
+| Synchronization and tracking | **Met in simulation** | Threshold from false-alarm probability; carrier and clock tracking driven by soft decisions and started from several frequency hypotheses; `impairments.json` | Hardware measurement. One decibel above its working point v6 loses a few frames in forty at the largest carrier and clock offsets tested and none otherwise |
 | Channel models | **Partly met** | Block fading; sample-domain tapped delay line with fractional delays and per-tap Doppler | Standard power-delay profiles (3GPP TR 38.901) and an equalizer; none is bundled |
 | Statistical method | **Met** | One harness; 100 error events or flagged inconclusive; bound references on every result | |
 | Security components | **Laboratory only** | Tests for the session, TLS, PKI, signing and the production gate | Independent review, validated module, approved RNG, key custody, PKI operations. See [SECURITY-ASSURANCE.md](SECURITY-ASSURANCE.md) |
 | CNSA 2.0 | **Algorithm-policy alignment only** | [CNSA2-ALIGNMENT.md](CNSA2-ALIGNMENT.md) | Everything in that document's "Blocked" rows |
 | Formal verification | **Open** | `lean/` is a Lake project with three arithmetic identities about one fiber. CI compiles them. They say nothing about any code | See "Formal gate" below |
-| Hosted CI | **Met** | Every job green on `ee5df20`, including the job that requires OpenSSL and the Lean build. See the verification record | |
+| Hosted CI | **Met** | Every job green on `1d8d779`, the commit that added profile v6, including the job that requires OpenSSL and the Lean build. See the verification record | |
 | Radio hardware | **Blocked** | None. Nothing has been transmitted | Authorized cabled or shielded tests by a qualified operator |
 | Independent review | **Blocked** | None | Signed mathematical and security review against a tagged commit |
 | Licence | **Selected** | Apache-2.0, [ADR-0007](../architecture/decisions/0007-licence.md) | Owner confirms the copyright holder and contribution terms |
@@ -39,8 +39,8 @@ The three identities in `lean/GeoRF/Fiber.lean` were first compiled by CI on `ee
 
 ## Open work, in priority order
 
-1. Measure the error floor of v6: record why frames fail (no convergence, wrong codeword, CRC) in the frame-error experiments, and run enough frames above the waterfall to see wrong codewords or bound them usefully. v6 can become the default only after that.
-2. Measure receiver tolerance (carrier offset, clock offset, echoes) at the v6 working point. The present figures are for 23 dB.
+1. Decide whether v6 becomes the default profile. Its error floor is bounded below about 10⁻⁴ per frame with ideal synchronization and nothing in the evidence argues against the switch.
+2. Measure the error floor of v6 through the full receiver and in fading, where it has not been looked for.
 3. An equalizer, and evaluation on standard tapped-delay-line profiles.
 4. A conformant polar comparison (12 or more payload bits, CRC, list decoding) and a binary LDPC reference at equal net rate.
 5. A code on the channel symbols themselves, for example over GF(5) on 5-PSK with pilot-aided synchronization. The inner codebook now costs about 0.8 dB against the Shannon limit and cannot be coded around.
@@ -49,7 +49,7 @@ The three identities in `lean/GeoRF/Fiber.lean` were first compiled by CI on `ee
 8. Independent mathematical and security review.
 9. Hardware tests in an authorized shielded or cabled setup.
 
-Done since the last revision of this list: a frame-length code with soft iterative decoding (profile v6), and tracking that no longer slips on wrong decisions.
+Done since earlier revisions of this list: a frame-length code with soft iterative decoding (profile v6); tracking that no longer slips on wrong decisions; the v6 error floor with ideal synchronization; receiver tolerance at the working point.
 
 ## Verification record
 
@@ -59,6 +59,8 @@ Done since the last revision of this list: a frame-length code with soft iterati
 | 2026-12-07 | 4.0.0.dev0, working tree on `6e7f971` | Same | 128 tests: 126 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds. With no OpenSSL on `PATH`: 119 passed, 9 skipped, no errors |
 | 2026-12-07 | 4.0.0.dev0, `cd12a8a` | GitHub-hosted runners: Ubuntu, Windows and macOS with Python 3.11 to 3.13 | [Run 47933309936](https://github.com/rbenzing/GeoRF/actions/runs/47933309936): lint, build, the nine test jobs and the job that requires OpenSSL passed. The `lean` job failed before compiling anything: no `lake-manifest.json` |
 | 2026-12-07 | 4.0.0.dev0, `ee5df20` | Same runners; Lean 4.19.0 | [Run 47939924402](https://github.com/rbenzing/GeoRF/actions/runs/47939924402): all 13 jobs passed, including the Lean build. Only warning: two actions targeted a deprecated Node.js version |
-| 2026-12-09 | 4.0.0.dev0, working tree on `94e9935` with profile v6 | As the first row | 154 tests: 152 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds. With no OpenSSL on `PATH`: 145 passed, 9 skipped, no errors. Not yet run on hosted CI |
+| 2026-12-09 | 4.0.0.dev0, working tree on `94e9935` with profile v6 | As the first row | 154 tests: 152 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds. With no OpenSSL on `PATH`: 145 passed, 9 skipped, no errors |
+| 2026-12-09 | 4.0.0.dev0, `1d8d779` | GitHub-hosted runners as above | [Run 48371939050](https://github.com/rbenzing/GeoRF/actions/runs/48371939050): all jobs passed. The run on `94e9935` in between is marked failed because GitHub never started one macOS job; its other 12 jobs passed |
+| 2026-12-10 | 4.0.0.dev0, working tree on `1d8d779` with the error-floor experiment | As the first row | 156 tests: 154 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds |
 
 Skipped tests are not validation. The H3 test needs the optional `geo` extra; the symlink test needs a platform that allows creating symlinks.

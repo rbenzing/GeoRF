@@ -30,7 +30,7 @@ The symbols are constant-modulus PSK. The filtered waveform is not constant-enve
 | v5 | 127-chip PN sequence, BPSK | 5-PSK | 15 | The v4 codebook | Reed–Solomon protected header and payload, magic `GR5\x01` | 0.467 |
 | v6 | As v5 | 5-PSK | 15 | The v4 codebook | LDPC-protected header and payload over GF(256), magic `GR6\x01` | 0.400 |
 
-v5 is the default. v6 works at a lower Es/N0 but its error floor has not been measured ([ADR-0008](decisions/0008-profile-v6-soft-decision-outer-code.md)). v1 to v4 are kept so that existing recordings decode; their transmitted waveform is bit-identical to release 3.2.0rc1.
+v5 is the default. v6 works at a lower Es/N0; whether it becomes the default is an open decision ([ADR-0008](decisions/0008-profile-v6-soft-decision-outer-code.md)). v1 to v4 are kept so that existing recordings decode; their transmitted waveform is bit-identical to release 3.2.0rc1.
 
 ## Frame formats
 
@@ -110,7 +110,17 @@ Where the remaining 2 dB goes, from `research/results/inner_capacity.json` and `
 
 - With ideal synchronization the soft-decision code gains about 2.8 dB in Es/N0 over hard-decision Reed–Solomon on the same inner codebook, and sits about 0.6 dB from what that codebook allows.
 - The 1 dB grid of the full-receiver sweep is too coarse to say what synchronization costs v6. It is less than a decibel.
-- With ideal synchronization no 256-byte frame failed in 3,000 at −3 dB or at −2.5 dB, which puts the frame error rate there below 0.12 % with 95 % confidence and says nothing about an error floor lower than that. These runs do not record whether a failed frame did not converge or converged to a wrong codeword.
+Above the waterfall, with ideal synchronization, from `research/results/error_floor.json`:
+
+| Payload | Es/N0 | Frames | Did not converge | Wrong codeword | Wrong payload accepted |
+|---:|---:|---:|---:|---:|---:|
+| 256 B | −3 dB | 30,000 | 1 | 0 | 0 |
+| 256 B | −2.5, −2 and −1 dB | 30,000 each | 0 | 0 | 0 |
+| 1024 B | −3.25 and −2.5 dB | 6,000 each | 0 | 0 | 0 |
+
+- No error floor is visible. A count of zero is a bound, not a measurement: at each 256-byte point the rate of wrong codewords is below 1.2×10⁻⁴ per frame with 95 % confidence, and at each 1 KiB point below 6.1×10⁻⁴.
+- A wrong codeword is caught by the header checks or the CRC-32. Only a frame that passed both with the wrong payload would be an undetected error, and none occurred.
+- These figures are for white noise and ideal synchronization. The floor through the full receiver, and in fading, has not been measured. In the full-receiver sweep above, every v6 frame that failed was a block that did not converge or a preamble that was not found; none was a wrong codeword.
 
 Tolerance of the receiver, v5 and v6 alike, 1 KiB frame at 23 dB, five noise seeds each. The multipath and fading rows are for v5 with a 256-byte payload:
 
@@ -122,6 +132,20 @@ Tolerance of the receiver, v5 and v6 alike, 1 KiB frame at 23 dB, five noise see
 | Echo at one symbol delay | to −3 dB | |
 | Static multipath, synthetic exponential profile, 20 dB | 40 of 40 at a scale of ¼ and ½ symbol | 5 of 40 at a scale of one symbol |
 | Flat block Rayleigh fading | FER 8 % at 10 dB mean, 2 % at 15 dB, 0.5 % at 20 dB | |
+
+The same impairments one decibel above the working point, 1 KiB frame, 40 noise seeds each, frames decoded:
+
+| Impairment | v5 at 1 dB | v6 at −2 dB |
+|---|---:|---:|
+| None | 40 | 40 |
+| Carrier offset 10⁻⁴, 10⁻³ and 2×10⁻³ cycles per sample | 40 each | 40 each |
+| Carrier offset 3×10⁻³ cycles per sample | 40 | 36 |
+| Clock offset 20 and 100 ppm | 40 each | 40 each |
+| Clock offset 300 ppm | 40 | 39 |
+| Fractional timing offset ¼, ½ and ¾ sample | 40 each | 40 each |
+| Echo at one symbol delay, −10 dB and −6 dB | 40 each | 40 each |
+
+At its working point v6 keeps the tolerance measured at 23 dB except at the largest carrier and clock offsets, where a few frames in forty are lost. Forty frames resolve a loss rate of a few per cent and no better.
 
 To convert: a frequency of f cycles per sample is 4·f times the symbol rate. At 1 MBd, 3×10⁻³ cycles per sample is 12 kHz. Block fading is limited by outage, whatever the code.
 
