@@ -18,19 +18,15 @@ jobs:
       - run: python -m ruff format --check .
 
   test:
-    # Portable tests on every supported platform. The OpenSSL labs are skipped
+    # Portable tests on Linux and Windows. The OpenSSL labs are skipped
     # here when the runner's OpenSSL is older than 3.5; the next job enforces them.
     strategy:
       fail-fast: false
       matrix:
+        # macOS runs in its own workflow, macos.yml: hosted macOS runners were
+        # too often unavailable, and a job that never started failed the run.
         os: [ubuntu-latest, windows-latest]
         python: ["3.11", "3.12", "3.13"]
-        # macOS runners are scarce: twice in three runs GitHub never started one
-        # of three macOS jobs and the run failed for that alone. One job keeps
-        # the platform covered.
-        include:
-          - os: macos-latest
-            python: "3.13"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
