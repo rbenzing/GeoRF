@@ -23,8 +23,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.11", "3.12", "3.13"]
+        # macOS runners are scarce: twice in three runs GitHub never started one
+        # of three macOS jobs and the run failed for that alone. One job keeps
+        # the platform covered.
+        include:
+          - os: macos-latest
+            python: "3.13"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7

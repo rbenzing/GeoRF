@@ -61,5 +61,6 @@ Done since earlier revisions of this list: a frame-length code with soft iterati
 | 2026-12-09 | 4.0.0.dev0, working tree on `94e9935` with profile v6 | As the first row | 154 tests: 152 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds. With no OpenSSL on `PATH`: 145 passed, 9 skipped, no errors |
 | 2026-12-09 | 4.0.0.dev0, `1d8d779` | GitHub-hosted runners as above | [Run 48371939050](https://github.com/rbenzing/GeoRF/actions/runs/48371939050): all jobs passed. The run on `94e9935` in between is marked failed because GitHub never started one macOS job; its other 12 jobs passed |
 | 2026-12-10 | 4.0.0.dev0, `9efec13`, and again with v6 as the default profile | As the first row | 156 tests: 154 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds |
+| 2026-12-10 | 4.0.0.dev0, `a961bbb` | GitHub-hosted runners as above | [Run 48631518434](https://github.com/rbenzing/GeoRF/actions/runs/48631518434): 12 of 13 jobs passed. GitHub never started the macOS job for Python 3.12, as on `94e9935`, so the run is marked failed. The workflow now asks for one macOS job, on Python 3.13, in place of three |
 
 Skipped tests are not validation. The H3 test needs the optional `geo` extra; the symlink test needs a platform that allows creating symlinks.
