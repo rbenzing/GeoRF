@@ -39,17 +39,16 @@ The three identities in `lean/GeoRF/Fiber.lean` were first compiled by CI on `ee
 
 ## Open work, in priority order
 
-1. Decide whether v6 becomes the default profile. Its error floor is bounded below about 10⁻⁴ per frame with ideal synchronization and nothing in the evidence argues against the switch.
-2. Measure the error floor of v6 through the full receiver and in fading, where it has not been looked for.
-3. An equalizer, and evaluation on standard tapped-delay-line profiles.
-4. A conformant polar comparison (12 or more payload bits, CRC, list decoding) and a binary LDPC reference at equal net rate.
-5. A code on the channel symbols themselves, for example over GF(5) on 5-PSK with pilot-aided synchronization. The inner codebook now costs about 0.8 dB against the Shannon limit and cannot be coded around.
-6. State and prove the distance theorem in Lean.
-7. An interleaver for bursty channels.
-8. Independent mathematical and security review.
-9. Hardware tests in an authorized shielded or cabled setup.
+1. Measure the error floor of v6 through the full receiver and in fading, where it has not been looked for. v6 is now the default, so this matters more than it did.
+2. An equalizer, and evaluation on standard tapped-delay-line profiles.
+3. A conformant polar comparison (12 or more payload bits, CRC, list decoding) and a binary LDPC reference at equal net rate.
+4. A code on the channel symbols themselves, for example over GF(5) on 5-PSK with pilot-aided synchronization. The inner codebook now costs about 0.8 dB against the Shannon limit and cannot be coded around.
+5. State and prove the distance theorem in Lean.
+6. An interleaver for bursty channels.
+7. Independent mathematical and security review.
+8. Hardware tests in an authorized shielded or cabled setup.
 
-Done since earlier revisions of this list: a frame-length code with soft iterative decoding (profile v6); tracking that no longer slips on wrong decisions; the v6 error floor with ideal synchronization; receiver tolerance at the working point.
+Done since earlier revisions of this list: a frame-length code with soft iterative decoding (profile v6); tracking that no longer slips on wrong decisions; the v6 error floor with ideal synchronization; receiver tolerance at the working point; v6 as the default profile ([ADR-0009](../architecture/decisions/0009-v6-default-profile.md)).
 
 ## Verification record
 
@@ -61,6 +60,6 @@ Done since earlier revisions of this list: a frame-length code with soft iterati
 | 2026-12-07 | 4.0.0.dev0, `ee5df20` | Same runners; Lean 4.19.0 | [Run 47939924402](https://github.com/rbenzing/GeoRF/actions/runs/47939924402): all 13 jobs passed, including the Lean build. Only warning: two actions targeted a deprecated Node.js version |
 | 2026-12-09 | 4.0.0.dev0, working tree on `94e9935` with profile v6 | As the first row | 154 tests: 152 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds. With no OpenSSL on `PATH`: 145 passed, 9 skipped, no errors |
 | 2026-12-09 | 4.0.0.dev0, `1d8d779` | GitHub-hosted runners as above | [Run 48371939050](https://github.com/rbenzing/GeoRF/actions/runs/48371939050): all jobs passed. The run on `94e9935` in between is marked failed because GitHub never started one macOS job; its other 12 jobs passed |
-| 2026-12-10 | 4.0.0.dev0, working tree on `1d8d779` with the error-floor experiment | As the first row | 156 tests: 154 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds |
+| 2026-12-10 | 4.0.0.dev0, `9efec13`, and again with v6 as the default profile | As the first row | 156 tests: 154 passed, 2 skipped (H3 not installed; symlinks not permitted). Lint and format clean; wheel builds |
 
 Skipped tests are not validation. The H3 test needs the optional `geo` extra; the symlink test needs a platform that allows creating symlinks.

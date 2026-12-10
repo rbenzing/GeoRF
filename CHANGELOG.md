@@ -8,8 +8,8 @@ A restructuring release that resolves the findings of the 2026-12 engineering an
 
 ### Added
 
-- Wire profile **v5**: Reed-Solomon RS(255, 223) outer code across the frame, a header protected by its own shortened codeword, and a 127-chip PN preamble with a -24 dB autocorrelation sidelobe. For a 1 KiB payload it works at about 0 dB Es/N0, against about 4 dB for v4. It is the default.
-- Wire profile **v6**: a low-density parity-check outer code over GF(256), decoded iteratively from the likelihood of every inner codeword, with the header protected by the same code. For a 1 KiB payload it holds 10 % frame errors at about -3 dB Es/N0, against about 0 dB for v5, which is about 2 dB from the Shannon limit at its rate. No error floor is visible down to about 1e-4 per frame with ideal synchronization. v5 remains the default until the owner decides otherwise. See ADR-0008 and `docs/theory/OUTER-CODE.md`.
+- Wire profile **v5**: Reed-Solomon RS(255, 223) outer code across the frame, a header protected by its own shortened codeword, and a 127-chip PN preamble with a -24 dB autocorrelation sidelobe. For a 1 KiB payload it works at about 0 dB Es/N0, against about 4 dB for v4.
+- Wire profile **v6**: a low-density parity-check outer code over GF(256), decoded iteratively from the likelihood of every inner codeword, with the header protected by the same code. For a 1 KiB payload it holds 10 % frame errors at about -3 dB Es/N0, against about 0 dB for v5, which is about 2 dB from the Shannon limit at its rate. No error floor is visible down to about 1e-4 per frame with ideal synchronization. It is the default profile (ADR-0009). See ADR-0008 and `docs/theory/OUTER-CODE.md`.
 - `coding.nbldpc`: the v6 outer code, with linear-time encoding and a sum-product decoder that uses the Walsh-Hadamard transform. `coding.gf256`: the field shared by both outer codes.
 - Experiments `inner_capacity`, `ideal_sync_frame_error_rate` and `error_floor`. `frame_error_rate` records how each frame failed, and `impairments` also tests one decibel above each profile's working point.
 - `harness.outcome_counts`: a fixed number of trials shared among worker processes, with results that do not depend on the number of workers.
@@ -20,7 +20,7 @@ A restructuring release that resolves the findings of the 2026-12 engineering an
 - `coding.rs`: Reed-Solomon codes over GF(256).
 - SigMF recordings (`.sigmf-data` and `.sigmf-meta`) with a SHA-512 of the dataset.
 - Experiments `frame_error_rate`, `reference_comparison`, `bounds_table` and `impairments`, and a runner: `python -m georf.experiments`.
-- `AGENTS.md`, `CLAUDE.md`, architecture overview, wire-profile specification, eight decision records, development workflow, experiment rules, glossary, release process, status page, `SECURITY.md`.
+- `AGENTS.md`, `CLAUDE.md`, architecture overview, wire-profile specification, nine decision records, development workflow, experiment rules, glossary, release process, status page, `SECURITY.md`.
 - Licence: Apache-2.0, with a `NOTICE` file and SPDX identifiers in every source file.
 - `scripts/check.py`: one command for lint, format, tests and build. Ruff configuration. `.gitattributes` and `.editorconfig`.
 

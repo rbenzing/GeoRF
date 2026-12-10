@@ -22,7 +22,7 @@ from .pulse import SPS, rrc
 from .receiver import acquire, demodulator
 
 PROFILE_NAMES = ("v1", "v2", "v3", "v4", "v5", "v6")
-DEFAULT_PROFILE = "v5"
+DEFAULT_PROFILE = "v6"
 
 # 127-chip maximal-length sequence (x^7 + x^3 + x^2 + x + 1), sent as BPSK. The
 # phase is the one with the lowest aperiodic autocorrelation sidelobe: 8/127, -24 dB.

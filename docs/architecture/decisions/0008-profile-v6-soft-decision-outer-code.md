@@ -1,6 +1,6 @@
 # ADR-0008: Profile v6: soft-decision LDPC outer code over GF(256); soft-decision tracking
 
-Status: Accepted
+Status: Accepted. The "Default" paragraph is replaced by [ADR-0009](0009-v6-default-profile.md): v6 is the default.
 Date: 2026-12-09
 
 ## Context
@@ -58,5 +58,5 @@ The two unknowns listed under "Consequences" were measured after this record was
 
 - **Error floor.** `research/results/error_floor.json`: 132,000 frames above the waterfall with ideal synchronization. One block did not converge, at −3 dB. No decoder settled on a wrong codeword and no wrong payload was accepted. The rate of wrong codewords is below 1.2×10⁻⁴ per 256-byte frame at each level tested, with 95 % confidence. The frame-error experiments now record how each frame failed.
 - **Tracking at the working point.** `research/results/impairments.json`: at −2 dB, v6 decoded 40 of 40 frames of 1 KiB under every impairment tested except a carrier offset of 3×10⁻³ cycles per sample (36 of 40) and a clock offset of 300 ppm (39 of 40).
-- **Default profile.** The condition set here for making v6 the default, a measured error floor, is met to the extent a bound of 10⁻⁴ meets it. The default has not been changed; that is the owner's decision.
+- **Default profile.** The condition set here for making v6 the default, a measured error floor, is met to the extent a bound of 10⁻⁴ meets it. The owner made v6 the default on 2026-12-10; see [ADR-0009](0009-v6-default-profile.md).
 

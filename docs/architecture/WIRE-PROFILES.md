@@ -30,7 +30,7 @@ The symbols are constant-modulus PSK. The filtered waveform is not constant-enve
 | v5 | 127-chip PN sequence, BPSK | 5-PSK | 15 | The v4 codebook | Reed–Solomon protected header and payload, magic `GR5\x01` | 0.467 |
 | v6 | As v5 | 5-PSK | 15 | The v4 codebook | LDPC-protected header and payload over GF(256), magic `GR6\x01` | 0.400 |
 
-v5 is the default. v6 works at a lower Es/N0; whether it becomes the default is an open decision ([ADR-0008](decisions/0008-profile-v6-soft-decision-outer-code.md)). v1 to v4 are kept so that existing recordings decode; their transmitted waveform is bit-identical to release 3.2.0rc1.
+v6 is the default ([ADR-0009](decisions/0009-v6-default-profile.md)). Until 2026-12-10 the default was v5, so a recording made with the default before then is a v5 frame. v1 to v4 are kept so that existing recordings decode; their transmitted waveform is bit-identical to release 3.2.0rc1.
 
 ## Frame formats
 

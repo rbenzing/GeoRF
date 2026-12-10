@@ -109,10 +109,12 @@ class IqFileTests(unittest.TestCase):
                 iqfile.load_raw(path, 4)
 
     def test_sigmf_recording(self):
-        limit = phy.profile("v5").max_samples
+        limit = phy.profile(phy.DEFAULT_PROFILE).max_samples
         with tempfile.TemporaryDirectory() as d:
             base = Path(d) / "capture"
-            data_path, meta_path = iqfile.write_recording(base, phy.encode(b"hello"), profile="v5")
+            data_path, meta_path = iqfile.write_recording(
+                base, phy.encode(b"hello"), profile=phy.DEFAULT_PROFILE
+            )
             self.assertEqual(data_path.name, "capture.sigmf-data")
             metadata = json.loads(meta_path.read_text())
             self.assertEqual(set(metadata), {"global", "captures", "annotations"})
@@ -121,16 +123,18 @@ class IqFileTests(unittest.TestCase):
             self.assertEqual(metadata["captures"][0]["core:sample_start"], 0)
             self.assertEqual(metadata["annotations"][0]["core:sample_start"], 0)
             samples, read_back = iqfile.read_recording(base, limit)
-            self.assertEqual(read_back["global"]["georf:profile"], "v5")
+            self.assertEqual(read_back["global"]["georf:profile"], phy.DEFAULT_PROFILE)
             self.assertEqual(phy.decode(samples), b"hello")
             with self.assertRaises(FileExistsError):
-                iqfile.write_recording(base, phy.encode(b"other"), profile="v5")
+                iqfile.write_recording(base, phy.encode(b"other"), profile=phy.DEFAULT_PROFILE)
 
     def test_sigmf_rejects_tampering_and_unsupported_data(self):
-        limit = phy.profile("v5").max_samples
+        limit = phy.profile(phy.DEFAULT_PROFILE).max_samples
         with tempfile.TemporaryDirectory() as d:
             base = Path(d) / "capture"
-            data_path, meta_path = iqfile.write_recording(base, phy.encode(b"hello"), profile="v5")
+            data_path, meta_path = iqfile.write_recording(
+                base, phy.encode(b"hello"), profile=phy.DEFAULT_PROFILE
+            )
             original = data_path.read_bytes()
             data_path.write_bytes(original[:-8] + bytes(8))
             with self.assertRaises(ValueError):

@@ -29,8 +29,8 @@ class ProfileTests(unittest.TestCase):
                     tx = phy.encode(data, name)
                     self.assertEqual(phy.decode(simulate(tx, 22, phase=1.7, delay=23, seed=113), name), data)
 
-    def test_default_profile_is_v5(self):
-        self.assertEqual(phy.DEFAULT_PROFILE, "v5")
+    def test_default_profile_is_v6(self):
+        self.assertEqual(phy.DEFAULT_PROFILE, "v6")
         self.assertEqual(phy.decode(simulate(phy.encode(b"default"), 20)), b"default")
 
     def test_profiles_do_not_decode_each_other(self):

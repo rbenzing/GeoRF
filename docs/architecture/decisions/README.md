@@ -11,7 +11,8 @@ A decision record states one decision, why it was made and what follows from it.
 | [0005](0005-evidence-handling.md) | Evidence is immutable; results are regenerated; 100 error events | Accepted |
 | [0006](0006-cryptographic-module-boundaries.md) | In-process session, OpenSSL tool for labs, consistent test policy | Accepted |
 | [0007](0007-licence.md) | Licence: Apache-2.0 | Accepted, owner to confirm copyright holder |
-| [0008](0008-profile-v6-soft-decision-outer-code.md) | Profile v6: soft-decision LDPC outer code over GF(256); soft-decision tracking | Accepted |
+| [0008](0008-profile-v6-soft-decision-outer-code.md) | Profile v6: soft-decision LDPC outer code over GF(256); soft-decision tracking | Accepted; default amended by 0009 |
+| [0009](0009-v6-default-profile.md) | Profile v6 is the default | Accepted |
 
 ## Writing a new record
 
