@@ -1,0 +1,365 @@
+{
+  "experiment": "receiver_error_floor",
+  "description": "How often v6 fails above its working point through the full receiver, and in which way.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "profile": "v6",
+    "payload_bytes": [
+      256,
+      1024
+    ],
+    "shannon_es_n0_db": -4.955183845713597,
+    "working_point_es_n0_db": -3,
+    "white_noise": {
+      "256": [
+        {
+          "es_n0_db": -2,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 29998,
+            "outer code did not converge": 2
+          },
+          "frame_errors": 2,
+          "fer": 6.666666666666667e-05,
+          "fer_ci95": [
+            8.073744589445838e-06,
+            0.00024080195276071636
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "es_n0_db": -1,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "es_n0_db": 0,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "es_n0_db": 3,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        }
+      ],
+      "1024": [
+        {
+          "es_n0_db": -2,
+          "frames": 6000,
+          "outcomes": {
+            "ok": 5998,
+            "outer code did not converge": 2
+          },
+          "frame_errors": 2,
+          "fer": 0.0003333333333333333,
+          "fer_ci95": [
+            4.037076261912847e-05,
+            0.0012035904650966036
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ]
+        },
+        {
+          "es_n0_db": 0,
+          "frames": 6000,
+          "outcomes": {
+            "ok": 6000
+          },
+          "frame_errors": 0,
+          "fer": 0.0,
+          "fer_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ]
+        }
+      ]
+    },
+    "block_rayleigh_fading": {
+      "256": [
+        {
+          "mean_es_n0_db": 0,
+          "outage_at_shannon_limit": 0.2734935448743179,
+          "outage_at_working_point": 0.3941890065919982,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 19274,
+            "outer code did not converge": 4644,
+            "preamble not acquired": 6079,
+            "profile mismatch": 3
+          },
+          "frame_errors": 10726,
+          "fer": 0.3575333333333333,
+          "fer_ci95": [
+            0.35210728430236027,
+            0.3629869824560873
+          ],
+          "wrong_codeword_frames": 3,
+          "wrong_codeword_rate_ci95": [
+            2.0622878887234132e-05,
+            0.00029221434613818675
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "mean_es_n0_db": 5,
+          "outage_at_shannon_limit": 0.09610065864515849,
+          "outage_at_working_point": 0.14656792095974813,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 26064,
+            "outer code did not converge": 1792,
+            "preamble not acquired": 2143,
+            "profile mismatch": 1
+          },
+          "frame_errors": 3936,
+          "fer": 0.1312,
+          "fer_ci95": [
+            0.1273987269837942,
+            0.13507284197044683
+          ],
+          "wrong_codeword_frames": 1,
+          "wrong_codeword_rate_ci95": [
+            8.439265767034295e-07,
+            0.00018570729611228087
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "mean_es_n0_db": 10,
+          "outage_at_shannon_limit": 0.03144575758261281,
+          "outage_at_working_point": 0.04888350195165103,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 28733,
+            "outer code did not converge": 616,
+            "preamble not acquired": 651
+          },
+          "frame_errors": 1267,
+          "fer": 0.04223333333333333,
+          "fer_ci95": [
+            0.039985237144543356,
+            0.04457060803403372
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "mean_es_n0_db": 15,
+          "outage_at_shannon_limit": 0.010052856105982944,
+          "outage_at_working_point": 0.015723998494309055,
+          "frames": 30000,
+          "outcomes": {
+            "invalid length": 1,
+            "ok": 29582,
+            "outer code did not converge": 199,
+            "preamble not acquired": 218
+          },
+          "frame_errors": 418,
+          "fer": 0.013933333333333334,
+          "fer_ci95": [
+            0.012637516381619623,
+            0.01532448693979822
+          ],
+          "wrong_codeword_frames": 1,
+          "wrong_codeword_rate_ci95": [
+            8.439265767034295e-07,
+            0.00018570729611228087
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        },
+        {
+          "mean_es_n0_db": 20,
+          "outage_at_shannon_limit": 0.0031899802743142747,
+          "outage_at_working_point": 0.004999333859941779,
+          "frames": 30000,
+          "outcomes": {
+            "ok": 29858,
+            "outer code did not converge": 65,
+            "preamble not acquired": 77
+          },
+          "frame_errors": 142,
+          "fer": 0.004733333333333333,
+          "fer_ci95": [
+            0.003988270883191065,
+            0.0055766414774453
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ]
+        }
+      ],
+      "1024": [
+        {
+          "mean_es_n0_db": 5,
+          "outage_at_shannon_limit": 0.09610065864515849,
+          "outage_at_working_point": 0.14656792095974813,
+          "frames": 6000,
+          "outcomes": {
+            "ok": 5228,
+            "outer code did not converge": 339,
+            "preamble not acquired": 433
+          },
+          "frame_errors": 772,
+          "fer": 0.12866666666666668,
+          "fer_ci95": [
+            0.12029313477416295,
+            0.1374030133584877
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ]
+        },
+        {
+          "mean_es_n0_db": 15,
+          "outage_at_shannon_limit": 0.010052856105982944,
+          "outage_at_working_point": 0.015723998494309055,
+          "frames": 6000,
+          "outcomes": {
+            "ok": 5907,
+            "outer code did not converge": 52,
+            "preamble not acquired": 41
+          },
+          "frame_errors": 93,
+          "fer": 0.0155,
+          "fer_ci95": [
+            0.012528245638786507,
+            0.018955339488309967
+          ],
+          "wrong_codeword_frames": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "undetected_frames": 0,
+          "undetected_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ]
+        }
+      ]
+    },
+    "scope": "simulation only; new random payload, carrier phase and timing per frame; no carrier or clock offset; one fading gain per frame"
+  }
+}

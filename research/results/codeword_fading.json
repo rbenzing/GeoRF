@@ -1,0 +1,451 @@
+{
+  "experiment": "codeword_fading",
+  "description": "The v6 outer code in Rayleigh block fading with one gain per inner codeword, ideal synchronization.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "profile": "v6",
+    "bits_per_symbol": 0.4,
+    "ergodic_limit_es_n0_db": -4.470037625692552,
+    "inner_capacity": {
+      "blocks_per_point": 100000,
+      "rows": [
+        {
+          "es_n0_db": -4.0,
+          "bits_per_symbol": 0.3082981423489071,
+          "standard_error": 0.0006917241469912318,
+          "unconstrained_bits_per_symbol": 0.43624728074006064,
+          "largest_outer_rate": 0.5780590169042008,
+          "byte_error_rate": 0.51187
+        },
+        {
+          "es_n0_db": -3.0,
+          "bits_per_symbol": 0.33903399082203733,
+          "standard_error": 0.0006835238606653145,
+          "unconstrained_bits_per_symbol": 0.52223663351934,
+          "largest_outer_rate": 0.63568873279132,
+          "byte_error_rate": 0.44487
+        },
+        {
+          "es_n0_db": -2.0,
+          "bits_per_symbol": 0.3675637279966121,
+          "standard_error": 0.0006639195361618757,
+          "unconstrained_bits_per_symbol": 0.6210714984902834,
+          "largest_outer_rate": 0.6891819899936477,
+          "byte_error_rate": 0.38308
+        },
+        {
+          "es_n0_db": -1.0,
+          "bits_per_symbol": 0.3949167902152207,
+          "standard_error": 0.0006305427767105864,
+          "unconstrained_bits_per_symbol": 0.7335637369783535,
+          "largest_outer_rate": 0.7404689816535388,
+          "byte_error_rate": 0.32336
+        },
+        {
+          "es_n0_db": -0.5,
+          "bits_per_symbol": 0.40608378347938534,
+          "standard_error": 0.0006160823773067359,
+          "unconstrained_bits_per_symbol": 0.7951372609671595,
+          "largest_outer_rate": 0.7614070940238475,
+          "byte_error_rate": 0.29721
+        },
+        {
+          "es_n0_db": 0.0,
+          "bits_per_symbol": 0.4172194916099008,
+          "standard_error": 0.0005971861230507408,
+          "unconstrained_bits_per_symbol": 0.860347382270886,
+          "largest_outer_rate": 0.782286546768564,
+          "byte_error_rate": 0.2729
+        },
+        {
+          "es_n0_db": 1.0,
+          "bits_per_symbol": 0.43796944561853907,
+          "standard_error": 0.000557273926498971,
+          "unconstrained_bits_per_symbol": 1.0018518082518113,
+          "largest_outer_rate": 0.8211927105347607,
+          "byte_error_rate": 0.22512
+        },
+        {
+          "es_n0_db": 2.0,
+          "bits_per_symbol": 0.4535269312129316,
+          "standard_error": 0.0005212141912531587,
+          "unconstrained_bits_per_symbol": 1.1582862730362593,
+          "largest_outer_rate": 0.8503629960242467,
+          "byte_error_rate": 0.18824
+        },
+        {
+          "es_n0_db": 3.0,
+          "bits_per_symbol": 0.46907369915837244,
+          "standard_error": 0.000478243303319232,
+          "unconstrained_bits_per_symbol": 1.3296367033304162,
+          "largest_outer_rate": 0.8795131859219483,
+          "byte_error_rate": 0.15171
+        },
+        {
+          "es_n0_db": 4.0,
+          "bits_per_symbol": 0.48114242498081283,
+          "standard_error": 0.0004368950228777885,
+          "unconstrained_bits_per_symbol": 1.515674270450244,
+          "largest_outer_rate": 0.9021420468390241,
+          "byte_error_rate": 0.12365
+        },
+        {
+          "es_n0_db": 6.0,
+          "bits_per_symbol": 0.49931710163059556,
+          "standard_error": 0.0003592596140992203,
+          "unconstrained_bits_per_symbol": 1.9299423507098827,
+          "largest_outer_rate": 0.9362195655573666,
+          "byte_error_rate": 0.08125
+        },
+        {
+          "es_n0_db": 8.0,
+          "bits_per_symbol": 0.5112394383663893,
+          "standard_error": 0.00029401915945551636,
+          "unconstrained_bits_per_symbol": 2.3958534293461837,
+          "largest_outer_rate": 0.9585739469369798,
+          "byte_error_rate": 0.05309
+        },
+        {
+          "es_n0_db": 12.0,
+          "bits_per_symbol": 0.5244868575940658,
+          "standard_error": 0.00018963482507371152,
+          "unconstrained_bits_per_symbol": 3.4544038681006164,
+          "largest_outer_rate": 0.9834128579888733,
+          "byte_error_rate": 0.0213
+        }
+      ]
+    },
+    "waterfall": {
+      "260": [
+        {
+          "es_n0_db": 0.0,
+          "blocks": 600,
+          "outcomes": {
+            "ok": 183,
+            "outer code did not converge": 417
+          },
+          "failed_blocks": 417,
+          "failure_rate": 0.695,
+          "failure_rate_ci95": [
+            0.6564320014473582,
+            0.7316356280312346
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.006129271330669257
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 0.5,
+          "blocks": 600,
+          "outcomes": {
+            "ok": 410,
+            "outer code did not converge": 190
+          },
+          "failed_blocks": 190,
+          "failure_rate": 0.31666666666666665,
+          "failure_rate_ci95": [
+            0.2795930549322071,
+            0.35555650967372454
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.006129271330669257
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 1.0,
+          "blocks": 600,
+          "outcomes": {
+            "ok": 560,
+            "outer code did not converge": 40
+          },
+          "failed_blocks": 40,
+          "failure_rate": 0.06666666666666667,
+          "failure_rate_ci95": [
+            0.048051237033860536,
+            0.08967753217090252
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.006129271330669257
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 1.5,
+          "blocks": 600,
+          "outcomes": {
+            "ok": 597,
+            "outer code did not converge": 3
+          },
+          "failed_blocks": 3,
+          "failure_rate": 0.005,
+          "failure_rate_ci95": [
+            0.0010323095169951205,
+            0.014542042139563284
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.006129271330669257
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 2.0,
+          "blocks": 600,
+          "outcomes": {
+            "ok": 600
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.006129271330669257
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.006129271330669257
+          ],
+          "smallest_wrong_codeword_distance": null
+        }
+      ],
+      "1028": [
+        {
+          "es_n0_db": 0.0,
+          "blocks": 200,
+          "outcomes": {
+            "ok": 56,
+            "outer code did not converge": 144
+          },
+          "failed_blocks": 144,
+          "failure_rate": 0.72,
+          "failure_rate_ci95": [
+            0.6523112627953919,
+            0.7810388443299675
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.01827534035513624
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 0.5,
+          "blocks": 200,
+          "outcomes": {
+            "ok": 184,
+            "outer code did not converge": 16
+          },
+          "failed_blocks": 16,
+          "failure_rate": 0.08,
+          "failure_rate_ci95": [
+            0.046417608399822556,
+            0.1266648560220817
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.01827534035513624
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 1.0,
+          "blocks": 200,
+          "outcomes": {
+            "ok": 199,
+            "outer code did not converge": 1
+          },
+          "failed_blocks": 1,
+          "failure_rate": 0.005,
+          "failure_rate_ci95": [
+            0.00012658102786701836,
+            0.02754189845720563
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.01827534035513624
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 1.5,
+          "blocks": 200,
+          "outcomes": {
+            "ok": 200
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.01827534035513624
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.01827534035513624
+          ],
+          "smallest_wrong_codeword_distance": null
+        }
+      ]
+    },
+    "above_the_waterfall": {
+      "260": [
+        {
+          "es_n0_db": 3.0,
+          "blocks": 30000,
+          "outcomes": {
+            "ok": 29997,
+            "outer code did not converge": 3
+          },
+          "failed_blocks": 3,
+          "failure_rate": 0.0001,
+          "failure_rate_ci95": [
+            2.0622878887234132e-05,
+            0.00029221434613818675
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 4.0,
+          "blocks": 30000,
+          "outcomes": {
+            "ok": 29999,
+            "outer code did not converge": 1
+          },
+          "failed_blocks": 1,
+          "failure_rate": 3.3333333333333335e-05,
+          "failure_rate_ci95": [
+            8.439265767034295e-07,
+            0.00018570729611228087
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 6.0,
+          "blocks": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 8.0,
+          "blocks": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 12.0,
+          "blocks": 30000,
+          "outcomes": {
+            "ok": 30000
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0001229550888738576
+          ],
+          "smallest_wrong_codeword_distance": null
+        }
+      ],
+      "1028": [
+        {
+          "es_n0_db": 3.0,
+          "blocks": 6000,
+          "outcomes": {
+            "ok": 6000
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "smallest_wrong_codeword_distance": null
+        },
+        {
+          "es_n0_db": 6.0,
+          "blocks": 6000,
+          "outcomes": {
+            "ok": 6000
+          },
+          "failed_blocks": 0,
+          "failure_rate": 0.0,
+          "failure_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "wrong_codewords": 0,
+          "wrong_codeword_rate_ci95": [
+            0.0,
+            0.0006146242834176391
+          ],
+          "smallest_wrong_codeword_distance": null
+        }
+      ]
+    },
+    "scope": "one Rayleigh gain per inner codeword, known to the receiver; Es/N0 is the mean over the gains; ideal timing, carrier and noise variance; outer blocks of random bytes, without the frame header or the CRC-32"
+  }
+}

@@ -5,6 +5,7 @@ import hashlib
 import unittest
 
 import numpy as np
+from scipy.integrate import quad
 
 from georf.coding import bounds, labeling, reference_codes, selection, veronese
 from georf.coding.decoders import FactorizedDecoder, ml_decode
@@ -156,6 +157,22 @@ class BoundsTests(unittest.TestCase):
         self.assertAlmostEqual(bounds.shannon_es_n0_db(8 / 15), -3.4943, places=3)
         self.assertAlmostEqual(bounds.shannon_eb_n0_db(8 / 15), -0.7643, places=3)
         self.assertAlmostEqual(bounds.shannon_es_n0_db(1.0), 0.0)
+
+    def test_rayleigh_fading_limits(self):
+        # The closed form against numerical integration of E[log2(1 + g x)], x exponential.
+        for db in (-10.0, -3.0, 0.0, 10.0, 25.0):
+            expected, _ = quad(lambda x, g=10 ** (db / 10): np.log2(1 + g * x) * np.exp(-x), 0, np.inf)
+            self.assertAlmostEqual(bounds.rayleigh_ergodic_capacity(db), expected, places=6)
+            # Fading costs capacity at every level (Jensen's inequality).
+            self.assertLess(bounds.rayleigh_ergodic_capacity(db), np.log2(1 + 10 ** (db / 10)))
+        for rate in (0.2, 0.4, 1.0, 3.0):
+            needed = bounds.rayleigh_ergodic_es_n0_db(rate)
+            self.assertAlmostEqual(bounds.rayleigh_ergodic_capacity(needed), rate, places=9)
+            self.assertGreater(needed, bounds.shannon_es_n0_db(rate))
+        self.assertAlmostEqual(bounds.rayleigh_outage(4.0, 4.0), 1 - np.exp(-1))
+        self.assertAlmostEqual(bounds.rayleigh_outage(-3.0, 17.0), 0.01, delta=1e-4)
+        values = [bounds.rayleigh_outage(-3.0, db) for db in (0, 5, 10, 20)]
+        self.assertEqual(values, sorted(values, reverse=True))
 
     def test_normal_approximation(self):
         self.assertAlmostEqual(bounds.normal_approximation_bler(16, 8, 2.0), 1.39e-3, delta=2e-5)

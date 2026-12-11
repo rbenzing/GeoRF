@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Reference bounds that every reported code or link result is compared against."""
 
-from math import ceil, e, log2, log10, sqrt
+from math import ceil, e, exp, log, log2, log10, sqrt
 
+from scipy.optimize import brentq
+from scipy.special import hyperu
 from scipy.stats import norm
 
 
@@ -34,6 +36,32 @@ def shannon_es_n0_db(bits_per_symbol: float) -> float:
 
 def shannon_eb_n0_db(bits_per_symbol: float) -> float:
     return shannon_es_n0_db(bits_per_symbol) - 10 * log10(bits_per_symbol)
+
+
+def rayleigh_ergodic_capacity(es_n0_db: float) -> float:
+    """Bits per complex use in Rayleigh fading that the receiver knows, at a mean Es/N0.
+
+    The mean of log2(1 + g |h|^2) over a unit-power complex Gaussian h, which is
+    exp(1/g) E1(1/g) / ln 2. It is the limit for a code that spans many
+    independent fades, with an unconstrained input and no knowledge of the
+    channel at the transmitter.
+    """
+    # exp(x) E1(x) is Tricomi's U(1, 1, x), which does not overflow for large x.
+    return float(hyperu(1, 1, 10 ** (-es_n0_db / 10))) / log(2)
+
+
+def rayleigh_ergodic_es_n0_db(bits_per_symbol: float) -> float:
+    """Mean Es/N0 at which `rayleigh_ergodic_capacity` equals a rate."""
+    return float(brentq(lambda db: rayleigh_ergodic_capacity(db) - bits_per_symbol, -30.0, 60.0))
+
+
+def rayleigh_outage(threshold_es_n0_db: float, mean_es_n0_db: float) -> float:
+    """Probability that one Rayleigh fade leaves the Es/N0 below a threshold.
+
+    With a single gain for the whole frame, no code at the threshold's rate does
+    better than this when the threshold is the Shannon limit for that rate.
+    """
+    return 1 - exp(-(10 ** ((threshold_es_n0_db - mean_es_n0_db) / 10)))
 
 
 def normal_approximation_bler(n: int, k: float, es_n0_db: float) -> float:

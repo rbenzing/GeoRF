@@ -8,10 +8,12 @@ import unittest
 from contextlib import redirect_stdout
 from math import erfc, sqrt
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
 from georf import cli, phy
+from georf.coding import nbldpc
 from georf.experiments import __main__ as runner
 from georf.experiments import harness, modem, outer_code, short_block
 from georf.experiments.harness import block_error_rates
@@ -20,6 +22,12 @@ from georf.experiments.harness import block_error_rates
 def coin(rng) -> str:
     """A picklable trial for the parallel counter."""
     return "heads" if rng.random() < 0.25 else "tails"
+
+
+def scripted_frame(rng) -> str:
+    """A trial that fails in every way a v6 frame can."""
+    kinds = ("ok", "ok", "outer code did not converge", "CRC failed", "invalid length", "wrong payload")
+    return kinds[int(rng.integers(len(kinds)))]
 
 
 class HarnessTests(unittest.TestCase):
@@ -68,6 +76,74 @@ class HarnessTests(unittest.TestCase):
         lost = modem._frame_errors("v6", data, -12, seed=1, min_errors=2, max_frames=2)
         self.assertEqual(sum(lost["outcomes"].values()), 2)
         self.assertNotIn("ok", lost["outcomes"])
+
+    def test_block_outcomes_in_fading_that_the_receiver_knows(self):
+        rng = np.random.default_rng(6)
+        book = np.asarray(phy.profile("v6").book)
+        ids = rng.integers(0, 256, 400)
+        # Without noise to speak of, every codeword is the most likely one whatever its gain.
+        scores = outer_code._observe(book, ids, 60.0, rng, fading=True)
+        np.testing.assert_array_equal(scores.argmax(axis=1), ids)
+        # The same noise stream is used with and without fading, so earlier results are unchanged.
+        plain = outer_code._observe(book, ids, 0.0, np.random.default_rng(8))
+        faded = outer_code._observe(book, ids, 0.0, np.random.default_rng(8), fading=True)
+        self.assertEqual(plain.shape, faded.shape)
+        self.assertLess((faded.argmax(axis=1) == ids).mean(), (plain.argmax(axis=1) == ids).mean())
+        self.assertEqual(outer_code.block_outcome(64, 20.0, rng, fading=True), "ok")
+        self.assertEqual(outer_code.block_outcome(64, -9.0, rng, fading=True), "outer code did not converge")
+        self.assertEqual(outer_code.block_outcome(64, 0.0, rng), "ok")
+        point = outer_code._fading_sweeps({260: (12.0,)}, {260: 4}, True, seed=1)["260"][0]
+        self.assertEqual((point["blocks"], point["failed_blocks"], point["wrong_codewords"]), (4, 0, 0))
+        self.assertIsNone(point["smallest_wrong_codeword_distance"])
+        # Wrong codewords are counted apart from blocks that did not converge, with their distances.
+        script = iter(
+            (
+                "ok",
+                "wrong codeword at distance 7",
+                "outer code did not converge",
+                "wrong codeword at distance 5",
+            )
+        )
+        with mock.patch.object(outer_code, "block_outcome", lambda *_args, **_options: next(script)):
+            point = outer_code._fading_sweeps({260: (12.0,)}, {260: 4}, True, seed=1)["260"][0]
+        self.assertEqual((point["failed_blocks"], point["wrong_codewords"]), (3, 2))
+        self.assertEqual(point["smallest_wrong_codeword_distance"], 5)
+
+    def test_low_weight_search_is_exhaustive_over_few_information_bytes(self):
+        pairs = outer_code.low_weight_search(8)
+        triples = outer_code.low_weight_search(8, triples=True)
+        self.assertEqual((pairs["lightest_weight"], triples["lightest_weight"]), (8, 7))
+        self.assertEqual(pairs["codewords_by_weight"]["8"], 1)
+        for found in (pairs, triples):
+            light = found["lightest_codeword"]
+            self.assertEqual(len(light["positions"]), found["lightest_weight"])
+            # The reported word is a codeword: its information part encodes to exactly it.
+            word = bytearray(24)
+            for position, value in zip(light["positions"], light["values"], strict=True):
+                word[position] = value
+            self.assertEqual(nbldpc.encode(bytes(word[:8])), bytes(word))
+        # The lightest header codeword has three nonzero information bytes; the pair search cannot see it.
+        self.assertEqual(sum(1 for position in triples["lightest_codeword"]["positions"] if position < 8), 3)
+        self.assertEqual(outer_code.low_weight_search(260)["lightest_weight"], 5)
+
+    def test_receiver_outcomes_and_floor_points(self):
+        rng = np.random.default_rng(9)
+        self.assertEqual(modem.receiver_outcome("v6", 64, 10.0, rng), "ok")
+        self.assertEqual(modem.receiver_outcome("v6", 64, -15.0, rng), "preamble not acquired")
+        outcomes = {modem.receiver_outcome("v6", 64, 10.0, rng, rayleigh=True) for _ in range(12)}
+        self.assertIn("ok", outcomes)
+        self.assertLessEqual(outcomes, {"ok", "preamble not acquired", "outer code did not converge"})
+        point = modem.floor_point(scripted_frame, 600, seed=3, quick=True)
+        counts = point["outcomes"]
+        self.assertEqual(sum(counts.values()), 600)
+        self.assertEqual(point["frame_errors"], 600 - counts["ok"])
+        self.assertEqual(point["wrong_codeword_frames"], counts["CRC failed"] + counts["invalid length"])
+        self.assertEqual(point["undetected_frames"], counts["wrong payload"])
+        self.assertTrue(point["fer_ci95"][0] < point["fer"] < point["fer_ci95"][1])
+        self.assertTrue(point["undetected_rate_ci95"][0] < counts["wrong payload"] / 600)
+        clean = modem.floor_point(coin, 50, seed=3, quick=True)
+        self.assertEqual((clean["wrong_codeword_frames"], clean["undetected_frames"]), (0, 0))
+        self.assertEqual(clean["frame_errors"], 50)  # neither outcome of a coin is "ok"
 
     def test_paired_comparison_and_fading_models(self):
         books = short_block.reference_books()

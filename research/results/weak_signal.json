@@ -1,0 +1,149 @@
+{
+  "experiment": "weak_signal",
+  "description": "What short v6 frames turn into below the working point, where most of them are lost.",
+  "quick": false,
+  "environment": {
+    "georf": "4.0.0.dev0",
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "result": {
+    "profile": "v6",
+    "payload_bytes": 16,
+    "working_point_es_n0_db": -3,
+    "sync_floor_es_n0_db": -5.784993760376917,
+    "points": [
+      {
+        "es_n0_db": -7,
+        "frames": 40000,
+        "outcomes": {
+          "ok": 10,
+          "outer code did not converge": 13528,
+          "preamble not acquired": 26452,
+          "profile mismatch": 10
+        },
+        "frame_errors": 39990,
+        "fer": 0.99975,
+        "fer_ci95": [
+          0.9995402893176134,
+          0.9998801089811072
+        ],
+        "wrong_codeword_frames": 10,
+        "wrong_codeword_rate_ci95": [
+          0.00011989101889275941,
+          0.0004597106823865383
+        ],
+        "undetected_frames": 0,
+        "undetected_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ]
+      },
+      {
+        "es_n0_db": -6,
+        "frames": 40000,
+        "outcomes": {
+          "ok": 1132,
+          "outer code did not converge": 24645,
+          "preamble not acquired": 14216,
+          "profile mismatch": 7
+        },
+        "frame_errors": 38868,
+        "fer": 0.9717,
+        "fer_ci95": [
+          0.9700277699673949,
+          0.9733032764294468
+        ],
+        "wrong_codeword_frames": 7,
+        "wrong_codeword_rate_ci95": [
+          7.036187822035816e-05,
+          0.0003605334301430286
+        ],
+        "undetected_frames": 0,
+        "undetected_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ]
+      },
+      {
+        "es_n0_db": -5,
+        "frames": 40000,
+        "outcomes": {
+          "CRC failed": 4,
+          "ok": 18008,
+          "outer code did not converge": 17826,
+          "preamble not acquired": 4157,
+          "profile mismatch": 5
+        },
+        "frame_errors": 21992,
+        "fer": 0.5498,
+        "fer_ci95": [
+          0.5449084866722502,
+          0.554684282275655
+        ],
+        "wrong_codeword_frames": 9,
+        "wrong_codeword_rate_ci95": [
+          0.00010288932372922474,
+          0.000427076922191405
+        ],
+        "undetected_frames": 0,
+        "undetected_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ]
+      },
+      {
+        "es_n0_db": -4,
+        "frames": 40000,
+        "outcomes": {
+          "ok": 37844,
+          "outer code did not converge": 1701,
+          "preamble not acquired": 455
+        },
+        "frame_errors": 2156,
+        "fer": 0.0539,
+        "fer_ci95": [
+          0.051706948672886596,
+          0.05615808894521054
+        ],
+        "wrong_codeword_frames": 0,
+        "wrong_codeword_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ],
+        "undetected_frames": 0,
+        "undetected_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ]
+      },
+      {
+        "es_n0_db": -3,
+        "frames": 40000,
+        "outcomes": {
+          "ok": 39911,
+          "outer code did not converge": 71,
+          "preamble not acquired": 18
+        },
+        "frame_errors": 89,
+        "fer": 0.002225,
+        "fer_ci95": [
+          0.0017872270791377334,
+          0.0027373513169324177
+        ],
+        "wrong_codeword_frames": 0,
+        "wrong_codeword_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ],
+        "undetected_frames": 0,
+        "undetected_rate_ci95": [
+          0.0,
+          9.221773403618497e-05
+        ]
+      }
+    ],
+    "scope": "simulation only; white noise; new random payload, carrier phase and timing per frame; no carrier or clock offset"
+  }
+}

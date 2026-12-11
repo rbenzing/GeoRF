@@ -1,6 +1,6 @@
 # References
 
-Every entry was checked against the publisher, Crossref, arXiv or the standards body on 2026-12-07; R26 to R32 were checked against Crossref on 2026-12-09. Fields that could not be confirmed are marked. Third-party PDFs are not redistributed. This is a targeted bibliography, not a systematic review. BibTeX for the papers is in [references.bib](references.bib).
+Every entry was checked against the publisher, Crossref, arXiv or the standards body on 2026-12-07; R26 to R32 were checked against Crossref on 2026-12-09, and R33 and R34 on 2026-12-10. Fields that could not be confirmed are marked. Third-party PDFs are not redistributed. This is a targeted bibliography, not a systematic review. BibTeX for the papers is in [references.bib](references.bib).
 
 ## Papers
 
@@ -36,6 +36,8 @@ Every entry was checked against the publisher, Crossref, arXiv or the standards 
 | R30 | H. Jin, A. Khandekar and R. McEliece, "Irregular repeat-accumulate codes", Proc. 2nd International Symposium on Turbo Codes and Related Topics, Brest, 2000. Pages (1–8) and month (September) not confirmed against a primary record; no DOI found | The staircase parity structure and its linear-time encoding |
 | R31 | L. Barnault and D. Declercq, "Fast decoding algorithm for LDPC over GF(2^q)", Proc. IEEE Information Theory Workshop, Paris, 2003, 70–73. doi:[10.1109/ITW.2003.1216697](https://doi.org/10.1109/ITW.2003.1216697) | The Walsh–Hadamard check-node update |
 | R32 | G. Ungerboeck, "Channel coding with multilevel/phase signals", IEEE Transactions on Information Theory 28(1), 55–67, 1982. doi:[10.1109/TIT.1982.1056454](https://doi.org/10.1109/TIT.1982.1056454) | Capacity of a channel whose input is restricted to a fixed signal set |
+| R33 | W. C. Y. Lee, "Estimate of channel capacity in Rayleigh fading environment", IEEE Transactions on Vehicular Technology 39(3), 187–189, 1990. doi:[10.1109/25.130999](https://doi.org/10.1109/25.130999) | Mean capacity of a Rayleigh fading channel; `bounds.rayleigh_ergodic_capacity`, which the tests check against numerical integration |
+| R34 | L. H. Ozarow, S. Shamai and A. D. Wyner, "Information theoretic considerations for cellular mobile radio", IEEE Transactions on Vehicular Technology 43(2), 359–378, 1994. doi:[10.1109/25.293655](https://doi.org/10.1109/25.293655) | Outage probability as the limit when one fade covers the whole frame; `bounds.rayleigh_outage` |
 
 R17 and R18 are the two NIST standards below; the numbers are kept so that older documents still resolve.
 

@@ -49,6 +49,10 @@ With three checks per information byte, a set of w bytes touches at most 1.5w ch
 
 No minimum distance has been computed for any of these codes. The claim is only that the obvious low-weight family is gone, and that a prototype comparison found wrong codewords with two checks and none with three. See the decision record for what that comparison was and was not.
 
+A less obvious family remains, and it bounds the distance. Take two information bytes whose three checks pair off into neighbours on the staircase: checks a and a + 1, b and b + 1, c and c + 1. The parity byte between each pair can absorb what the two information bytes leave in its two checks, provided the same ratio of the two byte values works for all three pairs. That is two conditions on the coefficients, and where they hold there is a codeword of weight 5: two information bytes and three parity bytes. An exact search over all codewords with one or two nonzero information bytes (`research/results/low_weight_codewords.json`) finds one such codeword in the 260-byte code and two in the 1028-byte code, and nothing lighter. For the 260-byte code it is information bytes 79 and 235, in checks 19, 48, 82 and 18, 47, 81, with parity bytes 18, 47 and 81. Searched up to three nonzero information bytes, the 8-byte header code has two codewords of weight 7 and the 20-byte code three of weight 6.
+
+So the minimum distance of the payload codes is at most 5. The coefficients α^(37t + 11c) were not chosen with these conditions in mind; coefficients that break them would remove this family, in a new profile.
+
 ## 4. Decoding
 
 Each byte carries a probability vector over the 256 field values. A check ∑ hᵢ xᵢ = 0 is a statement about a sum in the additive group of the field, which is the group of 8-bit words under XOR. The distribution of a sum of independent terms is the convolution of their distributions, and the Walsh–Hadamard transform turns that convolution into a product [R27, R31]. One iteration is:
@@ -73,7 +77,9 @@ One weakness remained. The preamble gives the carrier frequency to within a stan
 
 ## 7. What is not known
 
-- The minimum distance, and the error floor below about 10⁻⁴ per frame. In 132,000 frames above the waterfall with ideal synchronization no decoder settled on a wrong codeword (`research/results/error_floor.json`).
+- The minimum distance. It is at most 5 for the payload codes and at most 7 for the header code (section 3); codewords with more than two or three nonzero information bytes have not been searched.
+- The error floor below about 10⁻⁴ per frame. Above the working point no decoder settled on a wrong codeword in 132,000 frames with ideal synchronization, in 132,000 through the full receiver, or in 162,000 blocks with one known fade per byte (`error_floor.json`, `receiver_error_floor.json` and `codeword_fading.json` in `research/results/`). The light codewords say a floor exists below that.
+- How to keep short blocks from settling on a wrong codeword when the signal is too weak to decode. At −5 dB and below about two 16-byte frames in 10,000 do, and only the frame magic and the CRC-32 reject them (`research/results/weak_signal.json`).
 - Whether the coefficients or the degree profile can be improved. Neither was optimized.
-- Behaviour in fading or with bursts. There is no interleaver.
+- Behaviour in fading that changes within a frame, or with bursts, through the real receiver. There is no interleaver and no channel estimate beyond one gain per outer block. With one gain per frame the code loses the frames in outage and no others; with one known gain per byte it needs about 1 dB mean Es/N0.
 - Behaviour with a real oscillator. The tracking results are for constant offsets in simulation.

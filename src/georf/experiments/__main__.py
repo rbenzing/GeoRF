@@ -37,9 +37,13 @@ EXPERIMENTS = {
     "inner_capacity": outer_code.inner_capacity,
     "ideal_sync_frame_error_rate": outer_code.ideal_sync_frame_error_rate,
     "error_floor": outer_code.error_floor,
+    "codeword_fading": outer_code.codeword_fading,
+    "low_weight_codewords": outer_code.low_weight_codewords,
     "frame_error_rate": modem.frame_error_rate,
     "waveform_audit": modem.waveform_audit,
     "impairments": modem.impairments,
+    "receiver_error_floor": modem.receiver_error_floor,
+    "weak_signal": modem.weak_signal,
     "fir_identification": modem.fir_identification,
 }
 DEFAULT_OUTPUT = Path("research/results")

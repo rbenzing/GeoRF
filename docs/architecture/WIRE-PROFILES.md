@@ -118,9 +118,81 @@ Above the waterfall, with ideal synchronization, from `research/results/error_fl
 | 256 B | −2.5, −2 and −1 dB | 30,000 each | 0 | 0 | 0 |
 | 1024 B | −3.25 and −2.5 dB | 6,000 each | 0 | 0 | 0 |
 
-- No error floor is visible. A count of zero is a bound, not a measurement: at each 256-byte point the rate of wrong codewords is below 1.2×10⁻⁴ per frame with 95 % confidence, and at each 1 KiB point below 6.1×10⁻⁴.
+- No error floor is visible at this depth. A count of zero is a bound, not a measurement: at each 256-byte point the rate of wrong codewords is below 1.2×10⁻⁴ per frame with 95 % confidence, and at each 1 KiB point below 6.1×10⁻⁴.
 - A wrong codeword is caught by the header checks or the CRC-32. Only a frame that passed both with the wrong payload would be an undetected error, and none occurred.
-- These figures are for white noise and ideal synchronization. The floor through the full receiver, and in fading, has not been measured. In the full-receiver sweep above, every v6 frame that failed was a block that did not converge or a preamble that was not found; none was a wrong codeword.
+
+Above the working point through the full receiver, from `research/results/receiver_error_floor.json`. Every frame has a new payload, carrier phase and fractional timing offset:
+
+| Payload | Es/N0 | Frames | Did not converge | Wrong codeword | Wrong payload accepted |
+|---:|---:|---:|---:|---:|---:|
+| 256 B | −2 dB | 30,000 | 2 | 0 | 0 |
+| 256 B | −1, 0 and 3 dB | 30,000 each | 0 | 0 | 0 |
+| 1024 B | −2 dB | 6,000 | 2 | 0 | 0 |
+| 1024 B | 0 dB | 6,000 | 0 | 0 | 0 |
+
+- Synchronization adds no floor that 132,000 frames can show: every preamble was found and no decoder settled on a wrong codeword. The bounds are those of the table before: below 1.2×10⁻⁴ per 256-byte frame and 6.1×10⁻⁴ per 1 KiB frame, with 95 % confidence.
+- One decibel above the working point two frames in 30,000 were lost at 256 bytes and two in 6,000 at 1 KiB. Counts that small say the rate is of the order of 10⁻⁴ and no more than that.
+
+In block Rayleigh fading with one gain per frame, from the same file. Outage is the probability that the fade leaves the frame below a threshold [R34]; no code at this rate loses fewer frames than the outage at its Shannon limit, −5.0 dB:
+
+| Payload | Mean Es/N0 | Frames | FER | Outage at −5.0 dB | Outage at −3 dB | Preamble not found | Did not converge | Wrong codeword | Wrong payload accepted |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 256 B | 0 dB | 30,000 | 35.8 % | 27.3 % | 39.4 % | 6,079 | 4,644 | 3 | 0 |
+| 256 B | 5 dB | 30,000 | 13.1 % | 9.6 % | 14.7 % | 2,143 | 1,792 | 1 | 0 |
+| 256 B | 10 dB | 30,000 | 4.2 % | 3.1 % | 4.9 % | 651 | 616 | 0 | 0 |
+| 256 B | 15 dB | 30,000 | 1.4 % | 1.0 % | 1.6 % | 218 | 199 | 1 | 0 |
+| 256 B | 20 dB | 30,000 | 0.47 % | 0.32 % | 0.50 % | 77 | 65 | 0 | 0 |
+| 1024 B | 5 dB | 6,000 | 12.9 % | 9.6 % | 14.7 % | 433 | 339 | 0 | 0 |
+| 1024 B | 15 dB | 6,000 | 1.6 % (93 errors; inconclusive) | 1.0 % | 1.6 % | 41 | 52 | 0 | 0 |
+
+- v6 loses the frames whose fade takes them below about −3.5 dB and no others: at every level the frame error rate lies between the two outage columns, and it equals the outage at a threshold between −3.7 and −3.2 dB. A code within one frame cannot do better than the first outage column. What helps is diversity or retransmission, and the project has neither.
+- Five of the 150,000 frames of 256 bytes ended with the header's decoder on a wrong codeword. Four failed the check of the frame magic and one the check of the length, so all five were rejected. No payload block decoded to a wrong codeword and no wrong payload was accepted.
+
+Those five frames are what a signal far below the working point does to a short block. `research/results/weak_signal.json` shows it in white noise, with 40,000 frames of 16 bytes at each level. Such a frame is two short blocks, a header of 24 bytes and a payload block of 36, with 16 checks each:
+
+| Es/N0 | Decoded | Preamble not found | Did not converge | Wrong codeword: header | Wrong codeword: payload | Wrong payload accepted |
+|---:|---:|---:|---:|---:|---:|---:|
+| −7 dB | 10 | 26,452 | 13,528 | 10 | 0 | 0 |
+| −6 dB | 1,132 | 14,216 | 24,645 | 7 | 0 | 0 |
+| −5 dB | 18,008 | 4,157 | 17,826 | 5 | 4 | 0 |
+| −4 dB | 37,844 | 455 | 1,701 | 0 | 0 | 0 |
+| −3 dB | 39,911 | 18 | 71 | 0 | 0 | 0 |
+
+- At −5 dB and below, about two frames in 10,000 end with a short block's decoder on a codeword that was not sent (95 % intervals from 0.7×10⁻⁴ to 4.6×10⁻⁴). At −4 dB and above none did, which bounds the rate below 0.9×10⁻⁴.
+- Every one was rejected: a wrong header by the 32-bit frame magic, a wrong payload by the CRC-32. These two checks, and not the outer code, are what stands between a weak signal and a wrong payload. Neither check has let a wrong frame through in any run; with 31 wrong codewords seen in all, 26 here and five in fading, that says little about how often they would.
+- The preamble is found below the level at which the outer code works, so the decoder is regularly asked to decode frames it cannot. Raising the detection threshold would remove most of these attempts at the cost of sensitivity; it has not been tried.
+
+In block fading with one gain per inner codeword, known to the receiver, and ideal synchronization, from `research/results/codeword_fading.json`. This is the channel an ideal interleaver and channel estimate would give the outer code. The modem has neither, so these figures describe the code and not the receiver. They are for outer blocks alone, without the header or the CRC-32:
+
+| Mean Es/N0 | What it is |
+|---:|---|
+| −4.5 dB | Ergodic limit for 0.400 bit per symbol with an unconstrained input [R33] |
+| −0.8 dB | The most the inner codebook allows at outer rate 3/4 in this fading |
+| between 0 and 0.5 dB | Block of 1028 bytes: 72 % fail at 0 dB, 8 % at 0.5 dB (16 of 200; inconclusive) |
+| between 0.5 and 1 dB | Block of 260 bytes: 32 % fail at 0.5 dB, 6.7 % at 1 dB (40 of 600; inconclusive) |
+
+| Block | Mean Es/N0 | Blocks | Did not converge | Wrong codeword |
+|---:|---:|---:|---:|---:|
+| 260 B | 3 dB | 30,000 | 3 | 0 |
+| 260 B | 4 dB | 30,000 | 1 | 0 |
+| 260 B | 6, 8 and 12 dB | 30,000 each | 0 | 0 |
+| 1028 B | 3 and 6 dB | 6,000 each | 0 | 0 |
+
+- A fade takes a whole byte with it, because one inner codeword carries one byte and has no diversity of its own. The inner codebook therefore costs 3.7 dB against the ergodic limit here, where in white noise it costs 0.8 dB. The outer code needs between 1 and 2 dB more than the codebook allows.
+- No decoder settled on a wrong codeword in 162,000 blocks above the waterfall: below 1.2×10⁻⁴ per block of 260 bytes at each level and 6.1×10⁻⁴ per block of 1028, with 95 % confidence.
+
+The codes do have light codewords. `research/results/low_weight_codewords.json` is an exact search over the codewords with at most two nonzero information bytes, or three for the two short blocks:
+
+| Outer block | Codeword length | Lightest codeword found | How many of that weight |
+|---|---:|---:|---:|
+| Header, 8 bytes | 24 | 7 | 2 |
+| 20 bytes, the payload block of a 16-byte frame | 36 | 6 | 3 |
+| 260 bytes, the payload block of a 256-byte frame | 347 | 5 | 1 |
+| 1028 bytes, the payload block of a 1 KiB frame | 1371 | 5 | 2 |
+
+- The minimum distance of both payload codes is therefore at most 5, and of the header code at most 7. Codewords with more nonzero information bytes were not searched, so these are upper bounds.
+- A wrong codeword at distance 5 needs five particular bytes to fail together. Above the working point in white noise that did not happen in 264,000 frames, and with one fade per byte it did not happen in 162,000 blocks. An error floor from these codewords exists; it lies below what these runs can show. The weight-5 codeword of the 260-byte code was first met in an unrecorded trial of 300 frames in that fading at 4 dB, which is how it was found, and the search then confirmed it. The test suite pins it.
+- Removing these codewords means choosing other coefficients, which is a new profile.
 
 Tolerance of the receiver, v5 and v6 alike, 1 KiB frame at 23 dB, five noise seeds each. The multipath and fading rows are for v5 with a 256-byte payload:
 

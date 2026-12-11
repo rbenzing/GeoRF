@@ -6,6 +6,7 @@ involved and nothing here is a link budget.
 """
 
 from collections import Counter
+from functools import partial
 
 import numpy as np
 from scipy.signal import upfirdn
@@ -15,7 +16,7 @@ from ..coding import bounds
 from ..phy.channel import rayleigh_taps, simulate
 from ..phy.pulse import SPS, rrc
 from ..phy.receiver import sync_floor_db
-from .harness import MIN_ERRORS, error_count
+from .harness import MIN_ERRORS, ci95, error_count, outcome_counts
 
 ES_N0_SWEEPS = {
     "v1": (-5, -4, -3, -2, -1, 0),
@@ -25,6 +26,20 @@ ES_N0_SWEEPS = {
     "v5": (-3, -2, -1, 0, 1, 2),
     "v6": (-5, -4, -3, -2, -1, 0),
 }
+# Operating points that `frame_error_rate` found, the same for both payload sizes.
+WORKING_POINT_ES_N0_DB = {"v5": 0, "v6": -3}
+# Levels above the v6 working point, by payload size, at which the receiver's error floor is looked for.
+RECEIVER_FLOOR_SWEEPS = {256: (-2, -1, 0, 3), 1024: (-2, 0)}
+# Mean levels in block Rayleigh fading, by payload size.
+BLOCK_FADING_SWEEPS = {256: (0, 5, 10, 15, 20), 1024: (5, 15)}
+# Frames per point of an error-floor search, by payload size.
+FLOOR_FRAMES = {256: 30_000, 1024: 6_000}
+# Levels from below the sync floor to the v6 working point, for a frame of two short blocks.
+WEAK_SIGNAL_SWEEP = (-7, -6, -5, -4, -3)
+WEAK_SIGNAL_PAYLOAD = 16
+WEAK_SIGNAL_FRAMES = 40_000
+# Ways a v6 frame fails after its decoders have settled on a codeword that was not sent.
+WRONG_CODEWORD = ("CRC failed", "profile mismatch", "invalid length")
 
 
 def bits_per_symbol(name: str) -> float:
@@ -38,6 +53,47 @@ def _outcome(capture, name: str, data: bytes) -> str:
         return "ok" if phy.decode(capture, name) == data else "wrong payload"
     except ValueError as error:
         return str(error)
+
+
+def receiver_outcome(name: str, size: int, es_n0_db: float, rng, **channel) -> str:
+    """One frame with a new random payload, carrier phase and timing through the full receiver."""
+    data = rng.integers(0, 256, size, dtype=np.uint8).tobytes()
+    capture = simulate(
+        phy.encode(data, name),
+        es_n0_db,
+        phase=float(2 * np.pi * rng.random()),
+        delay=13 + float(SPS * rng.random()),
+        seed=int(rng.integers(2**62)),
+        **channel,
+    )
+    return _outcome(capture, name, data)
+
+
+def floor_point(trial, frames: int, *, seed, quick: bool) -> dict:
+    """Outcomes of `frames` v6 frames at one level, sorted into detected and undetected failures.
+
+    A frame can fail because the preamble was not found or a block's decoder did
+    not converge, which is detected at once, or because a decoder converged to a
+    codeword that was not sent. The second kind is caught only by the header
+    checks and the CRC-32; a frame that passes them with the wrong payload is an
+    undetected error. A count of zero bounds a rate and does not measure it:
+    the intervals say how far.
+    """
+    outcomes = outcome_counts(trial, frames, seed=seed, workers=0 if quick else None)
+    failed = frames - outcomes.get("ok", 0)
+    wrong = sum(outcomes.get(kind, 0) for kind in WRONG_CODEWORD)
+    undetected = outcomes.get("wrong payload", 0)
+    return {
+        "frames": frames,
+        "outcomes": outcomes,
+        "frame_errors": failed,
+        "fer": failed / frames,
+        "fer_ci95": ci95(failed, frames),
+        "wrong_codeword_frames": wrong,
+        "wrong_codeword_rate_ci95": ci95(wrong, frames),
+        "undetected_frames": undetected,
+        "undetected_rate_ci95": ci95(undetected, frames),
+    }
 
 
 def _frame_errors(name, data, es_n0_db, *, seed, min_errors, max_frames, **channel) -> dict:
@@ -186,7 +242,8 @@ def impairments(quick: bool = False) -> dict:
     # The same impairments one decibel above each profile's working point, where they matter.
     near_seeds = range(500, 502) if quick else range(500, 540)
     near = {}
-    for name, db in (("v5", 1), ("v6", -2)):
+    for name, working_point in WORKING_POINT_ES_N0_DB.items():
+        db = working_point + 1
         waveform = phy.encode(data, name)
 
         def decoded(waveform=waveform, name=name, db=db, **channel):
@@ -233,6 +290,89 @@ def impairments(quick: bool = False) -> dict:
         "symbol is expected to fail; block fading is outage-limited whatever the code"
     )
     return out
+
+
+def receiver_error_floor(quick: bool = False) -> dict:
+    """How often v6 fails above its working point through the full receiver, and in which way.
+
+    In white noise the receiver has to find the frame and track it; in block
+    Rayleigh fading one gain, drawn per frame, scales the whole frame as well.
+    Fading of that kind is limited by outage whatever the code, so each point
+    carries the outage probability at the Shannon limit for the profile's rate,
+    which no code can beat, and at the profile's working point, which is what
+    this receiver should reach. The question here is what the failures are.
+    """
+    frames = {256: 4} if quick else FLOOR_FRAMES
+    limit = bounds.shannon_es_n0_db(bits_per_symbol("v6"))
+    white, faded = {}, {}
+    for size, count in frames.items():
+        sweep = RECEIVER_FLOOR_SWEEPS[size][:1] if quick else RECEIVER_FLOOR_SWEEPS[size]
+        white[str(size)] = [
+            {"es_n0_db": db}
+            | floor_point(
+                partial(receiver_outcome, "v6", size, db), count, seed=[6062, size, db + 100], quick=quick
+            )
+            for db in sweep
+        ]
+        sweep = BLOCK_FADING_SWEEPS[size][2:3] if quick else BLOCK_FADING_SWEEPS[size]
+        faded[str(size)] = [
+            {
+                "mean_es_n0_db": db,
+                "outage_at_shannon_limit": bounds.rayleigh_outage(limit, db),
+                "outage_at_working_point": bounds.rayleigh_outage(WORKING_POINT_ES_N0_DB["v6"], db),
+            }
+            | floor_point(
+                partial(receiver_outcome, "v6", size, db, rayleigh=True),
+                count,
+                seed=[6063, size, db + 100],
+                quick=quick,
+            )
+            for db in sweep
+        ]
+    return {
+        "profile": "v6",
+        "payload_bytes": sorted(frames),
+        "shannon_es_n0_db": limit,
+        "working_point_es_n0_db": WORKING_POINT_ES_N0_DB["v6"],
+        "white_noise": white,
+        "block_rayleigh_fading": faded,
+        "scope": (
+            "simulation only; new random payload, carrier phase and timing per frame; "
+            "no carrier or clock offset; one fading gain per frame"
+        ),
+    }
+
+
+def weak_signal(quick: bool = False) -> dict:
+    """What short v6 frames turn into below the working point, where most of them are lost.
+
+    A 16-byte frame is two outer blocks, the header and the payload, of 24 and
+    36 bytes with 16 checks each. A decoder that is given little more than noise
+    usually gives up, but now and then it settles on some codeword all the
+    same. The header's magic and the CRC-32 then have to catch it. This counts
+    how often that happens in white noise at each level.
+    """
+    frames = 4 if quick else WEAK_SIGNAL_FRAMES
+    return {
+        "profile": "v6",
+        "payload_bytes": WEAK_SIGNAL_PAYLOAD,
+        "working_point_es_n0_db": WORKING_POINT_ES_N0_DB["v6"],
+        "sync_floor_es_n0_db": sync_floor_db(len(phy.profile("v6").preamble)),
+        "points": [
+            {"es_n0_db": db}
+            | floor_point(
+                partial(receiver_outcome, "v6", WEAK_SIGNAL_PAYLOAD, db),
+                frames,
+                seed=[6066, db + 100],
+                quick=quick,
+            )
+            for db in (WEAK_SIGNAL_SWEEP[-1:] if quick else WEAK_SIGNAL_SWEEP)
+        ],
+        "scope": (
+            "simulation only; white noise; new random payload, carrier phase and timing per frame; "
+            "no carrier or clock offset"
+        ),
+    }
 
 
 def fit_fir(training, observation, taps: int) -> np.ndarray:

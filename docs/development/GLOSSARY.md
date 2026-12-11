@@ -16,7 +16,9 @@ These terms are binding in code, tests and documents. Several entries exist beca
 | **Carrier offset** | Frequency difference between transmitter and receiver. In the simulator, cycles per sample | |
 | **Clock offset** | Sample-rate difference between transmitter and receiver, in parts per million | |
 | **Sync floor** | The Es/N0 below which acquisition fails regardless of the code. Set by the detection threshold | |
-| **Block fading** | One fading gain per codeword or frame. The realistic model for short blocks | |
+| **Block fading** | One fading gain per inner codeword or per frame; a result says which. Per frame is the realistic model for short frames. Per inner codeword, with the gain known, is what an ideal interleaver and channel estimate would give the outer code | "fast fading", "slow fading" without the block length |
+| **Outage probability** | The probability that one fading gain leaves the Es/N0 below what the rate needs. With one gain per frame no code does better than the outage probability at the Shannon limit for its rate | |
+| **Ergodic limit** | The mean Es/N0 at which the capacity, averaged over the fading, equals the rate. The limit for a code that spans many independent fades | |
 | **Independent fading** | One gain per symbol, known to the receiver. An upper bound on the benefit of diversity | "Rayleigh results" without saying which |
 | **Cyclic delay-Doppler model** | The finite Heisenberg–Weyl toy model in `phy/delay_doppler.py`. Not physical multipath | "OTFS", "multipath channel" |
 
@@ -31,7 +33,7 @@ These terms are binding in code, tests and documents. Several entries exist beca
 | **Outer code** | The code across the bytes of a frame: Reed–Solomon in profile v5, an LDPC code over GF(256) in v6 | |
 | **Hard decision**, **soft decision** | A hard decision is the single most likely codeword. A soft decision keeps the likelihood of every codeword. v5 decodes its outer code from hard decisions, v6 from soft ones | "soft" for a quantized hard decision |
 | **Constrained capacity** | The mutual information of a channel whose input is restricted to a fixed signal set, here the 256 inner codewords. Below the Shannon capacity, which allows any input | "capacity" unqualified |
-| **Error floor** | The region where the error rate stops falling steeply with Es/N0, usually because of low-weight codewords. None is visible for the v6 code down to about 10⁻⁴ per frame with ideal synchronization (`error_floor.json`) | |
+| **Error floor** | The region where the error rate stops falling steeply with Es/N0, usually because of low-weight codewords. None is visible for the v6 code down to about 10⁻⁴ per frame, with ideal synchronization or through the full receiver (`error_floor.json`, `receiver_error_floor.json`), although its payload codes have codewords of weight 5 (`low_weight_codewords.json`) | |
 | **Wrong codeword** | A decoder output that satisfies every check but is not what was sent. Only the CRC can catch it | "undetected error", unless it also passes the CRC |
 | **Ideal synchronization** | A simulation in which the receiver is given timing, carrier, gain and noise variance. The difference from the full receiver is the cost of synchronization | |
 | **Cycle slip** | A tracking loop leaving lock and settling, if at all, at a different phase | |

@@ -28,3 +28,14 @@ Nothing else changes. v5 and the older profiles remain available by name, their 
 
 - **Wait for the error floor through the full receiver and in fading.** Those remain open work. They bear on how far the default can be trusted on a bad channel, not on which profile is the better default in the conditions measured so far.
 - **Keep v5 as the default and recommend v6 in the documentation.** Most users take the default; the better profile should be the one they get.
+
+## Follow-up measurements, 2026-12-10
+
+The open work named above was done after this record was accepted. The record itself is unchanged.
+
+- Through the full receiver in white noise, 132,000 frames above the working point gave no wrong codeword and no wrong payload (`research/results/receiver_error_floor.json`). The bound on the floor is the one stated under "Context".
+- With one fade per frame v6 loses the frames in outage and no others. In five frames of 150,000 the header decoded to a wrong codeword and the header checks rejected it.
+- Far below the working point about two short frames in 10,000 end on a wrong codeword, each rejected by the frame magic or the CRC-32 (`research/results/weak_signal.json`).
+- The payload codes have codewords of weight 5 (`research/results/low_weight_codewords.json`), so the absence of a guaranteed correction radius noted under "Consequences" is now a measured fact about the distance and not only a caution.
+
+None of this changes the decision. Details are in [WIRE-PROFILES.md](../WIRE-PROFILES.md) and in the follow-up section of ADR-0008.

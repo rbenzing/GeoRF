@@ -137,6 +137,18 @@ class EncoderTests(unittest.TestCase):
         np.testing.assert_array_equal(both, separate)
         self.assertFalse(any(nbldpc.encode(bytes(260))))
 
+    def test_known_light_codewords(self):
+        # Found by experiments.outer_code.low_weight_search. They bound the minimum distance of
+        # the 260-byte and 1 KiB payload codes at 5, and are a fact about the frozen codes.
+        for k, (first, second, factor), support in (
+            (260, (79, 235, 216), [79, 235, 278, 307, 341]),
+            (1028, (170, 1012, 249), [170, 1012, 1141, 1293, 1337]),
+        ):
+            info = bytearray(k)
+            info[first], info[second] = 1, factor
+            word = np.frombuffer(nbldpc.encode(bytes(info)), dtype=np.uint8)
+            self.assertEqual(np.flatnonzero(word).tolist(), support)
+
     def test_invalid_sizes_are_rejected(self):
         for bad in (b"", bytes(nbldpc.MAX_INFO + 1)):
             with self.assertRaises(ValueError):
